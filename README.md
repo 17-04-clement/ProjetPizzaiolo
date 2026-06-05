@@ -44,7 +44,9 @@ ProjetPizzaiolo/
 │   │   ├── Footer.jsx
 │   │   └── Header.jsx
 │   ├── pages/              # Pages de l'application
-│   │   └── PizzaHomePage.jsx
+│   │   ├── PizzaHomePage.jsx
+│   │   ├── PizzaSearchPage.jsx
+│   │   └── PizzaDetailPage.jsx
 │   ├── routes/             # Configuration des routes
 │   │   └── AppRouter.jsx
 │   ├── context/            # Context API (à implémenter)
@@ -94,6 +96,8 @@ npm run build
 - [x] Mise en place des routes (React Router)
 - [x] Composants Header et Footer
 - [x] Page d'accueil des pizzas
+- [x] Affichage d'une liste de test des pizzas
+- [x] Recherche des pizzas par le nom
 - [ ] Intégration de la Context API pour la gestion d'état
 - [ ] Création des custom hooks
 - [ ] API REST C# pour les opérations CRUD
@@ -105,8 +109,7 @@ npm run build
 ## 📝 Fonctionnalités Prévues
 
 ### Phase 1 (En cours)
-- Affichage de la liste des pizzas
-- Recherche et filtrage des pizzas
+- Filtrage des pizzas dans le tableau de recherche
 
 ### Phase 2
 - Authentification utilisateur

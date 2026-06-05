@@ -7,13 +7,13 @@ function PizzaHomePage() {
 
     return (
         <>
-            <Header text="Page d'accueil" />
+            <Header text="Accueil" />
 
                 <main>
 
-                    <h1>Bienvenue sur le site du projet Pizzaiolo !</h1>
+                    <h1>Bienvenue sur le site du Pizzaiolo !</h1>
 
-                    <Link className="myButtonHome" to="/">🍕 ^^ ! Voir les pizzas maintenant ! ^^ 🍕</Link>
+                    <Link className="myButtonHome" to="/pizzas">🍕 Voir les pizzas maintenant ! 🍕</Link>
 
                 </main>
                 

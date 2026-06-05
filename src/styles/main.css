@@ -12,7 +12,7 @@ html, body, #root {
     width: 100%;
     background: firebrick;
     font-family: sans-serif;
-    color: white;
+    color: black;
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
@@ -36,6 +36,11 @@ h1 {
     text-align: center;
 }
 
+.headerTitle{
+    flex: 1;
+    font-size: x-large;
+}
+
 p{
     font-size: 18px;
     margin: 10px 0px;
@@ -48,13 +53,21 @@ p{
     text-align: center;
 }
 
+.headerContainer{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+}
+
 .myButtonHome {
     text-decoration: none;
     margin-top: 30px;
     background-color: white;
     color: firebrick;
     border: 2px solid firebrick;
-    padding: 20px 30px;
+    padding: 30px 30px;
     font-size: 20px;
     cursor: pointer;
     border-radius: 5px;
@@ -65,4 +78,104 @@ p{
     background-color: firebrick;
     color: white;
     border: 2px solid white;
+}
+
+.pizzaSearchPage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.pizzaSearchInput{
+    margin: 15px;
+    padding: 10px;
+    font-size: 20px;
+    border: 3px solid firebrick;
+    border-radius: 5px;
+    width: 100vh;
+}
+
+.pizzaSearchTableContainer {
+    margin: 20px 5px;
+    overflow-x: auto;
+    display: flex;
+    justify-content: start;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.pizzaSearchInputContainer{
+    display: flex;
+    justify-content: center;
+}
+
+.pizzaSearchTable {
+    background-color: white;
+    color: firebrick;
+    border: 2px solid firebrick;
+    border-radius: 5px;
+    text-align: center;
+    margin: 10px;
+    flex: 1;
+}
+
+.pizzaSearchTableHeader {
+    font-size: larger;
+    background-color: firebrick;
+    color: white;
+    font-weight: bold;
+}
+
+.pizzaSearchTableBody tr {
+    border-bottom: 1px solid firebrick;
+}
+
+.pizzaSearchTableBody tr:hover {
+    background-color: #808080;
+}
+
+th {
+    border: 2px solid white;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+tr td {
+    border: 2px solid firebrick;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.backToHome{
+    margin-left: 10px;
+    text-decoration: none;
+    width: 50px;
+    height: 50px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: firebrick;
+    color: white;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.backToHome:hover {
+    background-color:coral;
+    color: white;
+    border: 2px solid white;
+}
+
+.arrow {
+    margin-left: 5px;
+    width: 15px;
+    height: 15px;
+    border-left: 3px solid white;
+    border-bottom: 3px solid white;
+    transform: rotate(45deg);
 }

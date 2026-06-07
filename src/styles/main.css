@@ -64,7 +64,7 @@ p{
 .myButtonHome {
     text-decoration: none;
     margin-top: 30px;
-    background-color: white;
+    background-color: wheat;
     color: firebrick;
     border: 2px solid firebrick;
     padding: 30px 30px;
@@ -76,8 +76,8 @@ p{
 
 .myButtonHome:hover {
     background-color: firebrick;
-    color: white;
-    border: 2px solid white;
+    color: wheat;
+    border: 2px solid wheat;
 }
 
 .pizzaSearchPage {
@@ -85,16 +85,21 @@ p{
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 30px;
+    gap: 10px;
 }
 
 .pizzaSearchInput{
-    margin: 15px;
+    margin: 5px;
     padding: 10px;
-    font-size: 20px;
-    border: 3px solid firebrick;
+    font-size: 15px;
+    background: wheat;
+    border: 2px solid firebrick;
     border-radius: 5px;
     width: 100vh;
+}
+
+.pizzaSearchInput:focus-visible{
+    outline-color: firebrick;
 }
 
 .pizzaSearchTableContainer {
@@ -109,11 +114,31 @@ p{
 .pizzaSearchInputContainer{
     display: flex;
     justify-content: center;
+    align-items: center;
+}
+
+.pizzaSearchFilterContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.selectionSearchFilter{
+    margin: 5px;
+    padding: 10px;
+    font-size: 15px;
+    background-color: wheat;
+    color: rgb(41, 44, 46);
+    border: 2px solid firebrick;
+    border-radius: 5px;
+}
+
+.selectionSearchFilter:focus-visible{
+    outline-color: firebrick;
 }
 
 .pizzaSearchTable {
-    background-color: white;
-    color: firebrick;
+    background-color: wheat;
     border: 2px solid firebrick;
     border-radius: 5px;
     text-align: center;
@@ -124,25 +149,20 @@ p{
 .pizzaSearchTableHeader {
     font-size: larger;
     background-color: firebrick;
-    color: white;
-    font-weight: bold;
+    color: wheat;
 }
 
-.pizzaSearchTableBody tr {
-    border-bottom: 1px solid firebrick;
-}
-
-.pizzaSearchTableBody tr:hover {
+.pizzaSearchTableBodyRow:hover {
     background-color: #808080;
 }
 
-th {
-    border: 2px solid white;
+.pizzaSearchTableHeaderCell {
+    border: 2px solid wheat;
     border-radius: 5px;
     padding: 10px;
 }
 
-tr td {
+.pizzaSearchTableBodyCell {
     border: 2px solid firebrick;
     border-radius: 5px;
     padding: 10px;
@@ -178,4 +198,68 @@ tr td {
     border-left: 3px solid white;
     border-bottom: 3px solid white;
     transform: rotate(45deg);
+}
+
+.pizzaDetailPage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+.pizzaDetailContainer{
+    margin: 20px 10px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.pizzaDetailList {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
+    grid-auto-flow: row;
+    justify-items: stretch;
+    align-items: center;
+    margin: 10px;
+    padding: 10px;
+    background-image: url(../backgroundPizzaDetails.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 5px solid firebrick;
+    border-radius: 10px;
+    flex: 1;
+    width: min(100%, 900px);
+    max-width: 100%;
+    min-width: 0;
+}
+
+.pizzaDetailLabel {
+    margin: 5px;
+    padding: 10px;
+    background-color: firebrick;
+    color: wheat;
+    border: 2px solid wheat;
+    border-radius: 20px;
+    font-size: medium;
+    font-weight: bold;
+}
+
+.pizzaDetailValue {
+    margin: 10px;
+    padding: 10px;
+    background-color: wheat;
+    border: 2px solid firebrick;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: medium;
+    width: 100%;
+}
+
+.pizzaDetailImage {
+    max-width: 50%;
+    height: auto;
 }

@@ -50,7 +50,9 @@ ProjetPizzaiolo/
 │   ├── routes/             # Configuration des routes
 │   │   └── AppRouter.jsx
 │   ├── context/            # Context API (à implémenter)
-│   ├── hooks/              # Custom hooks (à implémenter)
+│   ├── hooks/              # Custom hooks
+│   │   └── usePizzaFilter.js
+│   │
 │   ├── utils/              # Fonctions utilitaires
 │   ├── styles/             # Feuilles de style
 │   │   └── main.css
@@ -97,9 +99,9 @@ npm run build
 - [x] Composants Header et Footer
 - [x] Page d'accueil des pizzas
 - [x] Affichage d'une liste de test des pizzas
-- [x] Recherche des pizzas par le nom
+- [x] Recherche et Filtrage des pizzas dans le tableau de recherche
+- [x] Création d'un custom hooks
 - [ ] Intégration de la Context API pour la gestion d'état
-- [ ] Création des custom hooks
 - [ ] API REST C# pour les opérations CRUD
 - [ ] Système d'authentification utilisateur
 - [ ] Création et gestion personnalisées des pizzas
@@ -107,9 +109,6 @@ npm run build
 - [ ] Tests unitaires et d'intégration
 
 ## 📝 Fonctionnalités Prévues
-
-### Phase 1 (En cours)
-- Filtrage des pizzas dans le tableau de recherche
 
 ### Phase 2
 - Authentification utilisateur

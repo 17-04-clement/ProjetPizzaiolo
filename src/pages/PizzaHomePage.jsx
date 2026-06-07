@@ -13,7 +13,7 @@ function PizzaHomePage() {
 
                     <h1>Bienvenue sur le site du Pizzaiolo !</h1>
 
-                    <Link className="myButtonHome" to="/pizzas">🍕 Voir les pizzas maintenant ! 🍕</Link>
+                    <Link title="Voir les pizzas !" className="myButtonHome" to="/pizzas">🍕 Voir les pizzas maintenant ! 🍕</Link>
 
                 </main>
                 

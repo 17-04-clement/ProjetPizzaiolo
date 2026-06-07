@@ -1,8 +1,9 @@
-import { useState } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 
 import Footer from "../components/Footer"
 import Header from "../components/Header"
+
+import { usePizzaFilter } from "../hooks/usePizzaFilter";
 
 function PizzaSearchPage() {
     const navigate = useNavigate()
@@ -12,61 +13,109 @@ function PizzaSearchPage() {
         {
             id: 1,
             name: "Margherita",
-            price: 12.99,
+            price: 12.50,
             gluten: false,
-            description: "Pizza classique avec sauce tomate et mozzarella",
-            ingredients: ["Sauce tomate", "Mozzarella", "Basilic"]
+            description: "Une pizza simple et classique préparée avec une base de sauce tomate, de la mozzarella fondante et quelques feuilles de basilic frais, le tout sur une pâte traditionnelle légèrement croustillante",
+            ingredients: ["Sauce tomate", "Mozzarella", "Basilic"],
+            image_url: "http://localhost:5173/imagesPizzas/PizzaMargherita.jpg"
         },
         {
             id: 2,
             name: "Pepperoni",
-            price: 14.99,
+            price: 14,
             gluten: true,
-            description: "Pizza épicée avec pepperoni et fromage",
-            ingredients: ["Sauce tomate", "Mozzarella", "Pepperoni"]
+            description: "Une pizza savoureuse à base de sauce tomate, mozzarella fondante et pepperoni légèrement épicé, offrant un goût relevé et gourmand.",
+            ingredients: ["Sauce tomate", "Mozzarella", "Pepperoni"],
+            image_url: "http://localhost:5173/imagesPizzas/PizzaPepperoni.jpg"
         },
         {
             id: 3,
             name: "Végétarienne",
-            price: 13.99,
+            price: 15.50,
             gluten: false,
-            description: "Pizza saine avec légumes grillés et fromage",
-            ingredients: ["Sauce tomate", "Mozzarella", "Légumes grillés"]
+            description: "Une pizza colorée et équilibrée garnie de sauce tomate, mozzarella et un mélange de légumes grillés tels que poivrons, courgettes et aubergines.",
+            ingredients: ["Sauce tomate", "Mozzarella", "Légumes grillés"],
+            image_url: "http://localhost:5173/imagesPizzas/PizzaVégétarienne.jpg"
         },
         {
             id: 4,
             name: "Quatre Fromages",
-            price: 15.99,
+            price: 13,
             gluten: true,
-            description: "Pizza gourmande avec quatre types de fromage",
-            ingredients: ["Sauce tomate", "Mozzarella", "Gorgonzola", "Parmesan", "Ricotta"]
+            description: "Une pizza riche et fondante composée d'un mélange de mozzarella, gorgonzola, parmesan et fromage de chèvre, sur une base crème onctueuse.",
+            ingredients: ["Sauce tomate", "Mozzarella", "Gorgonzola", "Parmesan", "Ricotta"],
+            image_url: "http://localhost:5173/imagesPizzas/PizzaQuatreFromages.jpg"
         }
     ]
 
-    const [tabPizzas, setTabPizzas] = useState(pizzas);
+    const [searchParams, setSearchParams] = useSearchParams();
 
-    const handleSearch = (event) => {
-        const searchTerm = event.target.value.toLowerCase();
-        const filteredPizzas = pizzas.filter(pizza => pizza.name.toLowerCase().includes(searchTerm));
-        setTabPizzas(filteredPizzas);
-    }
+    const {
+        filteredPizzas,
+        search,
+        sortOption,
+        setSearch,
+        setSortOption
+    } = usePizzaFilter(pizzas, searchParams.get("search") || "", searchParams.get("sort") || "FilterName1");
+
+    const handleSearch = (e) => {
+        const value = e.target.value;
+
+        setSearch(value);
+        updateURL(value, sortOption);
+    };
+
+    const handleSortChange = (e) => {
+        const value = e.target.value;
+
+        setSortOption(value);
+        updateURL(search, value);
+    };
+
+    const updateURL = (newSearch, newSort) => {
+        const params = {};
+
+        if (newSearch) params.search = newSearch;
+        if (newSort && newSort !== "FilterName1") params.sort = newSort;
+
+        setSearchParams(params);
+    };
 
     return (
         <>
             <Header text="Recherche de pizzas" >
 
-                <Link className="backToHome" to="/"><span className="arrow"></span></Link>
+                <Link title="Retour à l'accueil" className="backToHome" to="/"><span className="arrow"></span></Link>
 
             </Header>
             
             <main className="pizzaSearchPage">
 
-                <div className="pizzaSearchInputContainer">
+                <div className="pizzaSearchContainer">
 
-                    <input className="pizzaSearchInput" name="pizzaSearch" type="text" placeholder="Rechercher une pizza..." onChange={handleSearch} />
+                    <div className="pizzaSearchFilterContainer">
+
+                        <select className="selectionSearchFilter" name="filterSearch" value={sortOption} onChange={handleSortChange}>
+
+                            <option value="FilterName1">Nom de la pizza (tri par défaut)</option>
+                            <option value="FilterName2">Nom alphabétique croissant</option>
+                            <option value="FilterName3">Nom alphabétique décroissant</option>
+                            <option value="FilterPrice1">Prix croissant</option>
+                            <option value="FilterPrice2">Prix décroissant</option>
+                            <option value="FilterGluten1">Pizza contenant du gluten</option>
+                            <option value="FilterGluten2">Pizza ne contenant pas du gluten</option>
+
+                        </select>
+
+                    </div>
+
+                    <div className="pizzaSearchInputContainer">
+
+                        <input className="pizzaSearchInput" value={search} name="pizzaSearch" type="text" placeholder="Rechercher une pizza..."  onChange={handleSearch} />
+
+                    </div>
 
                 </div>
-
 
                 <div className="pizzaSearchTableContainer">
 
@@ -74,22 +123,22 @@ function PizzaSearchPage() {
 
                         <thead className="pizzaSearchTableHeader">
                             <tr>
-                                <th>Nom de la pizza</th>
-                                <th>Prix</th>
-                                <th>Gluten</th>
-                                <th>Description</th>
-                                <th>Ingrédients</th>
+                                <th className="pizzaSearchTableHeaderCell">Nom de la pizza</th>
+                                <th className="pizzaSearchTableHeaderCell">Prix</th>
+                                <th className="pizzaSearchTableHeaderCell">Gluten</th>
+                                <th className="pizzaSearchTableHeaderCell">Description</th>
+                                <th className="pizzaSearchTableHeaderCell">Ingrédients</th>
                             </tr>
                         </thead>
 
                         <tbody className="pizzaSearchTableBody">
-                            {tabPizzas.map((pizza) => (
-                                <tr key={pizza.id} onClick={() => navigate(`/pizzas/${pizza.id}`, { state: { pizza } })} style={{ cursor: 'pointer' }}>
-                                    <td>{pizza.name}</td>
-                                    <td>{pizza.price.toFixed(2)} €</td>
-                                    <td>{pizza.gluten ? "Oui" : "Non"}</td>
-                                    <td>{pizza.description}</td>
-                                    <td>{pizza.ingredients.join(", ")}</td>
+                            {filteredPizzas.map((pizza) => (
+                                <tr className="pizzaSearchTableBodyRow" key={pizza.id} onClick={() => navigate(`/pizzas/${pizza.id}`, { state: { pizza } })} style={{ cursor: 'pointer' }}>
+                                    <td className="pizzaSearchTableBodyCell">{pizza.name}</td>
+                                    <td className="pizzaSearchTableBodyCell">{pizza.price.toFixed(2)}€</td>
+                                    <td className="pizzaSearchTableBodyCell">{pizza.gluten ? "Oui" : "Non"}</td>
+                                    <td className="pizzaSearchTableBodyCell">{pizza.description}</td>
+                                    <td className="pizzaSearchTableBodyCell">{pizza.ingredients.join(", ")}</td>
                                 </tr>
                             ))}
                         </tbody>

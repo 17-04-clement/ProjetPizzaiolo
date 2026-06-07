@@ -12,19 +12,38 @@ function PizzaDetailPage() {
         <>
             <Header text="Détail de la pizza">
 
-                <Link className="backToHome" to="/pizzas"><span className="arrow"></span></Link>
+                <Link title="Retour à la liste de pizzas" className="backToHome" to="/pizzas"><span className="arrow"></span></Link>
 
             </Header>
             
-            <main>
+            <main className="pizzaDetailPage">
 
-                <h2> Détails de la pizza : </h2>
-                <p>Nom : {pizza.name}</p>
-                <p>Prix : {pizza.price.toFixed(2)} €</p>
-                <p>Gluten : {pizza.gluten ? "Oui" : "Non"}</p>
-                <p>Description : {pizza.description}</p>
-                <p>Ingrédients : {pizza.ingredients.join(", ")}</p>
+                <div className="pizzaDetailContainer">
 
+                    <dl className="pizzaDetailList">
+
+                        <dt className="pizzaDetailLabel">Nom de la pizza :</dt>
+                        <dd className="pizzaDetailValue">{pizza.name}</dd>
+
+                        <dt className="pizzaDetailLabel">Prix :</dt>
+                        <dd className="pizzaDetailValue">{pizza.price.toFixed(2)} €</dd>
+
+                        <dt className="pizzaDetailLabel">Gluten :</dt>
+                        <dd className="pizzaDetailValue">{pizza.gluten ? "Oui" : "Non"}</dd>
+
+                        <dt className="pizzaDetailLabel">Description :</dt>
+                        <dd className="pizzaDetailValue">{pizza.description}</dd>
+
+                        <dt className="pizzaDetailLabel">Ingrédients :</dt>
+                        <dd className="pizzaDetailValue">{pizza.ingredients.join(", ")}</dd>
+
+                        <dt className="pizzaDetailLabel">Image :</dt>
+                        <dd className="pizzaDetailValue"><img className="pizzaDetailImage" src={pizza.image_url} alt={pizza.name} /></dd>
+
+                    </dl>
+
+                </div>
+            
             </main>
 
             <Footer />

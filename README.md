@@ -1,38 +1,52 @@
-# 🍕 Projet Pizzaiolo
+# 🍕 Pizzaiolo - Fullstack Web App
 
-Une application web permettant de consulter, rechercher et gérer des pizzas. Le projet combine un frontend moderne en **React** avec un backend future en **C#** pour une expérience utilisateur complète.
+Application web permettant de consulter, rechercher et gérer des pizzas.
+Le projet combine un frontend moderne en **React + Vite** et un backend en **ASP.NET Core Web API (C#)**.
 
-## 📋 Description du projet
+---
 
-**Pizzaiolo** est une plateforme de gestion de pizzas où les utilisateurs peuvent :
-- 👀 Consulter une liste complète de pizzas disponibles
-- 🔍 Rechercher des pizzas par critères
-- ❤️ Ajouter des pizzas à leurs favoris
-- 🔐 Se connecter pour créer et gérer leurs propres pizzas
-- ⚙️ Effectuer des opérations CRUD (Créer, Lire, Mettre à jour, Supprimer)
+## 📋 Description
+
+**Pizzaiolo** est une application fullstack de gestion de pizzas permettant de :
+
+- 👀 Consulter une liste de pizzas
+- 🔍 Rechercher et filtrer des pizzas
+- 📄 Voir le détail d’une pizza
+- ➕ Ajouter / modifier / supprimer des pizzas (CRUD via API)
+- 🔐 (future) Authentification utilisateur
+- ❤️ (future) Système de favoris
+
+---
 
 ## 🏗️ Architecture
 
 ```
 Frontend (React)          Backend (C#)
     ↓                         ↓
-  UI/UX              Business Logic & API
-  Routes             CRUD Operations
+  UI/UX              API REST (Controllers)
+  Routes             Business Logic (Services)
+  Hooks              API Layer Repository Pattern
   Components         Database Management
 ```
 
-## 🛠️ Technologies Utilisées
+## 🛠️ Technologies utilisé
 
 ### Frontend
-- **React** - Bibliothèque pour l'interface utilisateur
-- **Vite** - Build tool et dev server performant
-- **React Router** - Gestion des routes
-- **CSS** - Stylisation des composants
-- **ESLint** - Linting et qualité du code
+- React
+- Vite
+- React Router
+- Fetch API
+- CSS
+- ESLint
 
-### Backend (À venir)
-- **C#** - Logique métier et API REST
-- **.NET** - Framework web
+### Backend
+- ASP.NET Core Web API
+- C#
+- Entity Framework Core
+- MySQL
+- Swagger (API documentation)
+
+---
 
 ## 📁 Structure du Projet
 
@@ -63,6 +77,33 @@ ProjetPizzaiolo/
 ├── vite.config.js          # Configuration Vite
 ├── index.html              # Fichier HTML principal
 └── README.md               # Ce fichier
+
+ProjetPizzaiolo/
+│
+├── frontend/
+│   ├── public/             # Fichiers statiques
+│   ├── src/          
+│   │   ├── api/
+│   │   ├── components/     # Composants réutilisables
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── routes/
+│   └── └── styles/
+│
+├── backend/
+│   ├── Controllers/
+│   ├── Services/
+│   ├── Repository/
+│   ├── DTOs/
+│   ├── Models/
+│   ├── Context/
+│   ├── Middlewares/
+│   ├── Migrations/
+│   └── wwwroot/
+│
+├── .gitignore
+├── LICENSE
+└── README.md 
 ```
 
 ## 🚀 Installation et Démarrage
@@ -71,52 +112,82 @@ ProjetPizzaiolo/
 - Node.js (v16+)
 - npm ou yarn
 
+## 🚀 Installation
+
 ### Installation
 ```bash
 # Cloner le projet
 git clone <repository-url>
-
-# Installer les dépendances
-npm install
 ```
 
-### Démarrage du serveur de développement
+### 1. Backend (.NET) :
+
 ```bash
+cd backend
+dotnet restore
+dotnet run
+```
+
+#### API disponible sur :
+
+https://localhost:7204
+
+#### Swagger :
+
+https://localhost:7204/swagger
+
+### 2. Frontend (React) :
+
+```bash
+cd frontend
+npm install
 npm run dev
 ```
 
-Le projet sera accessible à `http://localhost:5173` (par défaut avec Vite)
+#### Serveur frontend :
 
-### Build pour la production
-```bash
-npm run build
-```
+http://localhost:5173
+
+Le projet est accessible à `http://localhost:5173` (par défaut avec Vite)
 
 ## 📅 Phases du Projet
 
-- [x] Structure de base avec React et Vite
-- [x] Mise en place des routes (React Router)
-- [x] Composants Header et Footer
-- [x] Page d'accueil des pizzas
-- [x] Affichage d'une liste de test des pizzas
-- [x] Recherche et Filtrage des pizzas dans le tableau de recherche
-- [x] Création d'un custom hooks
-- [ ] Intégration de la Context API pour la gestion d'état
-- [ ] API REST C# pour les opérations CRUD
-- [ ] Système d'authentification utilisateur
-- [ ] Création et gestion personnalisées des pizzas
-- [ ] Système de favoris
-- [ ] Tests unitaires et d'intégration
+Frontend :
+- [x] React + Vite
+- [x] Routing (React Router)
+- [x] Pages principales
+- [x] Liste de pizzas (mock data)
+- [x] Recherche + filtres
+- [x] Custom hook (usePizzaFilter)
+- [x] Intégration API backend
+
+Backend :
+- [x] API REST (CRUD pizzas)
+- [x] Architecture Service / Repository
+- [x] DTOs + mapping
+- [x] Swagger
+- [x] Middleware global d’erreur
+- [ ] Authentification JWT
+- [ ] Versioning API
+- [ ] Tests unitaires
 
 ## 📝 Fonctionnalités Prévues
 
-### Phase 2
-- Authentification utilisateur
-- Gestion des favoris
+- 🔐 Authentification utilisateur (JWT)
+- ❤️ Système de favoris
+- 🧾 Gestion de profil utilisateur
+- 🍕 Création de pizzas personnalisées
+- 🔎 Recherche avancée (backend)
+- 📊 Pagination et filtres API
 
-### Phase 3
-- Création de pizzas personnalisées
-- Gestion complète du profil utilisateur
+## 📌 Objectif du projet
+
+Ce projet a pour but de :
+
+- apprendre le développement fullstack moderne avec C# et React
+- maîtriser React + ASP.NET Core
+- comprendre une architecture propre (Controller / Service / Repository)
+- simuler une application réelle type "food ordering system"
 
 ## 📄 Licence
 

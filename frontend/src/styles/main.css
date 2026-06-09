@@ -263,3 +263,9 @@ p{
     max-width: 50%;
     height: auto;
 }
+
+.PLoadingOrError {
+    padding: 25px;
+    border: 2px solid firebrick;
+    background-color: wheat;
+}

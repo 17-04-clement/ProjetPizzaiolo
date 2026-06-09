@@ -1,0 +1,24 @@
+@ProjetPizzaiolo_HostAddress = https://localhost:7204
+
+GET {{ProjetPizzaiolo_HostAddress}}/pizza/
+Accept: application/json
+
+###
+
+GET {{ProjetPizzaiolo_HostAddress}}/pizza/1
+Accept: application/json
+
+###
+
+GET {{ProjetPizzaiolo_HostAddress}}/pizza/2
+Accept: application/json
+
+###
+
+GET {{ProjetPizzaiolo_HostAddress}}/pizza/3
+Accept: application/json
+
+###
+
+GET {{ProjetPizzaiolo_HostAddress}}/pizza/4
+Accept: application/json

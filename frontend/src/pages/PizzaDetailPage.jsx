@@ -29,16 +29,16 @@ function PizzaDetailPage() {
                         <dd className="pizzaDetailValue">{pizza.price.toFixed(2)} €</dd>
 
                         <dt className="pizzaDetailLabel">Gluten :</dt>
-                        <dd className="pizzaDetailValue">{pizza.gluten ? "Oui" : "Non"}</dd>
+                        <dd className="pizzaDetailValue">{pizza.ContainsGluten ? "Oui" : "Non"}</dd>
 
                         <dt className="pizzaDetailLabel">Description :</dt>
                         <dd className="pizzaDetailValue">{pizza.description}</dd>
 
                         <dt className="pizzaDetailLabel">Ingrédients :</dt>
-                        <dd className="pizzaDetailValue">{pizza.ingredients.join(", ")}</dd>
+                        <dd className="pizzaDetailValue">{pizza.ingredients}</dd>
 
                         <dt className="pizzaDetailLabel">Image :</dt>
-                        <dd className="pizzaDetailValue"><img className="pizzaDetailImage" src={pizza.image_url} alt={pizza.name} /></dd>
+                        <dd className="pizzaDetailValue"><img className="pizzaDetailImage" src={pizza.imageURL} alt={pizza.name} /></dd>
 
                     </dl>
 

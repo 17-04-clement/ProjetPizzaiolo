@@ -1,54 +1,37 @@
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
+import { useEffect, useState } from "react";
+import { getPizzas } from "../api/PizzaApi";
 
 import Footer from "../components/Footer"
 import Header from "../components/Header"
 
 import { usePizzaFilter } from "../hooks/usePizzaFilter";
+import PizzaLoadingOrError from "../components/PizzaLoadingOrError";
 
 function PizzaSearchPage() {
     const navigate = useNavigate()
 
-    // Test Data pizzas, avant d'avoir la connexion à une API ou une base de données
-    const pizzas = [
-        {
-            id: 1,
-            name: "Margherita",
-            price: 12.50,
-            gluten: false,
-            description: "Une pizza simple et classique préparée avec une base de sauce tomate, de la mozzarella fondante et quelques feuilles de basilic frais, le tout sur une pâte traditionnelle légèrement croustillante",
-            ingredients: ["Sauce tomate", "Mozzarella", "Basilic"],
-            image_url: "http://localhost:5173/imagesPizzas/PizzaMargherita.jpg"
-        },
-        {
-            id: 2,
-            name: "Pepperoni",
-            price: 14,
-            gluten: true,
-            description: "Une pizza savoureuse à base de sauce tomate, mozzarella fondante et pepperoni légèrement épicé, offrant un goût relevé et gourmand.",
-            ingredients: ["Sauce tomate", "Mozzarella", "Pepperoni"],
-            image_url: "http://localhost:5173/imagesPizzas/PizzaPepperoni.jpg"
-        },
-        {
-            id: 3,
-            name: "Végétarienne",
-            price: 15.50,
-            gluten: false,
-            description: "Une pizza colorée et équilibrée garnie de sauce tomate, mozzarella et un mélange de légumes grillés tels que poivrons, courgettes et aubergines.",
-            ingredients: ["Sauce tomate", "Mozzarella", "Légumes grillés"],
-            image_url: "http://localhost:5173/imagesPizzas/PizzaVégétarienne.jpg"
-        },
-        {
-            id: 4,
-            name: "Quatre Fromages",
-            price: 13,
-            gluten: true,
-            description: "Une pizza riche et fondante composée d'un mélange de mozzarella, gorgonzola, parmesan et fromage de chèvre, sur une base crème onctueuse.",
-            ingredients: ["Sauce tomate", "Mozzarella", "Gorgonzola", "Parmesan", "Ricotta"],
-            image_url: "http://localhost:5173/imagesPizzas/PizzaQuatreFromages.jpg"
-        }
-    ]
+    const [pizzas, setPizzas] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
     const [searchParams, setSearchParams] = useSearchParams();
+
+    useEffect(() => {
+        async function loadPizzas() {
+            try {
+                const data = await getPizzas();
+                setPizzas(data);
+            }
+            catch (err) {
+                setError(err.message);
+            }
+            finally {
+                setLoading(false);
+            }
+        }
+        loadPizzas();
+    }, []);
 
     const {
         filteredPizzas,
@@ -80,6 +63,14 @@ function PizzaSearchPage() {
 
         setSearchParams(params);
     };
+
+    if (loading) {
+        return <PizzaLoadingOrError textHeader={"Chargement des pizzas"} textP={"Veuillez patientez pendant le chargement des pizzas..."}/>
+    }
+
+    if (error) {
+        return <PizzaLoadingOrError textHeader={"Erreur du serveur"} textP={"Erreur : " + error}/>
+    }
 
     return (
         <>
@@ -136,9 +127,9 @@ function PizzaSearchPage() {
                                 <tr className="pizzaSearchTableBodyRow" key={pizza.id} onClick={() => navigate(`/pizzas/${pizza.id}`, { state: { pizza } })} style={{ cursor: 'pointer' }}>
                                     <td className="pizzaSearchTableBodyCell">{pizza.name}</td>
                                     <td className="pizzaSearchTableBodyCell">{pizza.price.toFixed(2)}€</td>
-                                    <td className="pizzaSearchTableBodyCell">{pizza.gluten ? "Oui" : "Non"}</td>
+                                    <td className="pizzaSearchTableBodyCell">{pizza.containsGluten ? "Oui" : "Non"}</td>
                                     <td className="pizzaSearchTableBodyCell">{pizza.description}</td>
-                                    <td className="pizzaSearchTableBodyCell">{pizza.ingredients.join(", ")}</td>
+                                    <td className="pizzaSearchTableBodyCell">{pizza.ingredients}</td>
                                 </tr>
                             ))}
                         </tbody>

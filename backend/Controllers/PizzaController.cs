@@ -1,0 +1,88 @@
+/*
+ * ContosoPizza - Controllers/PizzaController.cs
+ * R�gle : API controller pour g�rer les op�rations CRUD sur les pizzas.
+ */
+using ProjetPizzaiolo.DTOs;
+using ProjetPizzaiolo.DTOs.Responses;
+using ProjetPizzaiolo.DTOs.Results;
+using ProjetPizzaiolo.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ProjetPizzaiolo.Controllers;
+
+[ApiController]
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/pizzas")]
+public class PizzaController(IPizzaService pizzaService) : ControllerBase
+{
+    private readonly IPizzaService _pizzaService = pizzaService;
+
+    // GET ALL
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var pizzas = await _pizzaService.GetAll();
+
+        return Ok(ApiResponse<IEnumerable<PizzaReadDto>>.CreateSuccess(pizzas));
+    }
+
+    // GET BY ID
+    [HttpGet("{id}")]
+    public async Task<IActionResult> Get(int id)
+    {
+        var result = await _pizzaService.Get(id);
+        return HandleResult(result);
+    }
+
+    // CREATE
+    [HttpPost]
+    public async Task<IActionResult> Create([FromBody] PizzaCreateDto dto)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest(ModelState);
+
+        var result = await _pizzaService.Add(dto);
+
+        if (!result.Success || result.Data == null)
+            return BadRequest(ApiResponse<string>.CreateFail(result.Message ?? "Create failed"));
+
+        return CreatedAtAction(
+            nameof(Get),
+            new { id = result.Data.Id },
+            ApiResponse<PizzaReadDto>.CreateSuccess(result.Data, "Pizza created")
+        );
+    }
+
+    // UPDATE
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Update(int id, [FromBody] PizzaCreateDto dto)
+    {
+        var result = await _pizzaService.Update(id, dto);
+
+        if (!result.Success)
+            return NotFound(ApiResponse<PizzaReadDto>.CreateFail(result.Message));
+
+        return NoContent();
+    }
+
+    // DELETE
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var result = await _pizzaService.Delete(id);
+
+        if (!result.Success)
+            return NotFound(ApiResponse<object>.CreateFail(result.Message));
+
+        return NoContent();
+    }
+
+    // Helper
+    private IActionResult HandleResult<T>(Result<T> result)
+    {
+        if (!result.Success)
+            return NotFound(ApiResponse<T>.CreateFail(result.Message));
+
+        return Ok(ApiResponse<T>.CreateSuccess(result.Data!));
+    }
+}

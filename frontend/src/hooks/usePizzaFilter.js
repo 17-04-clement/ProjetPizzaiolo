@@ -21,10 +21,10 @@ export function usePizzaFilter(pizzas, initialSearch = "", initialSort = "Filter
                 return sorted.sort((a, b) => b.price - a.price);
 
             case "FilterGluten1":
-                return sorted.filter(p => p.gluten === true);
+                return sorted.filter(p => p.containsGluten === true);
 
             case "FilterGluten2":
-                return sorted.filter(p => p.gluten === false);
+                return sorted.filter(p => p.containsGluten === false);
 
             default:
                 return sorted;

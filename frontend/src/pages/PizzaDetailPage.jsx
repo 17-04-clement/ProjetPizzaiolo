@@ -10,7 +10,7 @@ function PizzaDetailPage() {
 
     return (
         <>
-            <Header text="Détail de la pizza">
+            <Header text="Détail de la pizza" style={"headerContainer"}>
 
                 <Link title="Retour à la liste de pizzas" className="backToHome" to="/pizzas"><span className="arrow"></span></Link>
 

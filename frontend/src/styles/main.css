@@ -59,18 +59,20 @@ p{
     align-items: center;
     justify-content: flex-start;
     flex-wrap: nowrap;
+    margin: 4px;
 }
 
 .myButtonHome {
-    text-decoration: none;
     margin-top: 30px;
+    padding: 30px 30px;
     background-color: wheat;
     color: firebrick;
     border: 2px solid firebrick;
-    padding: 30px 30px;
+    border-radius: 5px;
     font-size: 20px;
     cursor: pointer;
-    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -78,6 +80,52 @@ p{
     background-color: firebrick;
     color: wheat;
     border: 2px solid wheat;
+}
+
+.headerContainerButtons {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    margin: 4px;
+}
+
+.buttonsHeader{
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.buttonsConInc {
+    margin: 5px;
+    padding: 15px 10px;
+    background-color: wheat;
+    color: black;
+    border: 2px solid black;
+    border-radius: 10px;
+    font-size: medium;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.buttonsConInc:hover {
+    background-color: firebrick;
+    color: white;
+    border: 2px solid white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (max-width: 640px) {
+
+    .buttonsConInc {
+        margin: 5px;
+        padding: 10px 15px;
+    }
+
+    .buttonsHeader {
+        flex-direction: column-reverse;
+    }
 }
 
 .pizzaSearchPage {
@@ -268,4 +316,203 @@ p{
     padding: 25px;
     border: 2px solid firebrick;
     background-color: wheat;
+}
+
+.formUserContainer {
+    width: min(100%, 720px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    margin: 15px;
+    padding: 15px;
+    background-color: wheat;
+    border: 3px solid firebrick;
+    border-radius: 10px;
+}
+
+.formUserContainerConnexion{
+    align-items: stretch;
+}
+
+.inputsContainerInscription {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    grid-column-gap: 10px;
+    grid-row-gap: 10px;
+}
+
+.inputLabelContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    margin: 10px;
+    padding: 10px;
+    background-color: firebrick;
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+.inputLabelContainerConnexion {
+    align-items: stretch;
+}
+
+.inputformUser {
+    margin: 5px;
+    padding: 10px;
+    font-size: 15px;
+    background-color: wheat;
+    color: rgb(41, 44, 46);
+    border: 2px solid black;
+    border-radius: 5px;
+}
+
+.labelUser {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.labelUser::before {
+    content: "* ";
+    color: rgb(255, 174, 0);
+}
+
+.labelUserConnexion {
+    text-align: center;
+}
+
+.labelUserConnexion::before {
+    content: none;
+}
+
+.sexeContainerRadio {
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: wheat;
+    display: flex;
+    gap: 30px;
+}
+
+.inputsContainerConnexion {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    grid-row-gap: 10px;
+}
+
+@media (max-width: 640px) {
+
+    .inputsContainerInscription{
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(9, 1fr);
+    }
+
+    .formUserContainer {
+        width: auto;
+        padding: 5px;
+    }
+
+    .inputLabelContainer {
+        margin: 5px;
+        padding: 5px;
+    }
+
+    .inputformUser {
+        margin: 5px;
+        padding: 10px;
+        font-size: 15px;
+    }
+}
+
+.btnSoumissionForm {
+    margin: 5px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.buttonSubmitFormUser {
+    margin-top: 10px;
+    padding: 10px 30px;
+    background-color: firebrick;
+    border: 2px solid black;
+    border-radius: 10px;
+    font-size: large;
+    color: wheat;
+    cursor: pointer;
+}
+
+.errorMessage{
+    color: red;
+    font-weight: bold;
+}
+
+.profileH1{
+    margin: 10px;
+    padding: 10px;
+    background-color: wheat;
+    border: 2px solid firebrick;
+    border-radius: 5px;
+}
+
+.profileHomeButton {
+    font-size: large;
+    margin-right: 20px;
+    width: 60px;
+    height: 60px;
+    border: 2px solid black;
+    border-radius: 50%;
+    background: wheat;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.profileHomeButton:hover {
+    background-color: firebrick;
+    border: 2px solid white;
+    color: white;
+}
+
+.isOpenDivProfile {
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    right: 0px;
+    background: firebrick;
+    border: 2px solid black;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 41px 21px rgba(0, 0, 0, 0.75);
+    align-items: stretch;
+}
+
+.buttonMenuProfile {
+    margin: 5px;
+    padding: 10px 5px;
+    background-color: wheat;
+    color: black;
+    border: 2px solid black;
+    border-radius: 10px;
+    font-size: medium;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.buttonMenuProfile:hover {
+    background-color: firebrick;
+    color:white;
+    cursor: pointer;
+}
+
+.inputsContainerDetailUser {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    grid-column-gap: 10px;
+    grid-row-gap: 10px;
 }

@@ -7,15 +7,25 @@ function PizzaHomePage() {
 
     return (
         <>
-            <Header text="Accueil" />
+            <Header text="Accueil" style={"headerContainerButtons"}>
 
-                <main>
+                <div className="buttonsHeader">
 
-                    <h1>Bienvenue sur le site du Pizzaiolo !</h1>
+                    <Link title="Bouton de connexion" className="buttonsConInc" to="/connexion"> Connexion </Link>
 
-                    <Link title="Voir les pizzas !" className="myButtonHome" to="/pizzas">🍕 Voir les pizzas maintenant ! 🍕</Link>
+                    <Link title="Bouton d'inscription" className="buttonsConInc" to="/inscription"> Inscription </Link>
 
-                </main>
+                </div>
+
+            </Header>
+
+            <main>
+
+                <h1>Bienvenue sur le site du Pizzaiolo !</h1>
+
+                <Link title="Voir les pizzas !" className="myButtonHome" to="/pizzas">🍕 Voir les pizzas maintenant ! 🍕</Link>
+
+            </main>
                 
             <Footer />
         </>

@@ -1,9 +1,9 @@
-function Header({children, text}) {
+function Header({children, text, style}) {
 
     return (
         <header>
 
-            <div className="headerContainer">
+            <div className={style}>
 
                 {children}
 

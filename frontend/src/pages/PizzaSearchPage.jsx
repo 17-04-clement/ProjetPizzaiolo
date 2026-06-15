@@ -24,7 +24,22 @@ function PizzaSearchPage() {
                 setPizzas(data);
             }
             catch (err) {
-                setError(err.message);
+                let message;
+
+                switch (err.message) {
+                    case "Failed to fetch":
+                        message = "Impossible de se connecter au serveur.";
+                        break;
+
+                    case "SERVER_ERROR":
+                        message = "Le serveur a rencontré un problème.";
+                        break;
+
+                    default:
+                        message = "Une erreur inattendue est survenue.";
+                }
+
+                setError(message);
             }
             finally {
                 setLoading(false);
@@ -74,7 +89,7 @@ function PizzaSearchPage() {
 
     return (
         <>
-            <Header text="Recherche de pizzas" >
+            <Header text="Recherche de pizzas" style={"headerContainer"}>
 
                 <Link title="Retour à l'accueil" className="backToHome" to="/"><span className="arrow"></span></Link>
 

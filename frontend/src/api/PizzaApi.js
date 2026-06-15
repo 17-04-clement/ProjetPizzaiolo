@@ -9,6 +9,6 @@ export async function getPizzas() {
 
     const result = await response.json();
 
-    // 👇 ton backend renvoie { success, data, messages }
+    // backend renvoie { success, data, messages }
     return result.data;
 }

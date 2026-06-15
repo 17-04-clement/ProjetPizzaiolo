@@ -52,58 +52,73 @@ Frontend (React)          Backend (C#)
 
 ```
 ProjetPizzaiolo/
-├── public/                 # Fichiers statiques
-├── src/
-│   ├── components/         # Composants réutilisables
-│   │   ├── Footer.jsx
-│   │   └── Header.jsx
-│   ├── pages/              # Pages de l'application
-│   │   ├── PizzaHomePage.jsx
-│   │   ├── PizzaSearchPage.jsx
-│   │   └── PizzaDetailPage.jsx
-│   ├── routes/             # Configuration des routes
-│   │   └── AppRouter.jsx
-│   ├── context/            # Context API (à implémenter)
-│   ├── hooks/              # Custom hooks
-│   │   └── usePizzaFilter.js
-│   │
-│   ├── utils/              # Fonctions utilitaires
-│   ├── styles/             # Feuilles de style
-│   │   └── main.css
-│   ├── App.jsx             # Composant racine
-│   └── main.jsx            # Point d'entrée
-├── eslint.config.js        # Configuration ESLint
-├── package.json            # Dépendances du projet
-├── vite.config.js          # Configuration Vite
-├── index.html              # Fichier HTML principal
-└── README.md               # Ce fichier
-
-ProjetPizzaiolo/
 │
 ├── frontend/
-│   ├── public/             # Fichiers statiques
+│   ├── public/                           # Fichiers statiques
 │   ├── src/          
-│   │   ├── api/
-│   │   ├── components/     # Composants réutilisables
-│   │   ├── hooks/
-│   │   ├── pages/
-│   │   ├── routes/
-│   └── └── styles/
+│   │   ├── api/                          # Fichier connexion et demande de requête du backend
+│   │   │   └── PizzaApi.js         
+│   │   ├── components/                   # Composants réutilisables
+│   │   │   ├── Footer.jsx
+│   │   │   ├── Header.jsx
+│   │   │   └── PizzaLoadingOrError.jsx 
+│   │   ├── hooks/                        # Custom hooks
+│   │   │   └── usePizzaFilter.jsx
+│   │   ├── pages/                        # Pages de l'application
+│   │   │   ├── PizzaDetailPage.jsx
+│   │   │   ├── PizzaDetailUserPage.jsx
+│   │   │   ├── PizzaHomePage.jsx
+│   │   │   ├── PizzaHomeUserPage.jsx
+│   │   │   ├── PizzaLoginPage.jsx
+│   │   │   ├── PizzaSearchPage.jsx
+│   │   │   └── PizzaSignUpPage.jsx
+│   │   ├── routes/ 
+│   │   │   └── AppRouter.jsx 
+│   │   ├── styles/                       # Feuilles de style
+│   │   │   └── main.css        
+│   │   ├── utils/                        # Fonctions utilitaire
+│   │   │   └── helpers.js      
+│   │   ├── App.jsx                       # Composant racine
+│   │   └── main.jsx                      # Point d'entrée
+│   ├── eslint.config.js                  # Configuration ESLint
+│   ├── index.html                        # Fichier HTML principal
+│   ├── package-lock.json                 # Dépendances du projet
+│   ├── package.json                      # Dépendances du projet
+│   └── vite.config.js                    # Configuration Vite
 │
 ├── backend/
-│   ├── Controllers/
-│   ├── Services/
-│   ├── Repository/
-│   ├── DTOs/
-│   ├── Models/
-│   ├── Context/
-│   ├── Middlewares/
-│   ├── Migrations/
-│   └── wwwroot/
+│   ├── Context/                          # Le DBContext (fichier pour la BDD)
+│   │   └── PizzaDbContext.cs
+│   ├── Controllers/                      # Fichiers Controllers (routes des pizzas...)
+│   │   └── PizzaController.cs
+│   ├── DTOs/                             # Fichiers des DTOs, réponses et résultat API
+│   │   ├── Responses/
+│   │   │   └── ApiResponse.cs
+│   │   ├── Results/
+│   │   │   └── Result.cs
+│   │   ├── PizzaCreateDto.cs
+│   │   └── PizzaReadDto.cs
+│   ├── Middlewares/                    # Fichiers des Middlewares
+│   │   └── ExceptionMiddleware.cs
+│   ├── Migrations/...                  # Fichiers des Migrations
+│   ├── Models/                         # Fichiers des Models
+│   │   └── Pizzas.cs                   
+│   ├── Repository/                     # Fichiers Repository
+│   │   ├── IRepository.cs
+│   │   └── PizzaRepository.cs
+│   ├── Services/                       # Fichiers Services
+│   │   ├── IPizzaService.cs
+│   │   └── PizzaRepository.cs
+│   ├── wwwroot/images/pizzas           # Images du serveur backend
+│   ├── appsettings.Developpement.json
+│   ├── appsettings.json
+│   ├── global.json
+│   ├── nuget.config
+│   └── Program.cs                      # Programme principale de lancement du serveur
 │
-├── .gitignore
-├── LICENSE
-└── README.md 
+├── .gitignore                          # le .gitignore
+├── LICENSE                             # La License
+└── README.md                           # Ce fichier
 ```
 
 ## 🚀 Installation et Démarrage

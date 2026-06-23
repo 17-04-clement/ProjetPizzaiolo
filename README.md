@@ -12,8 +12,9 @@ Le projet combine un frontend moderne en **React + Vite** et un backend en **ASP
 - 👀 Consulter une liste de pizzas
 - 🔍 Rechercher et filtrer des pizzas
 - 📄 Voir le détail d’une pizza
-- ➕ Ajouter / modifier / supprimer des pizzas (CRUD via API)
-- 🔐 (future) Authentification utilisateur
+- ➕ Ajouter / modifier / supprimer des pizzas pour l'admin seulement (CRUD via API)
+- 👦 Se créer un compte et consulter la liste des pizzas, mettre en favoris ces pizzas, ...
+- 🔐 Authentification utilisateur
 - ❤️ (future) Système de favoris
 
 ---
@@ -87,38 +88,57 @@ ProjetPizzaiolo/
 │   └── vite.config.js                    # Configuration Vite
 │
 ├── backend/
-│   ├── Context/                          # Le DBContext (fichier pour la BDD)
-│   │   └── PizzaDbContext.cs
-│   ├── Controllers/                      # Fichiers Controllers (routes des pizzas...)
-│   │   └── PizzaController.cs
-│   ├── DTOs/                             # Fichiers des DTOs, réponses et résultat API
+│   ├── Context/                              # Le DBContext (fichier pour la BDD)
+│   │   ├── PizzaDbContext.cs
+│   │   └── UserDbContext.cs
+│   ├── Controllers/                          # Fichiers Controllers (routes des pizzas...)
+│   │   ├── PizzaController.cs
+│   │   ├── UserController.cs
+│   │   └── AuthController.cs
+│   ├── DTOs/                                 # Fichiers des DTOs, réponses et résultat API
 │   │   ├── Responses/
 │   │   │   └── ApiResponse.cs
 │   │   ├── Results/
 │   │   │   └── Result.cs
 │   │   ├── PizzaCreateDto.cs
-│   │   └── PizzaReadDto.cs
-│   ├── Middlewares/                    # Fichiers des Middlewares
+│   │   ├── PizzaReadDto.cs
+│   │   ├── UserCreateDto.cs
+│   │   ├── UserLoginDto.cs
+│   │   ├── UserReadDto.cs
+│   │   ├── UserUpdateDto.cs
+│   │   └── UserUpdatePasswordDto.cs
+│   ├── Enums/                                # Dossiers des Enuménations
+│   │   └── Gender.cs
+│   ├── Extensions/                           # Fichiers builder de l'application et des services utilisé dans Program.cs
+│   │   ├── ApplicationBuilderExtensions.cs 
+│   │   └──ServiceCollectionExtensions.cs 
+│   ├── Middlewares/                          # Fichiers des Middlewares
 │   │   └── ExceptionMiddleware.cs
-│   ├── Migrations/...                  # Fichiers des Migrations
-│   ├── Models/                         # Fichiers des Models
-│   │   └── Pizzas.cs                   
-│   ├── Repository/                     # Fichiers Repository
+│   ├── Migrations/...                        # Fichiers des Migrations
+│   ├── Models/                               # Fichiers des Models
+│   │   ├── Pizzas.cs
+│   │   └── User.cs                          
+│   ├── Repository/                           # Fichiers Repository
 │   │   ├── IRepository.cs
-│   │   └── PizzaRepository.cs
-│   ├── Services/                       # Fichiers Services
+│   │   ├── PizzaRepository.cs
+│   │   ├── IUserRepository.cs
+│   │   └── UserRepository.cs
+│   ├── Services/                             # Fichiers Services
 │   │   ├── IPizzaService.cs
-│   │   └── PizzaRepository.cs
-│   ├── wwwroot/images/pizzas           # Images du serveur backend
+│   │   ├── PizzaService.cs
+│   │   ├── IUserService.cs
+│   │   ├── UserService.cs
+│   │   └── JwtService.cs
+│   ├── wwwroot/images/pizzas                 # Images du serveur backend
 │   ├── appsettings.Developpement.json
 │   ├── appsettings.json
 │   ├── global.json
 │   ├── nuget.config
-│   └── Program.cs                      # Programme principale de lancement du serveur
+│   └── Program.cs                            # Programme principale de lancement du serveur
 │
-├── .gitignore                          # le .gitignore
-├── LICENSE                             # La License
-└── README.md                           # Ce fichier
+├── .gitignore                                # le .gitignore
+├── LICENSE                                   # La License
+└── README.md                                 # Ce fichier
 ```
 
 ## 🚀 Installation et Démarrage
@@ -145,11 +165,11 @@ dotnet run
 
 #### API disponible sur :
 
-https://localhost:7204
+L'API est accessible à `https://localhost:7204`
 
 #### Swagger :
 
-https://localhost:7204/swagger
+Le swagger est accessible à `https://localhost:7204/swagger`
 
 ### 2. Frontend (React) :
 
@@ -160,8 +180,6 @@ npm run dev
 ```
 
 #### Serveur frontend :
-
-http://localhost:5173
 
 Le projet est accessible à `http://localhost:5173` (par défaut avec Vite)
 
@@ -182,18 +200,15 @@ Backend :
 - [x] DTOs + mapping
 - [x] Swagger
 - [x] Middleware global d’erreur
-- [ ] Authentification JWT
-- [ ] Versioning API
+- [x] Authentification JWT
+- [x] Versioning API
 - [ ] Tests unitaires
 
 ## 📝 Fonctionnalités Prévues
 
-- 🔐 Authentification utilisateur (JWT)
 - ❤️ Système de favoris
 - 🧾 Gestion de profil utilisateur
 - 🍕 Création de pizzas personnalisées
-- 🔎 Recherche avancée (backend)
-- 📊 Pagination et filtres API
 
 ## 📌 Objectif du projet
 
@@ -210,4 +225,4 @@ Ce projet est sous licence **MIT**. Voir le fichier [LICENSE](LICENSE) pour plus
 
 ---
 
-**Bon appétit ! 🍽️ avec des bonnes pizzas ! ^^ !**
+**Et bon appétit ! 🍽️ avec des bonnes pizzas ! ^^ !**

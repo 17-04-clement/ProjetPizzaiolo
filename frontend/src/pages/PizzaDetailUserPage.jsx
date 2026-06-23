@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 
-import { getUserCurent } from "../utils/helpers";
+import { getUserCurent, birthdayFormatting } from "../utils/helpers";
 
 function PizzaDetailUserPage(){
 
@@ -36,10 +36,10 @@ function PizzaDetailUserPage(){
                         <dd className="pizzaDetailValue">{user.emailUser}</dd>
 
                         <dt className="pizzaDetailLabel">Date de naissance :</dt>
-                        <dd className="pizzaDetailValue">{user.birthdayUser}</dd>
+                        <dd className="pizzaDetailValue">{birthdayFormatting(user.birthdayUser)}</dd>
 
                         <dt className="pizzaDetailLabel">Sexe :</dt>
-                        <dd className="pizzaDetailValue">{user.sexUser}</dd>
+                        <dd className="pizzaDetailValue">{user.genderUser}</dd>
 
                         <dt className="pizzaDetailLabel">Téléphone :</dt>
                         <dd className="pizzaDetailValue">{user.phoneUser}</dd>

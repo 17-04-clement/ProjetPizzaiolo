@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 
-import { getUsers, strUpperCaseFirst, birthdayFormatting } from "../utils/helpers";
+import { getUsers, strUpperCaseFirst } from "../utils/helpers";
 
 function PizzaSingUpPage(){
     const navigate = useNavigate()
@@ -17,7 +17,7 @@ function PizzaSingUpPage(){
         passwordUser: "",
         passwordConfirmUser: "",
         birthdayUser: "",
-        sexUser: "",
+        genderUser: "",
         phoneUser: "",
         postalCodeUser: ""
     });
@@ -88,7 +88,6 @@ function PizzaSingUpPage(){
             lastNameUser: `${strUpperCaseFirst(formData.lastNameUser)}`,
             firstNameUser: `${strUpperCaseFirst(formData.firstNameUser)}`,
             pseudoUser: `${strUpperCaseFirst(formData.pseudoUser)}`,
-            birthdayUser: `${birthdayFormatting(formData.birthdayUser)}`,
             phoneUser: `+33${formData.phoneUser}`,
         };
 
@@ -160,11 +159,11 @@ function PizzaSingUpPage(){
                             <div className="sexeContainerRadio">
                                 <div>
                                     <label htmlFor="sexHomme">Homme</label>
-                                    <input className="inputformUser" type="radio" id='sexHomme' name='sexUser' value="homme" checked={formData.sexUser === "homme"} onChange={handleChange} required/>
+                                    <input className="inputformUser" type="radio" id='sexHomme' name='genderUser' value="homme" checked={formData.genderUser === "homme"} onChange={handleChange} required/>
                                 </div>
                                 <div>
                                     <label htmlFor="sexFemme">Femme</label>
-                                    <input className="inputformUser" type="radio" id='sexFemme' name='sexUser' value="femme" checked={formData.sexUser === "femme"} onChange={handleChange} required/>
+                                    <input className="inputformUser" type="radio" id='sexFemme' name='genderUser' value="femme" checked={formData.genderUser === "femme"} onChange={handleChange} required/>
                                 </div>
                             </div>
                         </div>

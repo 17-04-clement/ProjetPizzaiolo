@@ -1,12 +1,12 @@
 ﻿/*
- * ContosoPizza - Services/IPizzaService.cs
+ * ProjetPizzaiolo - Services/IPizzaService.cs
  * Rôle : interface décrivant les opérations métier disponibles pour les pizzas.
  */
+
 using ProjetPizzaiolo.DTOs;
 using ProjetPizzaiolo.DTOs.Results;
 
 namespace ProjetPizzaiolo.Services;
-
 public interface IPizzaService
 {
     Task<IEnumerable<PizzaReadDto>> GetAll();

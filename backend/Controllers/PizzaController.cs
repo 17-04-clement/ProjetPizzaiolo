@@ -1,15 +1,19 @@
 /*
- * ContosoPizza - Controllers/PizzaController.cs
- * R�gle : API controller pour g�rer les op�rations CRUD sur les pizzas.
+ * ProjetPizzaiolo - Controllers/PizzaController.cs
+ * Régle : API controller pour gérer les opérations CRUD sur les pizzas.
  */
+
+using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using ProjetPizzaiolo.DTOs;
 using ProjetPizzaiolo.DTOs.Responses;
 using ProjetPizzaiolo.DTOs.Results;
 using ProjetPizzaiolo.Services;
-using Microsoft.AspNetCore.Mvc;
 
 namespace ProjetPizzaiolo.Controllers;
 
+[Authorize(Roles = "Admin")]
 [ApiController]
 [ApiVersion("1.0")]
 [Route("api/v{version:apiVersion}/pizzas")]
@@ -18,6 +22,7 @@ public class PizzaController(IPizzaService pizzaService) : ControllerBase
     private readonly IPizzaService _pizzaService = pizzaService;
 
     // GET ALL
+    [AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -27,10 +32,12 @@ public class PizzaController(IPizzaService pizzaService) : ControllerBase
     }
 
     // GET BY ID
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public async Task<IActionResult> Get(int id)
     {
         var result = await _pizzaService.Get(id);
+
         return HandleResult(result);
     }
 

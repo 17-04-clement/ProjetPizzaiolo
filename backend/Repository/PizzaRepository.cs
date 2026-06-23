@@ -1,7 +1,8 @@
 /*
- * ContosoPizza - Repository/PizzaRepository.cs
+ * ProjetPizzaiolo - Repository/PizzaRepository.cs
  * Rôle : implémentation concrète du repository pour les pizzas.
  */
+
 using ProjetPizzaiolo.Models;
 using ProjetPizzaiolo.Context;
 using Microsoft.EntityFrameworkCore;

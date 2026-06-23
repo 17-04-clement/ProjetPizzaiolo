@@ -1,7 +1,8 @@
 /*
- * ContosoPizza - Services/PizzaServices.cs
+ * ProjetPizzaiolo - Services/PizzaServices.cs
  * Rôle : implémentation des règles métiers pour la gestion des pizzas.
  */
+
 using ProjetPizzaiolo.DTOs;
 using ProjetPizzaiolo.DTOs.Results;
 using ProjetPizzaiolo.Models;
@@ -62,7 +63,7 @@ public class PizzaService(IRepository<Pizza> repo) : IPizzaService
 
         await _repo.Add(pizza);
 
-        var result = new PizzaReadDto
+        return Result<PizzaReadDto>.Ok(new PizzaReadDto
         {
             Id = pizza.Id,
             Name = pizza.Name,
@@ -71,36 +72,34 @@ public class PizzaService(IRepository<Pizza> repo) : IPizzaService
             Description = pizza.Description,
             Ingredients = pizza.Ingredients,
             ImageURL = pizza.ImageURL
-        };
-
-        return Result<PizzaReadDto>.Ok(result);
+        });
     }
 
     public async Task<Result<PizzaReadDto>> Update(int id, PizzaCreateDto dto)
     {
-        var existing = await _repo.Get(id);
+        var pizza = await _repo.Get(id);
 
-        if (existing == null)
+        if (pizza == null)
             return Result<PizzaReadDto>.Fail("Pizza not found");
 
-        existing.Name = dto.Name;
-        existing.ContainsGluten = dto.ContainsGluten;
-        existing.Price = dto.Price;
-        existing.Description = dto.Description;
-        existing.Ingredients = dto.Ingredients;
-        existing.ImageURL = dto.ImageURL;
+        pizza.Name = dto.Name;
+        pizza.ContainsGluten = dto.ContainsGluten;
+        pizza.Price = dto.Price;
+        pizza.Description = dto.Description;
+        pizza.Ingredients = dto.Ingredients;
+        pizza.ImageURL = dto.ImageURL;
 
-        await _repo.Update(existing);
+        await _repo.Update(pizza);
 
         return Result<PizzaReadDto>.Ok(new PizzaReadDto
         {
-            Id = existing.Id,
-            Name = existing.Name,
-            ContainsGluten = existing.ContainsGluten,
-            Price = existing.Price,
-            Description = existing.Description,
-            Ingredients = existing.Ingredients,
-            ImageURL = existing.ImageURL
+            Id = pizza.Id,
+            Name = pizza.Name,
+            ContainsGluten = pizza.ContainsGluten,
+            Price = pizza.Price,
+            Description = pizza.Description,
+            Ingredients = pizza.Ingredients,
+            ImageURL = pizza.ImageURL
         });
     }
 

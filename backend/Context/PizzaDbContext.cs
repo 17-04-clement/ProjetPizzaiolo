@@ -1,7 +1,8 @@
 /*
- * ContosoPizza - Context/PizzaDbContext.cs
+ * ProjetPizzaiolo - Context/PizzaDbContext.cs
  * Rôle : DbContext Entity Framework pour les pizzas; configuration du modèle.
  */
+
 using Microsoft.EntityFrameworkCore;
 using ProjetPizzaiolo.Models;
 

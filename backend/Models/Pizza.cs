@@ -1,7 +1,8 @@
 /*
- * ContosoPizza - Models/Pizza.cs
+ * ProjetPizzaiolo - Models/Pizza.cs
  * Rôle : entité Pizza représentant le modèle de données principal.
  */
+
 using System.ComponentModel.DataAnnotations;
 
 namespace ProjetPizzaiolo.Models;

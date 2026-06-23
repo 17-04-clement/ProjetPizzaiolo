@@ -1,8 +1,8 @@
 ﻿/*
- * ContosoPizza - Middlewares/ExceptionMiddleware.cs
- * Rôle : intercepteur global pour capturer les exceptions non gérées et retourner
- * une réponse JSON standardisée.
+ * ProjetPizzaiolo - Middlewares/ExceptionMiddleware.cs
+ * Rôle : intercepteur global pour capturer les exceptions non gérées et retourner une réponse JSON standardisée.
  */
+
 using ProjetPizzaiolo.DTOs.Responses;
 using System.Text.Json;
 

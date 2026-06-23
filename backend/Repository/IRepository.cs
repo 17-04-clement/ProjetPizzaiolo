@@ -1,7 +1,8 @@
 /*
- * ContosoPizza - Repository/IRepository.cs
- * Rôle : contrat générique pour les opérations de persistance.
+ * ProjetPizzaiolo - Repository/IRepository.cs
+ * Rôle : interface pour les opérations de persistance.
  */
+
 namespace ProjetPizzaiolo.Repository;
 
 public interface IRepository<T>

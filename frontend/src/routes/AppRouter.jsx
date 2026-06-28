@@ -6,6 +6,7 @@ import PizzaSingUpPage from "../pages/PizzaSignUpPage.jsx";
 import PizzaLoginPage from "../pages/PizzaLoginPage.jsx";
 import PizzaHomePageUser from "../pages/PizzaHomeUserPage.jsx"
 import PizzaDetailUserPage from "../pages/PizzaDetailUserPage.jsx";
+import PizzaSearchUserPage from "../pages/PizzaSearchUserPage.jsx";
 
 function AppRouter() {
     return (
@@ -26,6 +27,8 @@ function AppRouter() {
                 <Route path="/dashboard" element={<PizzaHomePageUser/>} />
 
                 <Route path="/dashboard/profile" element={<PizzaDetailUserPage/>} />
+
+                <Route path="dashboard/users" element={<PizzaSearchUserPage/>} />
                 
             </Routes>
 

@@ -1,13 +1,45 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom"
 
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 
-import { getUserCurent, birthdayFormatting } from "../utils/helpers";
+import { formatBirthDate, formatGenderFR } from "../utils/helpers";
+import { getUserCurent } from "../api/UserApi";
 
 function PizzaDetailUserPage(){
 
-    const user = getUserCurent();
+    const [user, setUser] = useState(() => {
+        const savedUser = localStorage.getItem("user");
+        return savedUser ? JSON.parse(savedUser) : null;
+    });
+
+    useEffect(() => {
+
+        const token = localStorage.getItem("token");
+        const savedUser = localStorage.getItem("user");
+
+        let parsedUser;
+
+        try {
+            parsedUser = JSON.parse(savedUser);
+        } catch (e) {
+            console.error(e);
+            return;
+        }
+
+        async function loadUser() {
+            try {
+                const freshUser = await getUserCurent(parsedUser.id, token);
+                setUser(freshUser);
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        loadUser();
+
+    }, []);
 
     return (
         <>
@@ -24,28 +56,28 @@ function PizzaDetailUserPage(){
                     <dl className="pizzaDetailList">
 
                         <dt className="pizzaDetailLabel">Nom :</dt>
-                        <dd className="pizzaDetailValue">{user.lastNameUser}</dd>
+                        <dd className="pizzaDetailValue">{user.lastName}</dd>
 
                         <dt className="pizzaDetailLabel">Prénom :</dt>
-                        <dd className="pizzaDetailValue">{user.firstNameUser}</dd>
+                        <dd className="pizzaDetailValue">{user.firstName}</dd>
 
                         <dt className="pizzaDetailLabel">Pseudo :</dt>
-                        <dd className="pizzaDetailValue">{user.pseudoUser}</dd>
+                        <dd className="pizzaDetailValue">{user.userName}</dd>
 
                         <dt className="pizzaDetailLabel">Email :</dt>
-                        <dd className="pizzaDetailValue">{user.emailUser}</dd>
+                        <dd className="pizzaDetailValue">{user.email}</dd>
 
                         <dt className="pizzaDetailLabel">Date de naissance :</dt>
-                        <dd className="pizzaDetailValue">{birthdayFormatting(user.birthdayUser)}</dd>
+                        <dd className="pizzaDetailValue">{formatBirthDate(user.birthDate)}</dd>
 
                         <dt className="pizzaDetailLabel">Sexe :</dt>
-                        <dd className="pizzaDetailValue">{user.genderUser}</dd>
+                        <dd className="pizzaDetailValue">{formatGenderFR(user.gender)}</dd>
 
                         <dt className="pizzaDetailLabel">Téléphone :</dt>
-                        <dd className="pizzaDetailValue">{user.phoneUser}</dd>
+                        <dd className="pizzaDetailValue">{user.phoneNumber}</dd>
 
                         <dt className="pizzaDetailLabel">Code postale :</dt>
-                        <dd className="pizzaDetailValue">{user.postalCodeUser}</dd>
+                        <dd className="pizzaDetailValue">{user.postalCode}</dd>
 
                     </dl>
 

@@ -4,17 +4,17 @@ import { Link, useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 
-import { getUsers } from "../utils/helpers";
+import { loginUser } from "../api/UserApi";
 
 function PizzaLoginPage(){
     const navigate = useNavigate();
+
+    const [error, setError] = useState("");
 
     const [formData, setFormData] = useState({
         emailUser: "",
         passwordUser: ""
     });
-
-    const [error, setError] = useState("");
 
     function handleChange(e){
         const { name, value } = e.target;
@@ -29,27 +29,24 @@ function PizzaLoginPage(){
         }));
     }
 
-    const handleSubmit = (event) => {
-        event.preventDefault(); // empêche le rechargement de la page
-        
-        const users = getUsers();
+    const handleSubmit = async (event) => {
+        event.preventDefault();
 
-        // vérifier si user existe déjà
-        const userExists = users.find((u) => u.emailUser === formData.emailUser);
+        try {
+            const result = await loginUser({
+                email: formData.emailUser,
+                password: formData.passwordUser
+            });
 
-        if(!userExists){
-            setError("Cet adresse mail n'est associé à aucun compte utilisateur");
-            return;
+            // stockage token (avec le localStorage pour l'instant au lieu de HttpOnly Cookie...)
+            localStorage.setItem("token", result.token);
+            localStorage.setItem("user", JSON.stringify(result.user));
+
+            navigate("/dashboard");
+
+        } catch {
+            setError("Email ou mot de passe incorrect");
         }
-
-        if(!(userExists.passwordUser === formData.passwordUser)){
-            setError("Le mot de passe est incorrecte, veuillez réessayer s'il vous plait...");
-            return;
-        }
-
-        localStorage.setItem("userCurent", JSON.stringify(userExists));
-        navigate("/dashboard")
-
     };
 
     return (
@@ -70,7 +67,7 @@ function PizzaLoginPage(){
 
                         <div className="inputLabelContainer inputLabelContainerConnexion">
                             <label className="labelUser labelUserConnexion" htmlFor="emailUser">Email :</label>
-                            <input className="inputformUser" type="email" id='emailUser' name='emailUser' maxLength="75" autoComplete="email" placeholder="Votre email" value={formData.email} onChange={handleChange} required/>
+                            <input className="inputformUser" type="email" id='emailUser' name='emailUser' maxLength="75" autoComplete="email" placeholder="Votre email" value={formData.emailUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer inputLabelContainerConnexion">

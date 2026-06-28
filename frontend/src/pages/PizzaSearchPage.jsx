@@ -1,12 +1,13 @@
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { useEffect, useState } from "react";
+
 import { getPizzas } from "../api/PizzaApi";
 
 import Footer from "../components/Footer"
 import Header from "../components/Header"
+import PizzaLoadingOrError from "../components/PizzaLoadingOrError";
 
 import { usePizzaFilter } from "../hooks/usePizzaFilter";
-import PizzaLoadingOrError from "../components/PizzaLoadingOrError";
 
 function PizzaSearchPage() {
     const navigate = useNavigate()
@@ -38,7 +39,6 @@ function PizzaSearchPage() {
                     default:
                         message = "Une erreur inattendue est survenue.";
                 }
-
                 setError(message);
             }
             finally {
@@ -148,6 +148,7 @@ function PizzaSearchPage() {
                                 </tr>
                             ))}
                         </tbody>
+                        
                     </table>
 
                 </div>

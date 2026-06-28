@@ -4,10 +4,13 @@ import { Link, useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 
-import { getUsers, strUpperCaseFirst } from "../utils/helpers";
+import { capitalizeFirstLetter } from "../utils/helpers";
+import { saveUser, loginUser } from "../api/UserApi";
 
 function PizzaSingUpPage(){
     const navigate = useNavigate()
+
+    const [error, setError] = useState("");
 
     const [formData, setFormData] = useState({
         lastNameUser: "",
@@ -21,33 +24,6 @@ function PizzaSingUpPage(){
         phoneUser: "",
         postalCodeUser: ""
     });
-
-    const [error, setError] = useState("");
-
-    function saveUsers(user) {
-        localStorage.setItem("users", JSON.stringify(user));
-        localStorage.setItem("userCurent", JSON.stringify(user));
-    }
-
-    function register(userData) {
-        const users = getUsers();
-
-        // vérifier si user existe déjà
-        const exists = users.find((u) => u.emailUser === userData.emailUser);
-
-        if (exists) {
-            setError("Il existe déjà un compte utilisateur associé à cet email, veuillez réessayer avec une autre adresse mail s'il vous plait...");
-            return;
-        }
-
-        const newUser = userData;
-
-        const updatedUsers = [...users, newUser];
-
-        saveUsers(updatedUsers);
-
-        return newUser;
-    }
 
     function handleChange(e) {
         const { name, value, type, checked } = e.target;
@@ -72,35 +48,42 @@ function PizzaSingUpPage(){
         }));
     }
 
-    const handleSubmit = (event) => {
-        event.preventDefault(); // empêche le rechargement de la page
+    const handleSubmit = async (event) => {
+        event.preventDefault();
 
         if (formData.passwordUser !== formData.passwordConfirmUser) {
-            setError("Les mots de passe ne correspondent pas, veuillez réessayer s'il vous plait...");
+            setError("Les mots de passe ne correspondent pas");
             return;
         }
 
-        setError("");
+        try {
+            const registerPayload = {
+                lastName: capitalizeFirstLetter(formData.lastNameUser),
+                firstName: capitalizeFirstLetter(formData.firstNameUser),
+                userName: capitalizeFirstLetter(formData.pseudoUser),
+                email: formData.emailUser,
+                password: formData.passwordUser,
+                birthDate: formData.birthdayUser,
+                gender: formData.genderUser,
+                phoneNumber: `+33${formData.phoneUser}`,
+                postalCode: formData.postalCodeUser
+            };
 
-        // Mise en forme de quelques données...
-        const userData = {
-            ...formData,
-            lastNameUser: `${strUpperCaseFirst(formData.lastNameUser)}`,
-            firstNameUser: `${strUpperCaseFirst(formData.firstNameUser)}`,
-            pseudoUser: `${strUpperCaseFirst(formData.pseudoUser)}`,
-            phoneUser: `+33${formData.phoneUser}`,
-        };
+            await saveUser(registerPayload);
 
-        // fonction de test avec le localstorage
-        let response = register(userData)
+            const result = await loginUser({
+                email: registerPayload.email,
+                password: registerPayload.password
+            });
 
-        // Quand je ferais avec le backend il faudra faire avec : fetch(..., { body: JSON.stringify(userData) })
+            localStorage.setItem("token", result.token);
+            localStorage.setItem("user", JSON.stringify(result.user));
 
-        if(response){
-            localStorage.setItem("userCurent", JSON.stringify(userData));
-            navigate("/dashboard")
+            navigate("/dashboard");
+
+        } catch (error) {
+            setError(error.message);
         }
-
     };
 
     return (
@@ -131,12 +114,12 @@ function PizzaSingUpPage(){
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor="pseudoUser">Pseudo :</label>
-                            <input className="inputformUser" type="text" id='pseudoUser' name='pseudoUser' maxLength="30" placeholder="Votre pseudo" value={formData.pseudo} onChange={handleChange} required/>
+                            <input className="inputformUser" type="text" id='pseudoUser' name='pseudoUser' maxLength="30" placeholder="Votre pseudo" value={formData.pseudoUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor="emailUser">Email :</label>
-                            <input className="inputformUser" type="email" id='emailUser' name='emailUser' maxLength="75" autoComplete="email" placeholder="Votre email" value={formData.email} onChange={handleChange} required/>
+                            <input className="inputformUser" type="email" id='emailUser' name='emailUser' maxLength="75" autoComplete="email" placeholder="Votre email" value={formData.emailUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
@@ -151,21 +134,18 @@ function PizzaSingUpPage(){
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor='birthdayUser'>Date de naissance :</label>
-                            <input className="inputformUser" type="date" id="birthdayUser" name="birthdayUser" value={formData.birthday} onChange={handleChange} required/>
+                            <input className="inputformUser" type="date" id="birthdayUser" name="birthdayUser" value={formData.birthdayUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
-                            <label className="labelUser" htmlFor="sexHomme">Sexe :</label>
-                            <div className="sexeContainerRadio">
-                                <div>
-                                    <label htmlFor="sexHomme">Homme</label>
-                                    <input className="inputformUser" type="radio" id='sexHomme' name='genderUser' value="homme" checked={formData.genderUser === "homme"} onChange={handleChange} required/>
-                                </div>
-                                <div>
-                                    <label htmlFor="sexFemme">Femme</label>
-                                    <input className="inputformUser" type="radio" id='sexFemme' name='genderUser' value="femme" checked={formData.genderUser === "femme"} onChange={handleChange} required/>
-                                </div>
-                            </div>
+                            <label className="labelUser" htmlFor="genderUser">Sexe :</label>
+                            <select className="inputformUser" id="genderUser" name="genderUser" value={formData.genderUser} onChange={handleChange} required>
+                                <option value="">Sélectionnez...</option>
+                                <option value="Male">Homme</option>
+                                <option value="Female">Femme</option>
+                                <option value="Other">Autre</option>
+                                <option value="Unknown">Inconnu</option>
+                            </select>
                         </div>
 
                         <div className="inputLabelContainer">

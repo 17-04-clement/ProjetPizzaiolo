@@ -1,9 +1,17 @@
-// Fonctions utilitaires
+// CONSTANTES :
 
-// fonction retourant les initials de l'utilisateur (de son nom et prénom)
+const GENDERS = {
+    Male: "Homme",
+    Female: "Femme",
+    Other: "Autre",
+};
+
+// Fonctions utilitaires :
+
+// Fonction retournant les initiales de l'utilisateur
 export function getInitiales(prenom, nom) {
-    const p = prenom?.trim();
-    const n = nom?.trim();
+    const p = String(prenom ?? "").trim();
+    const n = String(nom ?? "").trim();
 
     if (!p || !n) return "";
 
@@ -11,35 +19,26 @@ export function getInitiales(prenom, nom) {
 }
 
 // Fonction pour mettre la première lettre en majuscule
-export function strUpperCaseFirst(stringValue) {
-    // On convertit la valeur en string
-    const string = String(stringValue); 
-    
-    // On vérifie si la chaîne n'est pas vide
-    if (!string) return ""; 
-    
-    return (string[0].toUpperCase() + string.slice(1));
+export function capitalizeFirstLetter(stringValue) {
+    if (typeof stringValue !== "string" || !stringValue) return "";
+
+    return stringValue[0].toUpperCase() + stringValue.slice(1);
 }
 
-// Fonctions pour tester la sauvegarde et tester avec la connexion (avant de faire avec le backend) :
-export function getUsers() {
-    return JSON.parse(localStorage.getItem("users")) || [];
-}
+// Fonction utilitaire de mise en forme de la date de naissance de l'utilisateur
+export function formatBirthDate(birthdayValue) {
+    if (!birthdayValue || typeof birthdayValue !== "string") return "";
 
-export function getUserCurent() {
-    return JSON.parse(localStorage.getItem("userCurent")) || [];
-}
+    const datePart = (birthdayValue ?? "").split("T")[0];
 
-// Fonction utilitaire de mise en forme d'une date de naissance
-export function birthdayFormatting(birthdayValue) {
-    // birthdayValue est de la forme : yyyy-mm-dd (et obligatoirement des chiffres)
-    if (typeof birthdayValue !== "string") return "";
+    const [year, month, day] = datePart.split("-");
 
-    // Vérifie le format exact YYYY-MM-DD
-    const match = birthdayValue.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (!match) return "";
-
-    const [, year, month, day] = match;
+    if (!year || !month || !day) return "";
 
     return `${day}/${month}/${year}`;
+}
+
+// Fonction utilitaire pour la traduction français du genre de l'utilisateur
+export function formatGenderFR(genderValue) {
+    return GENDERS[genderValue] ?? "Inconnu";
 }

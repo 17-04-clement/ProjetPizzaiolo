@@ -58,7 +58,8 @@ ProjetPizzaiolo/
 │   ├── public/                           # Fichiers statiques
 │   ├── src/          
 │   │   ├── api/                          # Fichier connexion et demande de requête du backend
-│   │   │   └── PizzaApi.js         
+│   │   │   ├── PizzaApi.js
+│   │   │   └── UserApi.js
 │   │   ├── components/                   # Composants réutilisables
 │   │   │   ├── Footer.jsx
 │   │   │   ├── Header.jsx
@@ -72,6 +73,7 @@ ProjetPizzaiolo/
 │   │   │   ├── PizzaHomeUserPage.jsx
 │   │   │   ├── PizzaLoginPage.jsx
 │   │   │   ├── PizzaSearchPage.jsx
+│   │   │   ├── PizzaSearchUserPage.jsx
 │   │   │   └── PizzaSignUpPage.jsx
 │   │   ├── routes/ 
 │   │   │   └── AppRouter.jsx 
@@ -193,6 +195,7 @@ Frontend :
 - [x] Recherche + filtres
 - [x] Custom hook (usePizzaFilter)
 - [x] Intégration API backend
+- [ ] Tests unitaires
 
 Backend :
 - [x] API REST (CRUD pizzas)

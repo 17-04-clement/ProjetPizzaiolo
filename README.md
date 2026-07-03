@@ -63,7 +63,8 @@ ProjetPizzaiolo/
 │   │   ├── components/                   # Composants réutilisables
 │   │   │   ├── Footer.jsx
 │   │   │   ├── Header.jsx
-│   │   │   └── PizzaLoadingOrError.jsx 
+│   │   │   ├── PizzaLoadingOrError.jsx
+│   │   │   └── UserMessageUpdate.jsx 
 │   │   ├── hooks/                        # Custom hooks
 │   │   │   └── usePizzaFilter.jsx
 │   │   ├── pages/                        # Pages de l'application
@@ -74,7 +75,9 @@ ProjetPizzaiolo/
 │   │   │   ├── PizzaLoginPage.jsx
 │   │   │   ├── PizzaSearchPage.jsx
 │   │   │   ├── PizzaSearchUserPage.jsx
-│   │   │   └── PizzaSignUpPage.jsx
+│   │   │   ├── PizzaSignUpPage.jsx
+│   │   │   ├── PizzaDetailUserUpdatePage.jsx
+│   │   │   └── PizzaDetailUserUpdatePasswordPage.jsx
 │   │   ├── routes/ 
 │   │   │   └── AppRouter.jsx 
 │   │   ├── styles/                       # Feuilles de style

@@ -26,19 +26,34 @@ export function capitalizeFirstLetter(stringValue) {
 }
 
 // Fonction utilitaire de mise en forme de la date de naissance de l'utilisateur
-export function formatBirthDate(birthdayValue) {
-    if (!birthdayValue || typeof birthdayValue !== "string") return "";
+function getDatePart(date) {
+    return date?.split("T")[0] ?? "";
+}
 
-    const datePart = (birthdayValue ?? "").split("T")[0];
+export function formatBirthDate(date) {
+    const datePart = getDatePart(date);
+
+    if (!datePart) return "";
 
     const [year, month, day] = datePart.split("-");
 
-    if (!year || !month || !day) return "";
-
     return `${day}/${month}/${year}`;
+}
+
+export function formatBirthDateForInput(date) {
+    return getDatePart(date);
 }
 
 // Fonction utilitaire pour la traduction français du genre de l'utilisateur
 export function formatGenderFR(genderValue) {
     return GENDERS[genderValue] ?? "Inconnu";
+}
+
+export function formatPhoneNumberInput(phoneNumberValue) {
+    if (!phoneNumberValue || typeof phoneNumberValue !== "string") return "";
+
+    // Supprimer le +33 et les espaces éventuels
+    const cleanedNumber = phoneNumberValue.replace(/\s+/g, "").replace(/^\+33/, "");
+
+    return cleanedNumber;
 }

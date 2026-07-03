@@ -82,6 +82,15 @@ function PizzaDetailUserPage(){
                     </dl>
 
                 </div>
+
+                
+                <div className="pizzaDetailButtonContainer">
+
+                    <Link className="pizzaUpdateProfileButton" to="/dashboard/profile/update">Mettre à jour mes informations</Link>
+
+                    <Link className="pizzaUpdateProfileButton" to="/dashboard/profile/update-password">Modifier mon mot de passe</Link>
+
+                </div>
             
             </main>
 

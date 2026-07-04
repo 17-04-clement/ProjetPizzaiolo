@@ -61,23 +61,34 @@ ProjetPizzaiolo/
 │   │   │   ├── PizzaApi.js
 │   │   │   └── UserApi.js
 │   │   ├── components/                   # Composants réutilisables
-│   │   │   ├── Footer.jsx
-│   │   │   ├── Header.jsx
-│   │   │   ├── PizzaLoadingOrError.jsx
-│   │   │   └── UserMessageUpdate.jsx 
+│   │   │   ├── layouts/
+│   │   │   │   ├── Footer.jsx
+│   │   │   │   └── Header.jsx
+│   │   │   ├── ui/
+│   │   │   │   ├── PizzaLoadingOrError.jsx
+│   │   │   │   └── UserMessageUpdate.jsx
+│   │   ├── context/                      # Contexte
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── AuthProvider.jsx
 │   │   ├── hooks/                        # Custom hooks
-│   │   │   └── usePizzaFilter.jsx
+│   │   │   ├── usePizzaFilter.jsx
+│   │   │   ├── useAuth.jsx
+│   │   │   ├── useAuthSession.jsx
+│   │   │   └── useUserManagement.jsx
 │   │   ├── pages/                        # Pages de l'application
-│   │   │   ├── PizzaDetailPage.jsx
-│   │   │   ├── PizzaDetailUserPage.jsx
-│   │   │   ├── PizzaHomePage.jsx
-│   │   │   ├── PizzaHomeUserPage.jsx
-│   │   │   ├── PizzaLoginPage.jsx
-│   │   │   ├── PizzaSearchPage.jsx
-│   │   │   ├── PizzaSearchUserPage.jsx
-│   │   │   ├── PizzaSignUpPage.jsx
-│   │   │   ├── PizzaDetailUserUpdatePage.jsx
-│   │   │   └── PizzaDetailUserUpdatePasswordPage.jsx
+│   │   │   ├── auth/
+│   │   │   │   ├── UserLoginPage.jsx
+│   │   │   │   └── UserSignUpPage.jsx
+│   │   │   ├── pizza/
+│   │   │   │   ├── PizzaDetailPage.jsx
+│   │   │   │   ├── PizzaHomePage.jsx
+│   │   │   │   └── PizzaSearchPage.jsx
+│   │   │   ├── user/
+│   │   │   │   ├── UserAdminSearchPage.jsx
+│   │   │   │   ├── UserDetailPage.jsx
+│   │   │   │   ├── UserHomePage.jsx
+│   │   │   │   ├── UserUpdateInformationsPage.jsx
+│   │   │   │   └── UserUpdatePasswordPage.jsx
 │   │   ├── routes/ 
 │   │   │   └── AppRouter.jsx 
 │   │   ├── styles/                       # Feuilles de style

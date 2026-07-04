@@ -1,13 +1,16 @@
-import { useState } from "react";
-import { Link, useNavigate } from 'react-router-dom'
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import Header from '@/components/layouts/Header';
+import Footer from '@/components/layouts/Footer';
 
-import { loginUser } from "../api/UserApi";
+import { useAuth } from "@/hooks/useAuth";
+import { loginUser } from '@/api/UserApi';
 
-function PizzaLoginPage(){
+function UserLoginPage(){
+
     const navigate = useNavigate();
+    const { login } = useAuth();
 
     const [error, setError] = useState("");
 
@@ -38,9 +41,7 @@ function PizzaLoginPage(){
                 password: formData.passwordUser
             });
 
-            // stockage token (avec le localStorage pour l'instant au lieu de HttpOnly Cookie...)
-            localStorage.setItem("token", result.token);
-            localStorage.setItem("user", JSON.stringify(result.user));
+            login(result.user, result.token);
 
             navigate("/dashboard");
 
@@ -93,7 +94,7 @@ function PizzaLoginPage(){
 
             <Footer/>
         </>
-    )
+    );
 }
 
-export default PizzaLoginPage
+export default UserLoginPage;

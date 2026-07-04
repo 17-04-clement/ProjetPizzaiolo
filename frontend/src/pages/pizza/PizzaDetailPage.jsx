@@ -1,12 +1,12 @@
-import { useLocation } from "react-router-dom"
-import { Link } from "react-router-dom"
+import { useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
-import Footer from "../components/Footer"
-import Header from "../components/Header"
+import Header from '@/components/layouts/Header';
+import Footer from '@/components/layouts/Footer';
 
 function PizzaDetailPage() {
 
-    const pizza = useLocation().state.pizza
+    const pizza = useLocation().state.pizza;
 
     return (
         <>
@@ -48,7 +48,7 @@ function PizzaDetailPage() {
 
             <Footer />
         </>
-    )
+    );
 }
 
-export default PizzaDetailPage
+export default PizzaDetailPage;

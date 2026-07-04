@@ -12,7 +12,7 @@ function Header({children, text, style}) {
             </div>
 
         </header>
-    )
+    );
 }
 
-export default Header
+export default Header;

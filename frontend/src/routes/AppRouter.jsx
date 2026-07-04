@@ -1,16 +1,56 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import PizzaHomePage from "../pages/PizzaHomePage.jsx";
-import PizzaSearchPage from "../pages/PizzaSearchPage.jsx";
-import PizzaDetailPage from "../pages/PizzaDetailPage.jsx";
-import PizzaSingUpPage from "../pages/PizzaSignUpPage.jsx";
-import PizzaLoginPage from "../pages/PizzaLoginPage.jsx";
-import PizzaHomePageUser from "../pages/PizzaHomeUserPage.jsx"
-import PizzaDetailUserPage from "../pages/PizzaDetailUserPage.jsx";
-import PizzaSearchUserPage from "../pages/PizzaSearchUserPage.jsx";
-import PizzaDetailUserUpdatePage from "../pages/PizzaDetailUserUpdatePage.jsx";
-import PizzaDetailUserUpdatePassword from "../pages/PizzaDetailUserUpdatePassword.jsx";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+
+import PizzaHomePage from '@/pages/pizza/PizzaHomePage.jsx';
+import PizzaSearchPage from '@/pages/pizza/PizzaSearchPage.jsx';
+import PizzaDetailPage from '@/pages/pizza/PizzaDetailPage.jsx';
+
+import UserSignUpPage from '@/pages/auth/UserSignUpPage.jsx';
+import UserLoginPage from '@/pages/auth/UserLoginPage.jsx';
+
+import UserHomePage from '@/pages/user/UserHomePage.jsx';
+import UserDetailPage from '@/pages/user/UserDetailPage.jsx';
+import UserAdminSearchPage from '@/pages/user/UserAdminSearchPage.jsx';
+import UserUpdateInformationsPage from '@/pages/user/UserUpdateInformationsPage.jsx';
+import UserUpdatePasswordPage from '@/pages/user/UserUpdatePasswordPage.jsx';
+
+import { useAuth } from '@/hooks/useAuth';
+
+function ProtectedRoute({ requireAdmin = false }) {
+    
+    const { user, loading } = useAuth();
+
+    if (loading) {
+        return <p>Chargement...</p>;
+    }
+
+    if (!user) {
+        return <Navigate to="/connexion" replace />;
+    }
+
+    if (requireAdmin && user.role !== 'Admin') {
+        return <Navigate to="/dashboard" replace />;
+    }
+
+    return <Outlet />;
+}
+
+function PublicOnlyRoute() {
+
+    const { user, loading } = useAuth();
+
+    if (loading) {
+        return <p>Chargement...</p>;
+    }
+
+    if (user) {
+        return <Navigate to="/dashboard" replace />;
+    }
+
+    return <Outlet />;
+}
 
 function AppRouter() {
+
     return (
         <BrowserRouter>
 
@@ -22,19 +62,21 @@ function AppRouter() {
 
                 <Route path="/pizzas/:id" element={<PizzaDetailPage />} />
 
-                <Route path="/inscription" element={<PizzaSingUpPage/>} />
+                <Route element={<PublicOnlyRoute />}>
+                    <Route path="/inscription" element={<UserSignUpPage />} />
+                    <Route path="/connexion" element={<UserLoginPage />} />
+                </Route>
 
-                <Route path="/connexion" element={<PizzaLoginPage/>} />
+                <Route element={<ProtectedRoute />}>
+                    <Route path="/dashboard" element={<UserHomePage />} />
+                    <Route path="/dashboard/profile" element={<UserDetailPage />} />
+                    <Route path="/dashboard/profile/update" element={<UserUpdateInformationsPage />} />
+                    <Route path="/dashboard/profile/update-password" element={<UserUpdatePasswordPage />} />
+                </Route>
 
-                <Route path="/dashboard" element={<PizzaHomePageUser/>} />
-
-                <Route path="/dashboard/profile" element={<PizzaDetailUserPage/>} />
-
-                <Route path="/dashboard/users" element={<PizzaSearchUserPage/>} />
-
-                <Route path="/dashboard/profile/update" element={<PizzaDetailUserUpdatePage/>} />
-                
-                <Route path="/dashboard/profile/update-password" element={<PizzaDetailUserUpdatePassword/>} />
+                <Route element={<ProtectedRoute requireAdmin />}>
+                    <Route path="/dashboard/users" element={<UserAdminSearchPage />} />
+                </Route>
 
             </Routes>
 
@@ -42,4 +84,4 @@ function AppRouter() {
     )
 }
 
-export default AppRouter
+export default AppRouter;

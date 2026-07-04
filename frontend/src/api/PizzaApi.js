@@ -1,7 +1,8 @@
-const API_URL = "https://localhost:7204/api/v1/pizzas";
+const API_BASE_URL = 'https://localhost:7204/api/v1';
+const API_URL_PIZZAS = `${API_BASE_URL}/pizzas`;
 
 export async function getPizzas() {
-    const response = await fetch(API_URL);
+    const response = await fetch(API_URL_PIZZAS);
 
     if (!response.ok) {
         throw new Error("Erreur API");

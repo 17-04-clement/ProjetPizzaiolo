@@ -1,117 +1,92 @@
-const API_URL_REGISTER = "https://localhost:7204/api/v1/auth/register";
-const API_URL_LOGIN = "https://localhost:7204/api/v1/auth/login";
-const API_URL_CHANGE_PASSWORD = "https://localhost:7204/api/v1/users/me/change-password";
-const API_URL_USERS = "https://localhost:7204/api/v1/users";
+const API_BASE_URL = 'https://localhost:7204/api/v1';
+const API_URL_REGISTER = `${API_BASE_URL}/auth/register`;
+const API_URL_LOGIN = `${API_BASE_URL}/auth/login`;
+const API_URL_CHANGE_PASSWORD = `${API_BASE_URL}/users/me/change-password`;
+const API_URL_USERS = `${API_BASE_URL}/users`;
 
-export async function saveUser(userData) {
-    const response = await fetch(API_URL_REGISTER, {
-        method: "POST",
+async function request(url, options = {}, parseJson = true) {
+    const response = await fetch(url, {
+        ...options,
         headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userData)
+            "Content-Type": "application/json",
+            ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
+            ...(options.headers || {})
+        }
     });
 
     if (!response.ok) {
-        throw new Error("Erreur API");
+        const errorMessage = parseJson ? await getErrorMessage(response) : "Erreur API";
+        throw new Error(errorMessage);
     }
 
-    const result = await response.json();
+    if (!parseJson) {
+        return null;
+    }
 
-    // POST register User renvoie : { success, data, message }
+    return response.json();
+}
+
+async function getErrorMessage(response) {
+    try {
+        const errorData = await response.json();
+        return errorData?.message || "Erreur API";
+    } catch {
+        return "Erreur API";
+    }
+}
+
+export async function saveUser(userData) {
+    const result = await request(API_URL_REGISTER, {
+        method: "POST",
+        body: JSON.stringify(userData)
+    });
+
     return result.data;
 }
 
 export async function loginUser(userData) {
-    const response = await fetch(API_URL_LOGIN, {
+    return request(API_URL_LOGIN, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userData)});
-
-    if (!response.ok) {
-        throw new Error("Erreur API");
-    }
-
-    const result = await response.json();
-
-    // POST Login User renvoie : { token, user : {id, email, userName, role} }
-    return result;
+        body: JSON.stringify(userData)
+    });
 }
 
-export async function getUsers(token){
-    const response = await fetch(API_URL_USERS, {
+export async function getUsers(token) {
+    const result = await request(API_URL_USERS, {
         method: "GET",
-        headers: {
-            "Authorization": `Bearer ${token}`,
-            "Content-Type": "application/json"
-        }
+        token
     });
 
-    if (!response.ok) {
-        throw new Error("Erreur API");
-    }
-
-    const result = await response.json();
-
-    // GET Users renvoie : { success, data, message }
     return result.data;
 }
 
-export async function getUserCurent(id, token){
-    const response = await fetch(API_URL_USERS + "/" + id, {
+export async function getUserCurent(id, token) {
+    const result = await request(`${API_URL_USERS}/${id}`, {
         method: "GET",
-        headers: {
-            "Authorization": `Bearer ${token}`,
-            "Content-Type": "application/json"
-        }
+        token
     });
 
-    if (!response.ok) {
-        throw new Error("Erreur API");
-    }
-
-    const result = await response.json();
-
-    // GET Users by ID renvoie : { success, data, message }
     return result.data;
 }
 
 export async function updateUser(id, userData, token) {
-    const response = await fetch(API_URL_USERS + "/" + id, {
+    await request(`${API_URL_USERS}/${id}`, {
         method: "PUT",
-        headers: {
-            "Authorization": `Bearer ${token}`,
-            "Content-Type": "application/json"
-        },
+        token,
         body: JSON.stringify(userData)
-    });
-
-    if (!response.ok) {
-        throw new Error("Erreur API");
-    }
+    }, false);
 }
 
 export async function changePasswordUser(passwordData, token) {
-    const response = await fetch(API_URL_CHANGE_PASSWORD, {
-        method: "POST",
-        headers: {
-            "Authorization": `Bearer ${token}`,
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(passwordData)
-    });
+    try {
+        await request(API_URL_CHANGE_PASSWORD, {
+            method: "POST",
+            token,
+            body: JSON.stringify(passwordData)
+        }, false);
 
-    if (!response.ok) {
-        try {
-            await response.json();
-        } catch (e) {
-            console.error(e);
-        }
-
+        return { success: true };
+    } catch {
         return { success: false, message: "Mauvais mot de passe actuel" };
     }
-
-    return { success: true };
 }

@@ -1,16 +1,20 @@
-import { useState } from "react";
-import { Link, useNavigate } from 'react-router-dom'
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
-import Header from '../components/Header'
-import Footer from '../components/Footer'
+import Header from '@/components/layouts/Header';
+import Footer from '@/components/layouts/Footer';
 
-import { capitalizeFirstLetter } from "../utils/helpers";
-import { saveUser, loginUser } from "../api/UserApi";
+import { useAuth } from '@/hooks/useAuth';
+import { capitalizeFirstLetter } from '@/utils/helpers';
+import { saveUser, loginUser } from '@/api/UserApi';
 
-function PizzaSingUpPage(){
-    const navigate = useNavigate()
+function UserSignUpPage(){
+
+    const navigate = useNavigate();
+    const { login } = useAuth();
 
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [formData, setFormData] = useState({
         lastNameUser: "",
@@ -51,10 +55,17 @@ function PizzaSingUpPage(){
     const handleSubmit = async (event) => {
         event.preventDefault();
 
+        if (isSubmitting) {
+            return;
+        }
+
         if (formData.passwordUser !== formData.passwordConfirmUser) {
             setError("Les mots de passe ne correspondent pas");
             return;
         }
+
+        setIsSubmitting(true);
+        setError("");
 
         try {
             const registerPayload = {
@@ -76,13 +87,14 @@ function PizzaSingUpPage(){
                 password: registerPayload.password
             });
 
-            localStorage.setItem("token", result.token);
-            localStorage.setItem("user", JSON.stringify(result.user));
+            await login(result.user, result.token);
 
             navigate("/dashboard");
 
         } catch (error) {
-            setError(error.message);
+            setError(error.message || "Une erreur est survenue pendant l'inscription");
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -167,7 +179,9 @@ function PizzaSingUpPage(){
                         <p> 🍕 Note : conservez votre mot de passe dans un endroit sûr, comme un gestionnaire de mots de passe, car il sera nécessaire pour le modifier !!! 🍕</p>
                         <p> 🍕 Une fois vos informations remplies, inscrivez-vous en appuyant sur le bouton ci-dessous et devenir un vrai pizzaiolo ! 🍕</p>
 
-                        <button type="submit" className="buttonSubmitFormUser"> S'inscrire </button>
+                        <button type="submit" className="buttonSubmitFormUser" disabled={isSubmitting}>
+                            {isSubmitting ? "Inscription..." : "S'inscrire"}
+                        </button>
                     </div>
 
                 </form>
@@ -176,7 +190,7 @@ function PizzaSingUpPage(){
 
             <Footer/>
         </>
-    )
+    );
 }
 
-export default PizzaSingUpPage
+export default UserSignUpPage;

@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState } from 'react';
 
 export function usePizzaFilter(pizzas, initialSearch = "", initialSort = "FilterName1") {
+
     const [search, setSearch] = useState(initialSearch);
     const [sortOption, setSortOption] = useState(initialSort);
 

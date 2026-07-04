@@ -1,16 +1,16 @@
-import { Link, useNavigate, useSearchParams } from "react-router-dom"
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
-import { getPizzas } from "../api/PizzaApi";
+import Footer from '@/components/layouts/Footer';
+import Header from '@/components/layouts/Header';
+import PizzaLoadingOrError from '@/components/ui/PizzaLoadingOrError';
 
-import Footer from "../components/Footer"
-import Header from "../components/Header"
-import PizzaLoadingOrError from "../components/PizzaLoadingOrError";
-
-import { usePizzaFilter } from "../hooks/usePizzaFilter";
+import { usePizzaFilter } from '@/hooks/usePizzaFilter';
+import { getPizzas } from '@/api/PizzaApi';
 
 function PizzaSearchPage() {
-    const navigate = useNavigate()
+
+    const navigate = useNavigate();
 
     const [pizzas, setPizzas] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -156,9 +156,8 @@ function PizzaSearchPage() {
             </main>
 
             <Footer />
-
         </>
-    )
+    );
 }
 
-export default PizzaSearchPage
+export default PizzaSearchPage;

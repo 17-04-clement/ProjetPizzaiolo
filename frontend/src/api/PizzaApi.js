@@ -1,15 +1,89 @@
 const API_BASE_URL = 'https://localhost:7204/api/v1';
 const API_URL_PIZZAS = `${API_BASE_URL}/pizzas`;
+const API_URL_UPLOAD_IMAGE_PIZZA = `${API_BASE_URL}/upload`;
 
-export async function getPizzas() {
-    const response = await fetch(API_URL_PIZZAS);
+async function request(url, options = {}, parseJson = true) {
 
-    if (!response.ok) {
-        throw new Error("Erreur API");
+    const headers = {
+        ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
+        ...(options.headers || {})
+    };
+
+    // On ajoute JSON uniquement si ce n'est pas du FormData
+    if (!(options.body instanceof FormData)) {
+        headers["Content-Type"] = "application/json";
     }
 
-    const result = await response.json();
+    const response = await fetch(url, {
+        ...options,
+        headers
+    });
+
+    if (!response.ok) {
+        const errorMessage = parseJson 
+            ? await getErrorMessage(response) 
+            : "Erreur API";
+
+        throw new Error(errorMessage);
+    }
+
+    if (!parseJson) {
+        return null;
+    }
+
+    return response.json();
+}
+
+async function getErrorMessage(response) {
+    try {
+        const errorData = await response.json();
+        return errorData?.message || "Erreur API";
+    } catch {
+        return "Erreur API";
+    }
+}
+
+export async function getPizzas() {
+    const result = await request(API_URL_PIZZAS, {
+        method: "GET",
+    });
 
     // backend renvoie { success, data, messages }
     return result.data;
+}
+
+export async function savePizza(pizzaData, token) {
+    const result = await request(API_URL_PIZZAS, {
+        method: "POST",
+        token,
+        body: JSON.stringify(pizzaData)
+    });
+
+    return result.data;
+}
+
+export async function updatePizza(pizzaData, id, token) {
+    await request(`${API_URL_PIZZAS}/${id}`, {
+        method: "PUT",
+        token,
+        body: JSON.stringify(pizzaData)
+    }, false);
+}
+
+export async function deletePizza(id, token) {
+    await request(`${API_URL_PIZZAS}/${id}`, {
+        method: "DELETE",
+        token,
+    }, false);
+}
+
+export async function uploadPizza(formData, token) {
+    const data = await request(`${API_URL_UPLOAD_IMAGE_PIZZA}`, {
+        method: "POST",
+        body: formData,
+        token,
+    })
+
+
+    return data.url;
 }

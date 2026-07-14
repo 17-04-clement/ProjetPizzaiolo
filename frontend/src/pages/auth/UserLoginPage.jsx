@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import Header from '@/components/layouts/Header';
 import Footer from '@/components/layouts/Footer';
@@ -41,7 +41,7 @@ function UserLoginPage(){
                 password: formData.passwordUser
             });
 
-            login(result.user, result.token);
+            await login(result.user, result.token);
 
             navigate("/dashboard");
 
@@ -52,12 +52,8 @@ function UserLoginPage(){
 
     return (
         <>
-            <Header text="Connexion" style={"headerContainer"}>
-                
-                <Link title="Retour à l'accueil" className="backToHome" to="/"><span className="arrow"></span></Link>
-                
-            </Header>
-
+            <Header text="Connexion" titleLink={"Retour à l'accueil"} to={"/"}/>
+"
             <main>
 
                 <form onSubmit={handleSubmit} className="formUserContainer formUserContainerConnexion"> 
@@ -68,12 +64,12 @@ function UserLoginPage(){
 
                         <div className="inputLabelContainer inputLabelContainerConnexion">
                             <label className="labelUser labelUserConnexion" htmlFor="emailUser">Email :</label>
-                            <input className="inputformUser" type="email" id='emailUser' name='emailUser' maxLength="75" autoComplete="email" placeholder="Votre email" value={formData.emailUser} onChange={handleChange} required/>
+                            <input className="inputformUser" type="email" id="emailUser" name="emailUser" maxLength="75" autoComplete="email" placeholder="Votre email" value={formData.emailUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer inputLabelContainerConnexion">
                             <label className="labelUser labelUserConnexion" htmlFor="passwordUser">Mot de passe :</label>
-                            <input className="inputformUser" type="password" id='passwordUser' name='passwordUser' maxLength="50" autoComplete="new-password" placeholder="Votre mot de passe" value={formData.passwordUser} onChange={handleChange} required/>
+                            <input className="inputformUser" type="password" id="passwordUser" name="passwordUser" maxLength="50" autoComplete="new-password" placeholder="Votre mot de passe" value={formData.passwordUser} onChange={handleChange} required/>
                         </div>
 
                     </div>

@@ -1,20 +1,37 @@
-import { useLocation } from 'react-router-dom';
-import { Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import Header from '@/components/layouts/Header';
 import Footer from '@/components/layouts/Footer';
 
+import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage';
+import NotFoundPage from '@/pages/load-error/NotFoundPage';
+
+import { useAuth } from '@/hooks/useAuth';
+
 function PizzaDetailPage() {
 
-    const pizza = useLocation().state.pizza;
+    const { id } = useParams();
+
+    const { pizzas, pizzasLoading } = useAuth();
+
+    if (pizzasLoading) {
+        return (
+            <LoadingOrErrorPage
+                textHeader="Chargement..."
+                textP="Chargement de la pizza..."
+            />
+        );
+    }
+
+    const pizza = pizzas.find((p) => p.id === Number(id));
+
+    if (!pizza) {
+        return <NotFoundPage />;
+    }
 
     return (
         <>
-            <Header text="Détail de la pizza" style={"headerContainer"}>
-
-                <Link title="Retour à la liste de pizzas" className="backToHome" to="/pizzas"><span className="arrow"></span></Link>
-
-            </Header>
+            <Header text="Détail de la pizza" titleLink={"Retour à la liste de pizzas"} to={"/pizzas"}/>
             
             <main className="pizzaDetailPage">
 

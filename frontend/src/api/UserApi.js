@@ -16,7 +16,9 @@ async function request(url, options = {}, parseJson = true) {
 
     if (!response.ok) {
         const errorMessage = parseJson ? await getErrorMessage(response) : "Erreur API";
-        throw new Error(errorMessage);
+        const error = new Error(errorMessage);
+        error.status = response.status; // AJOUT : stocke le code 401, 500, etc.
+        throw error;
     }
 
     if (!parseJson) {
@@ -60,7 +62,7 @@ export async function getUsers(token) {
     return result.data;
 }
 
-export async function getUserCurent(id, token) {
+export async function getUserCurrent(id, token) {
     const result = await request(`${API_URL_USERS}/${id}`, {
         method: "GET",
         token

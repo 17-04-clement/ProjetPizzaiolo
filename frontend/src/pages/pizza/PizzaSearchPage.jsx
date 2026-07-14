@@ -1,60 +1,26 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import Footer from '@/components/layouts/Footer';
 import Header from '@/components/layouts/Header';
-import PizzaLoadingOrError from '@/components/ui/PizzaLoadingOrError';
 
-import { usePizzaFilter } from '@/hooks/usePizzaFilter';
-import { getPizzas } from '@/api/PizzaApi';
+import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage';
+
+import { useAuth } from '@/hooks/useAuth';
 
 function PizzaSearchPage() {
 
     const navigate = useNavigate();
 
-    const [pizzas, setPizzas] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    const [searchParams, setSearchParams] = useSearchParams();
-
-    useEffect(() => {
-        async function loadPizzas() {
-            try {
-                const data = await getPizzas();
-                setPizzas(data);
-            }
-            catch (err) {
-                let message;
-
-                switch (err.message) {
-                    case "Failed to fetch":
-                        message = "Impossible de se connecter au serveur.";
-                        break;
-
-                    case "SERVER_ERROR":
-                        message = "Le serveur a rencontré un problème.";
-                        break;
-
-                    default:
-                        message = "Une erreur inattendue est survenue.";
-                }
-                setError(message);
-            }
-            finally {
-                setLoading(false);
-            }
-        }
-        loadPizzas();
-    }, []);
-
-    const {
-        filteredPizzas,
-        search,
-        sortOption,
+    const { 
+        pizzasError, 
+        pizzasLoading, 
+        updateURL,
+        setSortOption,
         setSearch,
-        setSortOption
-    } = usePizzaFilter(pizzas, searchParams.get("search") || "", searchParams.get("sort") || "FilterName1");
+        sortOption,
+        search,
+        filteredPizzas, 
+    } = useAuth();
 
     const handleSearch = (e) => {
         const value = e.target.value;
@@ -70,31 +36,18 @@ function PizzaSearchPage() {
         updateURL(search, value);
     };
 
-    const updateURL = (newSearch, newSort) => {
-        const params = {};
-
-        if (newSearch) params.search = newSearch;
-        if (newSort && newSort !== "FilterName1") params.sort = newSort;
-
-        setSearchParams(params);
-    };
-
-    if (loading) {
-        return <PizzaLoadingOrError textHeader={"Chargement des pizzas"} textP={"Veuillez patientez pendant le chargement des pizzas..."}/>
+    if (pizzasLoading) {
+        return <LoadingOrErrorPage textHeader={"Chargement des pizzas"} textP={"Veuillez patientez pendant le chargement des pizzas..."}/>
     }
 
-    if (error) {
-        return <PizzaLoadingOrError textHeader={"Erreur du serveur"} textP={"Erreur : " + error}/>
+    if (pizzasError) {
+        return <LoadingOrErrorPage textHeader={"Erreur du serveur"} textP={"Erreur : " + pizzasError}/>
     }
 
     return (
         <>
-            <Header text="Recherche de pizzas" style={"headerContainer"}>
+            <Header text="Recherche de pizzas" titleLink={"Retour à l'accueil"} to={"/"}/>
 
-                <Link title="Retour à l'accueil" className="backToHome" to="/"><span className="arrow"></span></Link>
-
-            </Header>
-            
             <main className="pizzaSearchPage">
 
                 <div className="pizzaSearchContainer">
@@ -129,6 +82,7 @@ function PizzaSearchPage() {
 
                         <thead className="pizzaSearchTableHeader">
                             <tr>
+                                <th className="pizzaSearchTableHeaderCell">Image de la pizza</th>
                                 <th className="pizzaSearchTableHeaderCell">Nom de la pizza</th>
                                 <th className="pizzaSearchTableHeaderCell">Prix</th>
                                 <th className="pizzaSearchTableHeaderCell">Gluten</th>
@@ -140,6 +94,14 @@ function PizzaSearchPage() {
                         <tbody className="pizzaSearchTableBody">
                             {filteredPizzas.map((pizza) => (
                                 <tr className="pizzaSearchTableBodyRow" key={pizza.id} onClick={() => navigate(`/pizzas/${pizza.id}`, { state: { pizza } })} style={{ cursor: 'pointer' }}>
+                                    <td className="pizzaSearchTableBodyCell">{pizza.imageURL && (
+                                        <img 
+                                            className="pizzaDetailImagePublicHome"
+                                            width="200px"
+                                            src={pizza.imageURL} 
+                                            alt={pizza.name}
+                                        />
+                                    )}</td>
                                     <td className="pizzaSearchTableBodyCell">{pizza.name}</td>
                                     <td className="pizzaSearchTableBodyCell">{pizza.price.toFixed(2)}€</td>
                                     <td className="pizzaSearchTableBodyCell">{pizza.containsGluten ? "Oui" : "Non"}</td>

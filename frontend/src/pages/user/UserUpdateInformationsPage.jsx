@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import Header from '@/components/layouts/Header';
 import Footer from '@/components/layouts/Footer';
@@ -76,11 +76,7 @@ function UserUpdateInformationsPage() {
 
     return (
         <>
-            <Header text="Mettre à jour mes informations" style={"headerContainer"}>
-
-                <Link className="backToHome" to="/dashboard/profile"><span className="arrow"></span></Link>
-
-            </Header>
+            <Header text="Mettre à jour mes informations" titleLink={"Retour à votre profile"} to={"/dashboard/profile"}/>
 
             <main className="pizzaDetailPage">
 
@@ -94,18 +90,18 @@ function UserUpdateInformationsPage() {
                             <div className="pizzaDetailList">
                                 
                                 <label className="pizzaDetailLabel" htmlFor="lastName">Nom :</label>
-                                <input className="pizzaDetailValue" type="text" id='lastName' name='lastName' maxLength="30" placeholder="Votre nom" value={formValues.lastName} onChange={handleChange} required/>
+                                <input className="pizzaDetailValue" type="text" id="lastName" name="lastName" maxLength="30" placeholder="Votre nom" value={formValues.lastName} onChange={handleChange} required/>
                                 
                                 <label className="pizzaDetailLabel" htmlFor="firstName">Prénom :</label>
-                                <input className="pizzaDetailValue" type="text" id='firstName' name='firstName' maxLength="30" placeholder="Votre prénom" value={formValues.firstName} onChange={handleChange} required/>
+                                <input className="pizzaDetailValue" type="text" id="firstName" name="firstName" maxLength="30" placeholder="Votre prénom" value={formValues.firstName} onChange={handleChange} required/>
                                 
                                 <label className="pizzaDetailLabel" htmlFor="userName">Pseudo :</label>
-                                <input className="pizzaDetailValue" type="text" id='userName' name='userName' maxLength="30" autoComplete="username" placeholder="Votre pseudo" value={formValues.userName} onChange={handleChange} required/>
+                                <input className="pizzaDetailValue" type="text" id="userName" name="userName" maxLength="30" autoComplete="username" placeholder="Votre pseudo" value={formValues.userName} onChange={handleChange} required/>
                                 
                                 <label className="pizzaDetailLabel" htmlFor="email">Email :</label>
-                                <input className="pizzaDetailValue" type="email" id='email' name='email' maxLength="75" autoComplete="email" placeholder="Votre email" value={formValues.email} onChange={handleChange} required/>
+                                <input className="pizzaDetailValue" type="email" id="email" name="email" maxLength="75" autoComplete="email" placeholder="Votre email" value={formValues.email} onChange={handleChange} required/>
                                 
-                                <label className="pizzaDetailLabel" htmlFor='birthDate'>Date de naissance :</label>
+                                <label className="pizzaDetailLabel" htmlFor="birthDate">Date de naissance :</label>
                                 <input className="pizzaDetailValue dateInput" type="date" id="birthDate" name="birthDate" value={formatBirthDateForInput(formValues.birthDate) || ""} onChange={handleChange} required/>
                                 
                                 <label className="pizzaDetailLabel" htmlFor="gender">Sexe :</label>
@@ -118,10 +114,10 @@ function UserUpdateInformationsPage() {
                                 </select>
                                 
                                 <label className="pizzaDetailLabel" htmlFor="phoneNumber">Téléphone (+33) :</label>
-                                <input className="pizzaDetailValue" type="tel" id='phoneNumber' name='phoneNumber' maxLength="9" placeholder="123456789" pattern="[0-9]{9}" inputMode="numeric" value={formatPhoneNumberInput(formValues.phoneNumber) || ""} onChange={handleChange} required/>
+                                <input className="pizzaDetailValue" type="tel" id="phoneNumber" name="phoneNumber" maxLength="9" placeholder="123456789" pattern="[0-9]{9}" inputMode="numeric" value={formatPhoneNumberInput(formValues.phoneNumber) || ""} onChange={handleChange} required/>
                                 
                                 <label className="pizzaDetailLabel" htmlFor="postalCode">Code Postal :</label>
-                                <input className="pizzaDetailValue" type="text" id='postalCode' name='postalCode' maxLength="5" placeholder="00000" pattern="[0-9]{5}" inputMode="numeric" value={formValues.postalCode} onChange={handleChange} required/>
+                                <input className="pizzaDetailValue" type="text" id="postalCode" name="postalCode" maxLength="5" placeholder="00000" pattern="[0-9]{5}" inputMode="numeric" value={formValues.postalCode} onChange={handleChange} required/>
                                 
                             </div>
                             

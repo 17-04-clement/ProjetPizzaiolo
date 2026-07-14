@@ -25,15 +25,23 @@ function UserHomePage() {
 
     return (
         <>
-            <Header text="Bienvenue" style={"headerContainerButtons"}>
+            <Header text="Bienvenue" hidden={false}>
 
-                <div>
+                <div className="buttonsHeader">
+                    
                     <button className="profileHomeButton" onClick={() => setIsOpen(!isOpen)}>
                         {getInitiales(user.firstName, user.lastName)}
                     </button>
 
                     {isOpen && (
                         <div className="isOpenDivProfile">
+
+                            <button
+                                className="buttonMenuProfile"
+                                onClick={() => navigate("/dashboard/profile")}
+                            >
+                                Accéder à mes informations
+                            </button>
 
                             {user.role === "Admin" && (
                                 <button
@@ -44,12 +52,14 @@ function UserHomePage() {
                                 </button>
                             )}
 
-                            <button
-                                className="buttonMenuProfile"
-                                onClick={() => navigate("/dashboard/profile")}
-                            >
-                                Accéder à mes informations
-                            </button>
+                            {user.role === "Admin" && (
+                                    <button
+                                    className="buttonMenuProfile"
+                                    onClick={() => navigate("/dashboard/pizzas")}
+                                >
+                                    Gérer les pizzas
+                                </button>
+                            )}
 
                             <button
                                 className="buttonMenuProfile"

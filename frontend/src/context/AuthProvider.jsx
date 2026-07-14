@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { AuthContext } from './AuthContext';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useUserManagement } from '@/hooks/useUserManagement';
+import { usePizzaManagement } from '@/hooks/usePizzaManagement';
 
 export function AuthProvider({ children }) {
 
@@ -27,6 +28,19 @@ export function AuthProvider({ children }) {
         updateUserProfile,
     } = useUserManagement(token, user, refreshUser);
 
+    const {
+        pizzas,
+        pizzasError,
+        pizzasLoading,
+        loadPizzas,
+        updateURL,
+        setSortOption,
+        setSearch,
+        sortOption,
+        search,
+        filteredPizzas,
+    } = usePizzaManagement();
+
     const hasInitializedRef = useRef(false);
 
     useEffect(() => {
@@ -43,8 +57,6 @@ export function AuthProvider({ children }) {
                 const message = err.message || 'Une erreur inattendue est survenue.';
                 setError(message);
                 logout();
-            } finally {
-                setLoading(false);
             }
         };
 
@@ -59,6 +71,12 @@ export function AuthProvider({ children }) {
         loadUsers();
     }, [loadUsers, token, user]);
 
+    useEffect(() => {
+
+        loadPizzas();
+        
+    }, [loadPizzas, user]);
+
     const loginWithContext = async (userData, authToken) => {
         try {
             const freshUser = await login(userData, authToken);
@@ -66,7 +84,6 @@ export function AuthProvider({ children }) {
             return freshUser;
         } catch (err) {
             let message;
-            console.error('Login error:', err);
 
             switch (err.message) {
                 case 'Failed to fetch':
@@ -88,6 +105,9 @@ export function AuthProvider({ children }) {
     };
 
     const logoutWithContext = () => {
+        setSearch("");
+        setSortOption("FilterName1");
+
         logout();
         setUser(null);
     };
@@ -103,6 +123,16 @@ export function AuthProvider({ children }) {
             logout: logoutWithContext,
             refreshUser,
             updateUserProfile,
+            pizzas,
+            pizzasError,
+            pizzasLoading,
+            loadPizzas,
+            updateURL,
+            setSortOption,
+            setSearch,
+            sortOption,
+            search,
+            filteredPizzas,
         }}>
             {children}
         </AuthContext.Provider>

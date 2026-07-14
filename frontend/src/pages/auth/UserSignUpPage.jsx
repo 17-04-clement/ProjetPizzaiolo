@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import Header from '@/components/layouts/Header';
 import Footer from '@/components/layouts/Footer';
@@ -100,11 +100,7 @@ function UserSignUpPage(){
 
     return (
         <>
-            <Header text="Inscription" style={"headerContainer"}>
-                
-                <Link title="Retour à l'accueil" className="backToHome" to="/"><span className="arrow"></span></Link>
-
-            </Header>
+            <Header text="Inscription" titleLink={"Retour à l'accueil"} to={"/"}/>
 
             <main>
 
@@ -116,36 +112,36 @@ function UserSignUpPage(){
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor="lastNameUser">Nom :</label>
-                            <input className="inputformUser" type="text" id='lastNameUser' name='lastNameUser' maxLength="30" placeholder="Votre nom" value={formData.lastNameUser} onChange={handleChange} required/>
+                            <input className="inputformUser" type="text" id="lastNameUser" name="lastNameUser" maxLength="30" placeholder="Votre nom" value={formData.lastNameUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor="firstNameUser">Prénom :</label>
-                            <input className="inputformUser" type="text" id='firstNameUser' name='firstNameUser' maxLength="30" placeholder="Votre prénom" value={formData.firstNameUser} onChange={handleChange} required/>
+                            <input className="inputformUser" type="text" id="firstNameUser" name="firstNameUser" maxLength="30" placeholder="Votre prénom" value={formData.firstNameUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor="pseudoUser">Pseudo :</label>
-                            <input className="inputformUser" type="text" id='pseudoUser' name='pseudoUser' maxLength="30" placeholder="Votre pseudo" value={formData.pseudoUser} onChange={handleChange} required/>
+                            <input className="inputformUser" type="text" id="pseudoUser" name="pseudoUser" maxLength="30" placeholder="Votre pseudo" value={formData.pseudoUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor="emailUser">Email :</label>
-                            <input className="inputformUser" type="email" id='emailUser' name='emailUser' maxLength="75" autoComplete="email" placeholder="Votre email" value={formData.emailUser} onChange={handleChange} required/>
+                            <input className="inputformUser" type="email" id="emailUser" name="emailUser" maxLength="75" autoComplete="email" placeholder="Votre email" value={formData.emailUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor="passwordUser">Mot de passe :</label>
-                            <input className="inputformUser" type="password" id='passwordUser' name='passwordUser' maxLength="50" autoComplete="new-password" placeholder="Votre mot de passe" value={formData.passwordUser} onChange={handleChange} required/>
+                            <input className="inputformUser" type="password" id="passwordUser" name="passwordUser" maxLength="50" autoComplete="new-password" placeholder="Votre mot de passe" value={formData.passwordUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
-                            <label className="labelUser" htmlFor='passwordConfirmUser'>Confirmation Mot de passe :</label>
-                            <input className="inputformUser" type="password" id='passwordConfirmUser' name='passwordConfirmUser' maxLength="50" autoComplete="new-password" placeholder="Confirmation du mot passe" value={formData.passwordConfirmUser} onChange={handleChange} required/>
+                            <label className="labelUser" htmlFor="passwordConfirmUser">Confirmation Mot de passe :</label>
+                            <input className="inputformUser" type="password" id="passwordConfirmUser" name="passwordConfirmUser" maxLength="50" autoComplete="new-password" placeholder="Confirmation du mot passe" value={formData.passwordConfirmUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
-                            <label className="labelUser" htmlFor='birthdayUser'>Date de naissance :</label>
+                            <label className="labelUser" htmlFor="birthdayUser">Date de naissance :</label>
                             <input className="inputformUser" type="date" id="birthdayUser" name="birthdayUser" value={formData.birthdayUser} onChange={handleChange} required/>
                         </div>
 
@@ -162,12 +158,12 @@ function UserSignUpPage(){
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor="phoneUser">Téléphone (+33) :</label>
-                            <input className="inputformUser" type="tel" id='phoneUser' name='phoneUser' maxLength="9" placeholder="123456789" pattern="[0-9]{9}" inputMode="numeric" value={formData.phoneUser} onChange={handleChange} required/>
+                            <input className="inputformUser" type="tel" id="phoneUser" name="phoneUser" maxLength="9" placeholder="123456789" pattern="[0-9]{9}" inputMode="numeric" value={formData.phoneUser} onChange={handleChange} required/>
                         </div>
 
                         <div className="inputLabelContainer">
                             <label className="labelUser" htmlFor="postalCodeUser">Code Postal :</label>
-                            <input className="inputformUser" type="text" id='postalCodeUser' name='postalCodeUser' maxLength="5" placeholder="00000" pattern="[0-9]{5}" inputMode="numeric" value={formData.postalCodeUser} onChange={handleChange} required/>
+                            <input className="inputformUser" type="text" id="postalCodeUser" name="postalCodeUser" maxLength="5" placeholder="00000" pattern="[0-9]{5}" inputMode="numeric" value={formData.postalCodeUser} onChange={handleChange} required/>
                         </div>
 
                     </div>

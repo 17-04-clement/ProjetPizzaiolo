@@ -55,31 +55,45 @@ Frontend (React)          Backend (C#)
 ProjetPizzaiolo/
 │
 ├── frontend/
-│   ├── public/                           # Fichiers statiques
+│   ├── public/                                 # Fichiers statiques
 │   ├── src/          
-│   │   ├── api/                          # Fichier connexion et demande de requête du backend
+│   │   ├── api/                                # Fichier connexion et demande de requête du backend
 │   │   │   ├── PizzaApi.js
 │   │   │   └── UserApi.js
-│   │   ├── components/                   # Composants réutilisables
+│   │   ├── components/                         # Composants réutilisables
 │   │   │   ├── layouts/
 │   │   │   │   ├── Footer.jsx
 │   │   │   │   └── Header.jsx
 │   │   │   ├── ui/
-│   │   │   │   ├── PizzaLoadingOrError.jsx
+│   │   │   │   ├── AdminAddPizzaForm.jsx
+│   │   │   │   ├── AdminDeletePizza.jsx
+│   │   │   │   ├── AdminUpdatePizzaForm.jsx
+│   │   │   │   ├── Modal.jsx
 │   │   │   │   └── UserMessageUpdate.jsx
-│   │   ├── context/                      # Contexte
+│   │   ├── context/                            # Contexte
 │   │   │   ├── AuthContext.jsx
 │   │   │   └── AuthProvider.jsx
-│   │   ├── hooks/                        # Custom hooks
-│   │   │   ├── usePizzaFilter.jsx
+│   │   ├── features/                           # Logique page
+│   │   │   ├── pizza/
+│   │   │   │   ├── ServiceAdminAddForm.jsx
+│   │   │   │   └── ServiceAdminUpdateForm.jsx
+│   │   ├── hooks/                              # Custom hooks
 │   │   │   ├── useAuth.jsx
 │   │   │   ├── useAuthSession.jsx
+│   │   │   ├── usePizzaFilter.jsx
+│   │   │   ├── usePizzaManagment.jsx
 │   │   │   └── useUserManagement.jsx
-│   │   ├── pages/                        # Pages de l'application
+│   │   ├── pages/                              # Pages de l'application
 │   │   │   ├── auth/
 │   │   │   │   ├── UserLoginPage.jsx
 │   │   │   │   └── UserSignUpPage.jsx
+│   │   │   ├── load-error/
+│   │   │   │   ├── LoadingOrErrorPage.jsx
+│   │   │   │   └── NotFoundPage.jsx
 │   │   │   ├── pizza/
+│   │   │   │   ├── PizzaAdminAddPizzaPage.jsx
+│   │   │   │   ├── PizzaAdminManagePage.jsx
+│   │   │   │   ├── PizzaAdminUpdatePizzaPage.jsx
 │   │   │   │   ├── PizzaDetailPage.jsx
 │   │   │   │   ├── PizzaHomePage.jsx
 │   │   │   │   └── PizzaSearchPage.jsx
@@ -91,26 +105,27 @@ ProjetPizzaiolo/
 │   │   │   │   └── UserUpdatePasswordPage.jsx
 │   │   ├── routes/ 
 │   │   │   └── AppRouter.jsx 
-│   │   ├── styles/                       # Feuilles de style
+│   │   ├── styles/                             # Feuilles de style
 │   │   │   └── main.css        
-│   │   ├── utils/                        # Fonctions utilitaire
+│   │   ├── utils/                              # Fonctions utilitaire
 │   │   │   └── helpers.js      
-│   │   ├── App.jsx                       # Composant racine
-│   │   └── main.jsx                      # Point d'entrée
-│   ├── eslint.config.js                  # Configuration ESLint
-│   ├── index.html                        # Fichier HTML principal
-│   ├── package-lock.json                 # Dépendances du projet
-│   ├── package.json                      # Dépendances du projet
-│   └── vite.config.js                    # Configuration Vite
+│   │   ├── App.jsx                             # Composant racine
+│   │   └── main.jsx                            # Point d'entrée
+│   ├── eslint.config.js                        # Configuration ESLint
+│   ├── index.html                              # Fichier HTML principal
+│   ├── package-lock.json                       # Dépendances du projet
+│   ├── package.json                            # Dépendances du projet
+│   └── vite.config.js                          # Configuration Vite
 │
 ├── backend/
 │   ├── Context/                              # Le DBContext (fichier pour la BDD)
 │   │   ├── PizzaDbContext.cs
 │   │   └── UserDbContext.cs
 │   ├── Controllers/                          # Fichiers Controllers (routes des pizzas...)
+│   │   ├── AuthController.cs
 │   │   ├── PizzaController.cs
-│   │   ├── UserController.cs
-│   │   └── AuthController.cs
+│   │   ├── UploadController.cs
+│   │   └── UserController.cs
 │   ├── DTOs/                                 # Fichiers des DTOs, réponses et résultat API
 │   │   ├── Responses/
 │   │   │   └── ApiResponse.cs
@@ -127,7 +142,7 @@ ProjetPizzaiolo/
 │   │   └── Gender.cs
 │   ├── Extensions/                           # Fichiers builder de l'application et des services utilisé dans Program.cs
 │   │   ├── ApplicationBuilderExtensions.cs 
-│   │   └──ServiceCollectionExtensions.cs 
+│   │   └── ServiceCollectionExtensions.cs 
 │   ├── Middlewares/                          # Fichiers des Middlewares
 │   │   └── ExceptionMiddleware.cs
 │   ├── Migrations/...                        # Fichiers des Migrations
@@ -136,16 +151,18 @@ ProjetPizzaiolo/
 │   │   └── User.cs                          
 │   ├── Repository/                           # Fichiers Repository
 │   │   ├── IRepository.cs
-│   │   ├── PizzaRepository.cs
 │   │   ├── IUserRepository.cs
+│   │   ├── PizzaRepository.cs
 │   │   └── UserRepository.cs
 │   ├── Services/                             # Fichiers Services
+│   │   ├── IImageService.cs
+│   │   ├── ImageService.cs
 │   │   ├── IPizzaService.cs
-│   │   ├── PizzaService.cs
 │   │   ├── IUserService.cs
-│   │   ├── UserService.cs
-│   │   └── JwtService.cs
-│   ├── wwwroot/images/pizzas                 # Images du serveur backend
+│   │   ├── JwtService.cs
+│   │   ├── PizzaService.cs
+│   │   └── UserService.cs
+│   ├── wwwroot/images/pizzas/...             # Images du serveur backend
 │   ├── appsettings.Developpement.json
 │   ├── appsettings.json
 │   ├── global.json

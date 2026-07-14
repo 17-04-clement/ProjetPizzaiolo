@@ -7,7 +7,7 @@ function PizzaHomePage() {
 
     return (
         <>
-            <Header text="Accueil" style={"headerContainerButtons"}>
+            <Header text="Accueil" hidden={false}>
 
                 <div className="buttonsHeader">
 

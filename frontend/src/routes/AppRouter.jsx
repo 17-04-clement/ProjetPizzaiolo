@@ -1,17 +1,22 @@
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 
 import PizzaHomePage from '@/pages/pizza/PizzaHomePage.jsx';
 import PizzaSearchPage from '@/pages/pizza/PizzaSearchPage.jsx';
 import PizzaDetailPage from '@/pages/pizza/PizzaDetailPage.jsx';
+import PizzaAdminManagePage from '@/pages/pizza/PizzaAdminManagePage.jsx';
+import PizzaAdminAddPizzaPage from '@/pages/pizza/PizzaAdminAddPizzaPage.jsx';
+import PizzaAdminUpdatePizzaPage from '@/pages/pizza/PizzaAdminUpdatePizzaPage.jsx';
 
 import UserSignUpPage from '@/pages/auth/UserSignUpPage.jsx';
 import UserLoginPage from '@/pages/auth/UserLoginPage.jsx';
-
 import UserHomePage from '@/pages/user/UserHomePage.jsx';
 import UserDetailPage from '@/pages/user/UserDetailPage.jsx';
 import UserAdminSearchPage from '@/pages/user/UserAdminSearchPage.jsx';
 import UserUpdateInformationsPage from '@/pages/user/UserUpdateInformationsPage.jsx';
 import UserUpdatePasswordPage from '@/pages/user/UserUpdatePasswordPage.jsx';
+
+import LoadingOrError from '@/pages/load-error/LoadingOrErrorPage.jsx';
+import NotFoundPage from '@/pages/load-error/NotFoundPage.jsx';
 
 import { useAuth } from '@/hooks/useAuth';
 
@@ -20,7 +25,7 @@ function ProtectedRoute({ requireAdmin = false }) {
     const { user, loading } = useAuth();
 
     if (loading) {
-        return <p>Chargement...</p>;
+        return <LoadingOrError textHeader={"Chargement des utilisateurs"} textP={"Veuillez patientez pendant le chargement des utilisateurs..."} />
     }
 
     if (!user) {
@@ -39,7 +44,7 @@ function PublicOnlyRoute() {
     const { user, loading } = useAuth();
 
     if (loading) {
-        return <p>Chargement...</p>;
+        return <LoadingOrError textHeader={"Chargement des utilisateurs"} textP={"Veuillez patientez pendant le chargement des utilisateurs..."} />
     }
 
     if (user) {
@@ -52,36 +57,37 @@ function PublicOnlyRoute() {
 function AppRouter() {
 
     return (
-        <BrowserRouter>
+        <Routes>
 
-            <Routes>
+            <Route path="/" element={<PizzaHomePage />} />
 
-                <Route path="/" element={<PizzaHomePage />} />
+            <Route path="/pizzas" element={<PizzaSearchPage />} />
 
-                <Route path="/pizzas" element={<PizzaSearchPage />} />
+            <Route path="/pizzas/:id" element={<PizzaDetailPage />} />
 
-                <Route path="/pizzas/:id" element={<PizzaDetailPage />} />
+            <Route element={<PublicOnlyRoute />}>
+                <Route path="/inscription" element={<UserSignUpPage />} />
+                <Route path="/connexion" element={<UserLoginPage />} />
+            </Route>
 
-                <Route element={<PublicOnlyRoute />}>
-                    <Route path="/inscription" element={<UserSignUpPage />} />
-                    <Route path="/connexion" element={<UserLoginPage />} />
-                </Route>
+            <Route element={<ProtectedRoute />}>
+                <Route path="/dashboard" element={<UserHomePage />} />
+                <Route path="/dashboard/profile" element={<UserDetailPage />} />
+                <Route path="/dashboard/profile/update" element={<UserUpdateInformationsPage />} />
+                <Route path="/dashboard/profile/update-password" element={<UserUpdatePasswordPage />} />
+            </Route>
 
-                <Route element={<ProtectedRoute />}>
-                    <Route path="/dashboard" element={<UserHomePage />} />
-                    <Route path="/dashboard/profile" element={<UserDetailPage />} />
-                    <Route path="/dashboard/profile/update" element={<UserUpdateInformationsPage />} />
-                    <Route path="/dashboard/profile/update-password" element={<UserUpdatePasswordPage />} />
-                </Route>
+            <Route element={<ProtectedRoute requireAdmin />}>
+                <Route path="/dashboard/users" element={<UserAdminSearchPage />} />
+                <Route path="/dashboard/pizzas" element={<PizzaAdminManagePage />} />
+                <Route path="/dashboard/pizzas/new" element={<PizzaAdminAddPizzaPage />} />
+                <Route path="/dashboard/pizzas/:id/edit" element={<PizzaAdminUpdatePizzaPage />} />
+            </Route>
 
-                <Route element={<ProtectedRoute requireAdmin />}>
-                    <Route path="/dashboard/users" element={<UserAdminSearchPage />} />
-                </Route>
+            <Route path="*" element={<NotFoundPage />} />
 
-            </Routes>
-
-        </BrowserRouter>
-    )
+        </Routes>
+    );
 }
 
 export default AppRouter;

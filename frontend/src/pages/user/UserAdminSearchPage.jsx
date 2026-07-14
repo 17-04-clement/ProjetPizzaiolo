@@ -1,8 +1,7 @@
-import { Link } from 'react-router-dom';
-
 import Footer from '@/components/layouts/Footer';
 import Header from '@/components/layouts/Header';
-import PizzaLoadingOrError from '@/components/ui/PizzaLoadingOrError';
+
+import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage';
 
 import { useAuth } from '@/hooks/useAuth';
 import { formatBirthDate, formatGenderFR } from '@/utils/helpers';
@@ -12,20 +11,16 @@ function UserAdminSearchPage(){
     const { users, error, loading } = useAuth();
 
     if (loading) {
-        return <PizzaLoadingOrError textHeader={"Chargement des pizzas"} textP={"Veuillez patientez pendant le chargement des pizzas..."}/>
+        return <LoadingOrErrorPage textHeader={"Chargement des pizzas"} textP={"Veuillez patientez pendant le chargement des pizzas..."}/>
     }
 
     if (error) {
-        return <PizzaLoadingOrError textHeader={"Erreur du serveur"} textP={"Erreur : " + error}/>
+        return <LoadingOrErrorPage textHeader={"Erreur du serveur"} textP={"Erreur : " + error}/>
     }
 
     return (
         <>
-            <Header text="Recherche des utilisateur" style={"headerContainer"}>
-
-                <Link title="Retour à votre tableau de bord" className="backToHome" to="/dashboard"><span className="arrow"></span></Link>
-
-            </Header>
+            <Header text="Recherche des utilisateur" titleLink={"Retour à votre tableau de bord"} to={"/dashboard"}/>
 
             <main className="pizzaSearchPage">
 

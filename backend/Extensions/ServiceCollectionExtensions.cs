@@ -76,6 +76,7 @@ public static class ServiceCollectionExtensions
         // Services métier
         services.AddScoped<IPizzaService, PizzaService>();
         services.AddScoped<IUserService, UserService>();
+        services.AddScoped<IImageService, ImageService>();
 
         // Security
         services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();

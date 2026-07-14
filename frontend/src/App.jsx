@@ -1,18 +1,8 @@
-import { StrictMode } from 'react'
-
 import AppRouter from './routes/AppRouter.jsx'
 
 function App() {
 
-    return (
-        <>
-            <StrictMode>
-
-                <AppRouter />
-
-            </StrictMode>
-        </>
-    )
+    return <AppRouter />;
 }
 
 export default App;

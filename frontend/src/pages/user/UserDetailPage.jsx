@@ -16,11 +16,7 @@ function UserDetailPage(){
 
     return (
         <>
-            <Header text={"Mon Profile"} style={"headerContainer"}>
-
-                <Link title="Retour à votre tableau de bord" className="backToHome" to="/dashboard"><span className="arrow"></span></Link>
-
-            </Header>
+            <Header text={"Mon Profile"} titleLink={"Retour à votre tableau de bord"} to={"/dashboard"}/>
 
             <main className="pizzaDetailPage">
 

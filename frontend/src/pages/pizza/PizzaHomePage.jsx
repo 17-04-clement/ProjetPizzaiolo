@@ -12,7 +12,10 @@ function PizzaHomePage() {
         <>
             <Header 
                 text="Accueil"
-                hidden={false} >
+                titleLink={"Page à propos..."}
+                hidden={true}
+                to={"/about"}
+                isHomePage={true} >
 
                 <div className="buttonsHeader">
 

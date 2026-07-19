@@ -19,6 +19,7 @@ import LoadingOrError from '@/pages/load-error/LoadingOrErrorPage.jsx';
 import NotFoundPage from '@/pages/load-error/NotFoundPage.jsx';
 
 import { useAuth } from '@/hooks/useAuth';
+import PizzaioloAboutSite from '../pages/PizzaioloAboutSite';
 
 function ProtectedRoute({ requireAdmin = false }) {
     
@@ -94,6 +95,8 @@ function AppRouter() {
                 <Route path="/dashboard/pizzas/new" element={<PizzaAdminAddPizzaPage />} />
                 <Route path="/dashboard/pizzas/:id/edit" element={<PizzaAdminUpdatePizzaPage />} />
             </Route>
+
+            <Route path="/about" element={<PizzaioloAboutSite />} />
 
             <Route path="*" element={<NotFoundPage />} />
 

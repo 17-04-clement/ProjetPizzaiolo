@@ -117,6 +117,7 @@ ProjetPizzaiolo/
 │   │   │   │   ├── UserHomePage.jsx
 │   │   │   │   ├── UserUpdateInformationsPage.jsx
 │   │   │   │   └── UserUpdatePasswordPage.jsx
+│   │   │   └── PizzaioloAboutSite.jsx
 │   │   ├── routes/ 
 │   │   │   └── AppRouter.jsx 
 │   │   ├── styles/                             # Feuilles de style

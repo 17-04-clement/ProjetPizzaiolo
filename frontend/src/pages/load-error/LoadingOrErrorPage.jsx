@@ -7,7 +7,6 @@ function LoadingOrError({ textHeader, textP }) {
         <> 
             <Header 
                 text={textHeader}
-                style={"headerContainer"}
                 titleLink={"Retour à l'accueil"}
                 to={"/"}
             />

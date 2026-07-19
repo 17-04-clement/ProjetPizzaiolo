@@ -1,17 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import AdminAddPizzaForm from '@/components/ui/AdminAddPizzaForm';
+import MessageSuccess from '@/components/ui/MessageSuccess';
+import AdminAddPizzaForm from '@/components/ui/pizza/AdminAddPizzaForm';
 
 import { useAuth } from '@/hooks/useAuth';
 import { savePizza, uploadPizza } from '@/api/PizzaApi';
 
-function ServiceAdminAddForm() {
+function ServiceAdminAddPizza() {
 
     const navigate = useNavigate();
 
     const { token, loadPizzas } = useAuth();
 
+    const [messageSuccess, setMessageSuccess] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [imageFile, setImageFile] = useState(null);
     const [form, setForm] = useState({
@@ -22,6 +24,17 @@ function ServiceAdminAddForm() {
         ingredients: "",
         imageURL: "",
     });
+
+    useEffect(() => {
+        if (!messageSuccess) return;
+
+        const timer = setTimeout(async () => {
+            await loadPizzas();
+            navigate("/dashboard/pizzas");
+        }, 1500);
+
+        return () => clearTimeout(timer);
+    }, [messageSuccess, navigate, loadPizzas]);
 
     const handleSubmitCreate = async (event) => {
         event.preventDefault();
@@ -50,10 +63,8 @@ function ServiceAdminAddForm() {
             }
 
             await savePizza(newPizzadata, token);
-
-            await loadPizzas();
-
-            navigate("/dashboard/pizzas");
+            
+            setMessageSuccess(true);
 
         } catch (e) {
             console.error(e);
@@ -82,14 +93,18 @@ function ServiceAdminAddForm() {
     };
 
     return (
-        <AdminAddPizzaForm
-            form={form}
-            handleSubmitCreate={handleSubmitCreate}
-            handleChange={handleChange}
-            handleImageChange={handleImageChange}
-        />
+        <>
+            {messageSuccess ? (
+                <MessageSuccess message="✅ La pizza à été créé avec succés ! ✅" />
+            ) : ( <AdminAddPizzaForm
+                    form={form}
+                    handleSubmitCreate={handleSubmitCreate}
+                    handleChange={handleChange}
+                    handleImageChange={handleImageChange}
+                />
+            )}
+       </>
     );
-
 }
 
-export default ServiceAdminAddForm;
+export default ServiceAdminAddPizza;

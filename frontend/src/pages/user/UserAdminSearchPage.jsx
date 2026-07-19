@@ -6,27 +6,42 @@ import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage';
 import { useAuth } from '@/hooks/useAuth';
 import { formatBirthDate, formatGenderFR } from '@/utils/helpers';
 
-function UserAdminSearchPage(){
+function UserAdminSearchPage() {
 
     const { users, error, loading } = useAuth();
 
     if (loading) {
-        return <LoadingOrErrorPage textHeader={"Chargement des pizzas"} textP={"Veuillez patientez pendant le chargement des pizzas..."}/>
+        return (
+            <LoadingOrErrorPage 
+                textHeader={"Chargement des pizzas"}
+                textP={"Veuillez patientez pendant le chargement des pizzas..."}
+            />
+        );
     }
 
     if (error) {
-        return <LoadingOrErrorPage textHeader={"Erreur du serveur"} textP={"Erreur : " + error}/>
+        return (
+            <LoadingOrErrorPage 
+                textHeader={"Erreur du serveur"} 
+                textP={"Erreur : " + error}
+            />
+        );
     }
 
     return (
         <>
-            <Header text="Recherche des utilisateur" titleLink={"Retour à votre tableau de bord"} to={"/dashboard"}/>
+            <Header 
+                text="Recherche des utilisateur"
+                titleLink={"Retour à votre tableau de bord"}
+                to={"/dashboard"}
+            />
 
             <main className="pizzaSearchPage">
 
                 <div className="pizzaSearchTableContainer">
 
                     <table className="pizzaSearchTable">
+
                         <thead className="pizzaSearchTableHeader">
                             <tr>
                                 <th className="pizzaSearchTableHeaderCell">Nom</th>
@@ -42,8 +57,11 @@ function UserAdminSearchPage(){
                         </thead>
 
                         <tbody className="pizzaSearchTableBody">
+
                             {users.map((user) => (
+
                                 <tr className="pizzaSearchTableBodyRow" key={user.id}>
+
                                     <td className="pizzaSearchTableBodyCell">{user.lastName}</td>
                                     <td className="pizzaSearchTableBodyCell">{user.firstName}</td>
                                     <td className="pizzaSearchTableBodyCell">{user.userName}</td>
@@ -53,8 +71,11 @@ function UserAdminSearchPage(){
                                     <td className="pizzaSearchTableBodyCell">{user.phoneNumber}</td>
                                     <td className="pizzaSearchTableBodyCell">{user.postalCode}</td>
                                     <td className="pizzaSearchTableBodyCell">{user.role}</td>
+                                    
                                 </tr>
+
                             ))}
+
                         </tbody>
 
                     </table>

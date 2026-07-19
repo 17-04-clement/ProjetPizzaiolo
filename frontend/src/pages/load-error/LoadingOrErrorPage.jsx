@@ -1,11 +1,16 @@
 import Header from '@/components/layouts/Header'
 import Footer from '@/components/layouts/Footer'
 
-function LoadingOrError({ textHeader, textP }){
+function LoadingOrError({ textHeader, textP }) {
 
-    return(
+    return (
         <> 
-            <Header text={textHeader} style={"headerContainer"} titleLink={"Retour à l'accueil"} to={"/"}/>
+            <Header 
+                text={textHeader}
+                style={"headerContainer"}
+                titleLink={"Retour à l'accueil"}
+                to={"/"}
+            />
 
             <main>
 

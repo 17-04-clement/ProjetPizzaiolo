@@ -20,12 +20,14 @@ function UserHomePage() {
     }
 
     if (!user) {
-        return null; // ou loader
+        return null;
     }
 
     return (
         <>
-            <Header text="Bienvenue" hidden={false}>
+            <Header 
+                text="Bienvenue" 
+                hidden={false} >
 
                 <div className="buttonsHeader">
                     
@@ -70,16 +72,22 @@ function UserHomePage() {
 
                         </div>
                     )}
+
                 </div>
 
             </Header>
 
             <main onMouseDown={() => setIsOpen(false)}>
+
                 <h1 className="profileH1">
+
                     {user.role === "Admin"
                         ? `Bienvenue Admin Pizzaiolo ${user.userName}`
-                        : `Bienvenue Pizzaiolo ${user.userName}`}
+                        : `Bienvenue Pizzaiolo ${user.userName}`
+                    }
+
                 </h1>
+                
             </main>
 
             <Footer />

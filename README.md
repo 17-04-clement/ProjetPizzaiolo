@@ -65,18 +65,32 @@ ProjetPizzaiolo/
 │   │   │   │   ├── Footer.jsx
 │   │   │   │   └── Header.jsx
 │   │   │   ├── ui/
-│   │   │   │   ├── AdminAddPizzaForm.jsx
-│   │   │   │   ├── AdminDeletePizza.jsx
-│   │   │   │   ├── AdminUpdatePizzaForm.jsx
-│   │   │   │   ├── Modal.jsx
-│   │   │   │   └── UserMessageUpdate.jsx
+│   │   │   │   ├── pizza/
+│   │   │   │   │   ├── AdminAddPizzaForm.jsx
+│   │   │   │   │   ├── AdminDeletePizza.jsx
+│   │   │   │   │   ├── AdminUpdatePizzaForm.jsx
+│   │   │   │   │   ├── PizzaDetails.jsx
+│   │   │   │   │   └── SearchPizza.jsx
+│   │   │   │   ├── user/
+│   │   │   │   │   ├── LoginUserForm.jsx
+│   │   │   │   │   ├── SignUpUserForm.jsx
+│   │   │   │   │   ├── UdpateInformationsUserForm.jsx
+│   │   │   │   │   ├── UpdatePasswordUserForm.jsx
+│   │   │   │   │   └── UserDetails.jsx
+│   │   │   │   ├── MessageSuccess.jsx
+│   │   │   │   └── Modal.jsx
 │   │   ├── context/                            # Contexte
 │   │   │   ├── AuthContext.jsx
 │   │   │   └── AuthProvider.jsx
-│   │   ├── features/                           # Logique page
+│   │   ├── features/                           # Logique des pages
 │   │   │   ├── pizza/
 │   │   │   │   ├── ServiceAdminAddForm.jsx
 │   │   │   │   └── ServiceAdminUpdateForm.jsx
+│   │   │   ├── user/
+│   │   │   │   ├── ServiceLogin.jsx
+│   │   │   │   ├── ServiceSignUp.jsx
+│   │   │   │   ├── ServiceUpdateInformations.jsx
+│   │   │   │   └── ServiceUpdatePassword.jsx
 │   │   ├── hooks/                              # Custom hooks
 │   │   │   ├── useAuth.jsx
 │   │   │   ├── useAuthSession.jsx
@@ -92,14 +106,14 @@ ProjetPizzaiolo/
 │   │   │   │   └── NotFoundPage.jsx
 │   │   │   ├── pizza/
 │   │   │   │   ├── PizzaAdminAddPizzaPage.jsx
-│   │   │   │   ├── PizzaAdminManagePage.jsx
+│   │   │   │   ├── PizzaAdminManagePizzaPage.jsx
 │   │   │   │   ├── PizzaAdminUpdatePizzaPage.jsx
-│   │   │   │   ├── PizzaDetailPage.jsx
+│   │   │   │   ├── PizzaDetailsPage.jsx
 │   │   │   │   ├── PizzaHomePage.jsx
 │   │   │   │   └── PizzaSearchPage.jsx
 │   │   │   ├── user/
 │   │   │   │   ├── UserAdminSearchPage.jsx
-│   │   │   │   ├── UserDetailPage.jsx
+│   │   │   │   ├── UserDetailsPage.jsx
 │   │   │   │   ├── UserHomePage.jsx
 │   │   │   │   ├── UserUpdateInformationsPage.jsx
 │   │   │   │   └── UserUpdatePasswordPage.jsx

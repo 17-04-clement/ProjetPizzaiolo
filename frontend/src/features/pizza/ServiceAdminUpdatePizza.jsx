@@ -1,17 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import AdminUpdatePizzaForm from '@/components/ui/AdminUpdatePizzaForm';
+import MessageSuccess from '@/components/ui/MessageSuccess';
+import AdminUpdatePizzaForm from '@/components/ui/pizza/AdminUpdatePizzaForm';
 
 import { useAuth } from '@/hooks/useAuth';
 import { updatePizza, uploadPizza } from '@/api/PizzaApi';
 
-function ServiceAdminUpdateForm({ pizza }) {
+function ServiceAdminUpdatePizza({ pizza }) {
 
     const navigate = useNavigate();
 
     const { token, loadPizzas } = useAuth();
 
+    const [messageSuccess, setMessageSuccess] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [imageFile, setImageFile] = useState(null);
     const [form, setForm] = useState({
@@ -22,6 +24,17 @@ function ServiceAdminUpdateForm({ pizza }) {
         ingredients: pizza.ingredients,
         imageURL: pizza.imageURL,
     });
+
+    useEffect(() => {
+        if (!messageSuccess) return;
+
+        const timer = setTimeout(async () => {
+            await loadPizzas();
+            navigate("/dashboard/pizzas");
+        }, 1500);
+
+        return () => clearTimeout(timer);
+    }, [messageSuccess, navigate, loadPizzas]);
 
     const handleSubmitUpdate = async (event) => {
         event.preventDefault();
@@ -43,7 +56,6 @@ function ServiceAdminUpdateForm({ pizza }) {
                 formData.append("image", imageFile);
 
                 imageUrl = await uploadPizza(formData, token);
-
             }
 
             const pizzaUpdateData = {
@@ -53,18 +65,12 @@ function ServiceAdminUpdateForm({ pizza }) {
 
             await updatePizza(pizzaUpdateData, pizza.id, token);
 
-            await loadPizzas();
-
-            navigate("/dashboard/pizzas");
+            setMessageSuccess(true);
 
         } catch (e) {
-
             console.error(e);
-
         } finally {
-
             setIsSubmitting(false);
-
         }
     };
 
@@ -79,7 +85,6 @@ function ServiceAdminUpdateForm({ pizza }) {
                     ? value === "true"
                     : value,
         }));
-
     };
 
     const handleImageChange = (e) => {
@@ -89,17 +94,21 @@ function ServiceAdminUpdateForm({ pizza }) {
         if (file) {
             setImageFile(file);
         }
-
     };
 
     return (
-        <AdminUpdatePizzaForm
-            form={form}
-            handleSubmitUpdate={handleSubmitUpdate}
-            handleChange={handleChange}
-            handleImageChange={handleImageChange}
-        />
+        <>
+            {messageSuccess ? (
+                <MessageSuccess message="✅ La pizza à été modifié avec succés ! ✅" />
+            ) : ( <AdminUpdatePizzaForm
+                    form={form}
+                    handleSubmitUpdate={handleSubmitUpdate}
+                    handleChange={handleChange}
+                    handleImageChange={handleImageChange}
+                />
+            )}
+        </>
     );
 }
 
-export default ServiceAdminUpdateForm;
+export default ServiceAdminUpdatePizza;

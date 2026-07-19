@@ -1,8 +1,11 @@
 function Modal({ isOpen, onClose, children, styleModalContent }){
     
-    if (!isOpen) return null;
+    if (!isOpen) {
+        return null
+    };
 
-    return(
+    return (
+
         <div className="modalOverlay">
 
             <div className={`modal ${styleModalContent}`} onClick={(e) => e.stopPropagation()}>

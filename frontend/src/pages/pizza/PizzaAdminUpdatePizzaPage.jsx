@@ -2,18 +2,17 @@ import { useParams } from 'react-router-dom';
 
 import Header from '@/components/layouts/Header';
 import Footer from '@/components/layouts/Footer';
-import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage';
 
+import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage';
 import NotFoundPage from '@/pages/load-error/NotFoundPage';
 
-import ServiceAdminUpdateForm from '@/features/pizza/ServiceAdminUpdateForm';
+import ServiceAdminUpdatePizza from '@/features/pizza/ServiceAdminUpdatePizza';
 
 import { useAuth } from '@/hooks/useAuth';
 
 function PizzaAdminUpdatePizzaPage() {
 
     const { id } = useParams();
-
     const { pizzas, pizzasLoading } = useAuth();
 
     if (pizzasLoading) {
@@ -40,7 +39,9 @@ function PizzaAdminUpdatePizzaPage() {
             />
 
             <main>
-                <ServiceAdminUpdateForm pizza={pizza} />
+
+                <ServiceAdminUpdatePizza pizza={pizza} />
+
             </main>
 
             <Footer />

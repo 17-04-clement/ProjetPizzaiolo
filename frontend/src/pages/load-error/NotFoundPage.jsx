@@ -5,7 +5,11 @@ function NotFoundPage() {
 
     return (
         <>
-            <Header text="Recherche de pizzas" titleLink={"Retour à l'accueil"} to={"/"}/>
+            <Header 
+                text="Recherche de pizzas"
+                titleLink={"Retour à l'accueil"}
+                to={"/"}
+            />
                 
             <main>
 

@@ -546,7 +546,7 @@ p {
     flex: 1;
 }
 
-.userMessageUpdate {
+.messageSuccess {
     padding: 25px;
     border: 2px solid firebrick;
     background-color: wheat;

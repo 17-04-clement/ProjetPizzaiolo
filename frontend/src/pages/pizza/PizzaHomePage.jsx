@@ -2,18 +2,32 @@ import { Link } from 'react-router-dom';
 
 import Header from '@/components/layouts/Header';
 import Footer from '@/components/layouts/Footer';
+import { useAuth } from '@/hooks/useAuth';
 
 function PizzaHomePage() {
 
+    const { user } = useAuth();
+
     return (
         <>
-            <Header text="Accueil" hidden={false}>
+            <Header 
+                text="Accueil"
+                hidden={false} >
 
                 <div className="buttonsHeader">
 
-                    <Link title="Bouton de connexion" className="buttonsConInc" to="/connexion"> Connexion </Link>
-
-                    <Link title="Bouton d'inscription" className="buttonsConInc" to="/inscription"> Inscription </Link>
+                    {!user ? (
+                        <>
+                            <Link title="Bouton de connexion" className="buttonsConInc" to="/connexion"> Connexion </Link>
+                            <Link title="Bouton d'inscription" className="buttonsConInc" to="/inscription"> Inscription </Link>
+                        </>
+                    ) : (
+                        <>
+                            <Link title="Accéder à mon espace" className="buttonsConInc" to="/dashboard"> Mon espace </Link>
+                            <Link title="Bouton d'inscription" className="buttonsConInc" to="/inscription"> Inscription </Link>
+                        </>
+                        
+                    )}
 
                 </div>
 

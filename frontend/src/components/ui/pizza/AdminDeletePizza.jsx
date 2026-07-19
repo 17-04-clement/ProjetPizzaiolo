@@ -1,6 +1,6 @@
 function AdminDeletePizza({ pizzaSelected, handleSubmitDelete, handleClose }){
     
-    return(
+    return (
         <>
             <h2 className="h2TitleModal">Supprimer une pizza...</h2>
                             

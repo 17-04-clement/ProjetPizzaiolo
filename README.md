@@ -72,6 +72,9 @@ ProjetPizzaiolo/
 │   │   │   │   │   ├── PizzaDetails.jsx
 │   │   │   │   │   └── SearchPizza.jsx
 │   │   │   │   ├── user/
+│   │   │   │   │   ├── AdminDeleteUser.jsx
+│   │   │   │   │   ├── AdminSearchUser.jsx
+│   │   │   │   │   ├── AdminUpdateRoleUser.jsx
 │   │   │   │   │   ├── LoginUserForm.jsx
 │   │   │   │   │   ├── SignUpUserForm.jsx
 │   │   │   │   │   ├── UdpateInformationsUserForm.jsx
@@ -85,8 +88,10 @@ ProjetPizzaiolo/
 │   │   ├── features/                           # Logique des pages
 │   │   │   ├── pizza/
 │   │   │   │   ├── ServiceAdminAddForm.jsx
-│   │   │   │   └── ServiceAdminUpdateForm.jsx
+│   │   │   │   ├── ServiceAdminUpdateForm.jsx
+│   │   │   │   └── ServiceSearchPizza.jsx
 │   │   │   ├── user/
+│   │   │   │   ├── ServiceAdminSearchUser.jsx
 │   │   │   │   ├── ServiceLogin.jsx
 │   │   │   │   ├── ServiceSignUp.jsx
 │   │   │   │   ├── ServiceUpdateInformations.jsx
@@ -96,6 +101,7 @@ ProjetPizzaiolo/
 │   │   │   ├── useAuthSession.jsx
 │   │   │   ├── usePizzaFilter.jsx
 │   │   │   ├── usePizzaManagment.jsx
+│   │   │   ├── useUserFilter.jsx
 │   │   │   └── useUserManagement.jsx
 │   │   ├── pages/                              # Pages de l'application
 │   │   │   ├── auth/
@@ -153,6 +159,7 @@ ProjetPizzaiolo/
 │   │   ├── UserReadDto.cs
 │   │   ├── UserUpdateDto.cs
 │   │   └── UserUpdatePasswordDto.cs
+│   │   └── UserUpdateRoleDto.cs
 │   ├── Enums/                                # Dossiers des Enuménations
 │   │   └── Gender.cs
 │   ├── Extensions/                           # Fichiers builder de l'application et des services utilisé dans Program.cs

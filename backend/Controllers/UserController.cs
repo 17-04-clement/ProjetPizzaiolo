@@ -73,6 +73,19 @@ public class UserController(IUserService userService) : ControllerBase
         return NoContent();
     }
 
+    // UPDATE ROLE (ADMIN ONLY)
+    [Authorize(Roles = "Admin")]
+    [HttpPatch("{id}/role")]
+    public async Task<IActionResult> UpdateRole(int id, [FromBody] UserUpdateRoleDto dto)
+    {
+        var result = await _userService.UpdateRole(id, dto);
+
+        if (!result.Success)
+            return NotFound(ApiResponse<object>.CreateFail(result.Message));
+
+        return NoContent();
+    }
+
     // DELETE (ADMIN ONLY)
     [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]

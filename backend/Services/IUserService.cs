@@ -25,5 +25,7 @@ public interface IUserService
 
     Task<Result<bool>> UpdatePassword(int userId, UserUpdatePasswordDto dto);
 
+    Task<Result<bool>> UpdateRole(int userId, UserUpdateRoleDto dto);
+
     Task<Result<bool>> Delete(int id);
 }

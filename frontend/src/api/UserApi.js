@@ -92,3 +92,18 @@ export async function changePasswordUser(passwordData, token) {
         return { success: false, message: "Mauvais mot de passe actuel" };
     }
 }
+
+export async function changeRoleUser(id, roleData, token) {
+    await request(`${API_URL_USERS}/${id}/role`, {
+        method: "PATCH",
+        token,
+        body: JSON.stringify(roleData)
+    }, false);
+}
+
+export async function deleteUser(id, token){
+    await request(`${API_URL_USERS}/${id}`, {
+        method: "DELETE",
+        token
+    }, false);
+}

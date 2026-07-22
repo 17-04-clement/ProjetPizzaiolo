@@ -24,9 +24,16 @@ export function AuthProvider({ children }) {
     const {
         users,
         usersError,
+        usersLoading,
         loadUsers,
         updateUserProfile,
-    } = useUserManagement(token, user, refreshUser);
+        updateURLUserSearch,
+        setSortUserOption,
+        setSearchUser,
+        sortUserOption,
+        searchUser,
+        filteredUsers,
+    } = useUserManagement(token, user, refreshUser, logout);
 
     const {
         pizzas,
@@ -64,23 +71,33 @@ export function AuthProvider({ children }) {
     }, [initializeFromStorage, logout, setError, setLoading]);
 
     useEffect(() => {
+        if (loading) {
+            return;
+        }
+
         if (!token || !user || user.role !== 'Admin') {
             return;
         }
 
         loadUsers();
-    }, [loadUsers, token, user]);
+    }, [loading, loadUsers, token, user]);
 
     useEffect(() => {
+        if (loading) {
+            return;
+        }
 
         loadPizzas();
-        
-    }, [loadPizzas, user]);
+    }, [loading, loadPizzas]);
 
     const loginWithContext = async (userData, authToken) => {
         try {
             const freshUser = await login(userData, authToken);
-            await loadUsers();
+
+            if (freshUser?.role === 'Admin') {
+                await loadUsers();
+            }
+
             return freshUser;
         } catch (err) {
             let message;
@@ -114,15 +131,29 @@ export function AuthProvider({ children }) {
 
     return (
         <AuthContext.Provider value={{
-            user,
-            users,
+            // useAuth
             token,
             loading,
-            error: error || usersError,
+            error,
+            user,
+            refreshUser,
             login: loginWithContext,
             logout: logoutWithContext,
-            refreshUser,
+
+            // useUserManagement
+            users,
+            usersError,
+            usersLoading,
+            loadUsers,
+            updateURLUserSearch,
+            setSortUserOption,
+            setSearchUser,
+            sortUserOption,
+            searchUser,
+            filteredUsers,
             updateUserProfile,
+
+            // usePizzaManagement
             pizzas,
             pizzasError,
             pizzasLoading,

@@ -176,6 +176,21 @@ public class UserService(IUserRepository repo) : IUserService
         return Result<bool>.Ok(true);
     }
 
+    public async Task<Result<bool>> UpdateRole(int userId, UserUpdateRoleDto dto)
+    {
+        var user = await _repo.Get(userId);
+
+        if (user == null)
+            return Result<bool>.Fail("User not found");
+
+        user.Role = dto.Role;
+        user.UpdatedAt = DateTime.UtcNow;
+
+        await _repo.Update(user);
+
+        return Result<bool>.Ok(true);
+    }
+
     public async Task<Result<bool>> Delete(int id)
     {
         var user = await _repo.Get(id);

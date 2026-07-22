@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import SearchPizza from '@/components/ui/pizza/SearchPizza';
+
 import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage';
 
 import { useAuth } from '@/hooks/useAuth';
@@ -39,12 +40,10 @@ function ServiceSearchPizza({ isAdmin }){
         updateURL(search, value);
     };
 
-
     const handleClick = (pizza, style) => {
         setIsOpen(true);
         setPizzaSelected(pizza);
         setStyleModalContent(style);
-
     };
 
     const handleClose = () => {
@@ -67,11 +66,21 @@ function ServiceSearchPizza({ isAdmin }){
     };
 
     if (pizzasLoading) {
-        return <LoadingOrErrorPage textHeader={"Chargement des pizzas"} textP={"Veuillez patientez pendant le chargement des pizzas..."}/>
+        return (
+            <LoadingOrErrorPage 
+                textHeader={"Chargement des pizzas"}
+                textP={"Veuillez patientez pendant le chargement des pizzas..."}
+            />
+        );
     }
 
     if (pizzasError) {
-        return <LoadingOrErrorPage textHeader={"Erreur du serveur"} textP={"Erreur : " + pizzasError}/>
+        return (
+            <LoadingOrErrorPage 
+                textHeader={"Erreur du serveur"} 
+                textP={"Erreur : " + pizzasError}
+            />
+        );
     }
     
     if(isAdmin){

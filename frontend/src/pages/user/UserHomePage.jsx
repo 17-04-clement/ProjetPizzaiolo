@@ -50,7 +50,7 @@ function UserHomePage() {
                                     className="buttonMenuProfile"
                                     onClick={() => navigate("/dashboard/users")}
                                 >
-                                    Voir la liste des utilisateurs inscrit
+                                    Gérer les utilisateurs
                                 </button>
                             )}
 

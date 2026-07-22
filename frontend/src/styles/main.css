@@ -60,6 +60,10 @@ textarea {
     font-size: x-large;
 }
 
+.pModal{
+    width: 300px;
+}
+
 p {
     font-size: 18px;
     margin: 10px 0px;
@@ -128,6 +132,7 @@ p {
 }
 
 .pizzaSearchPage {
+    background-attachment: fixed;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -173,11 +178,11 @@ p {
 
 .selectionSearchFilter {
     margin: 5px;
-    padding: 10px;
+    padding: 10px 20px;
     font-size: 15px;
     background-color: wheat;
-    color: rgb(41, 44, 46);
-    border: 2px solid firebrick;
+    color: black;
+    border: 2px solid black;
     border-radius: 5px;
 }
 
@@ -613,7 +618,8 @@ p {
 
 .buttonsTableContainer {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: space-around;
 }
 
 .modalOverlay {
@@ -647,18 +653,20 @@ p {
     max-width: 600px;
 }
 
-.modalUpdateContent {
-    min-height: 800px;
-    max-height: 800px;
-    min-width: 800px;
-    max-width: 800px;
+.modalUpdateRoleContent {
+    min-height: 220px;
+    max-height: 400px;
+    min-width: 400px;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.modalCreateContent {
-    min-height: 800px;
-    max-height: 800px;
-    min-width: 800px;
-    max-width: 800px;
+.modalRoleLabel {
+    font-weight: bold;
+    color: wheat;
+    margin-top: 5px;
 }
 
 .modal {
@@ -674,13 +682,15 @@ p {
 }
 
 .buttonContainerConfirm {
-    border-radius: 50%;
+    border-radius: 20px;
     border: 2px solid black;
-    margin: 10px;
-    padding: 15px 30px;
+    margin: 5px 0px 0px;
+    padding: 5px;
     background-color: wheat;
     display: flex;
     flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
 
 .buttonYes {
@@ -688,7 +698,7 @@ p {
     border: 2px solid black;
     background-color: rgb(59, 211, 22);
     margin: 10px;
-    padding: 10px 30px;
+    padding: 10px 20px;
     cursor: pointer;
     font-size: 20px;
     font-weight: bold;
@@ -701,7 +711,7 @@ p {
     border: 2px solid black;
     background-color: rgb(245, 63, 63);
     margin: 10px;
-    padding: 10px 30px;
+    padding: 10px 20px;
     cursor: pointer;
     font-size: 20px;
     font-weight: bold;
@@ -895,20 +905,11 @@ p {
         max-width: 600px;
     }
 
-    .modalUpdateContent {
+    .modalUpdateRoleContent {
         margin: 10px;
         padding: 20px;
-        min-height: 640px;
-        max-height: 640px;
-        min-width: 340px;
-        max-width: 600px;
-    }
-
-    .modalCreateContent {
-        margin: 5px;
-        padding: 10px;
-        min-height: 640px;
-        max-height: 640px;
+        min-height: 200px;
+        max-height: 400px;
         min-width: 300px;
         max-width: 600px;
     }

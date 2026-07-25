@@ -167,7 +167,9 @@ ProjetPizzaiolo/
 │   │   └── ServiceCollectionExtensions.cs 
 │   ├── Middlewares/                          # Fichiers des Middlewares
 │   │   └── ExceptionMiddleware.cs
-│   ├── Migrations/...                        # Fichiers des Migrations
+│   ├── Migrations/                           # Fichiers des Migrations (fichier auto-générer)
+│   │   ├── PizzaDb/...                    
+│   │   └── UserDb/...       
 │   ├── Models/                               # Fichiers des Models
 │   │   ├── Pizzas.cs
 │   │   └── User.cs                          

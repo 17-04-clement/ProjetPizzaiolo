@@ -28,4 +28,8 @@ public class Pizza
 
     [MaxLength(100)]
     public string? ImageURL{ get; set; }
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public DateTime? UpdatedAt { get; set; }
 }

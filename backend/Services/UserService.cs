@@ -29,7 +29,9 @@ public class UserService(IUserRepository repo) : IUserService
             Gender = u.Gender,
             PhoneNumber = u.PhoneNumber,
             PostalCode = u.PostalCode,
-            Role = u.Role
+            Role = u.Role,
+            CreatedAt = u.CreatedAt,
+            UpdatedAt = u.UpdatedAt
         });
     }
 
@@ -51,7 +53,9 @@ public class UserService(IUserRepository repo) : IUserService
             Gender = user.Gender,
             PhoneNumber = user.PhoneNumber,
             PostalCode = user.PostalCode,
-            Role = user.Role
+            Role = user.Role,
+            CreatedAt = user.CreatedAt,
+            UpdatedAt = user.UpdatedAt
         });
     }
     public async Task<Result<UserReadDto>> GetByEmail(string email)
@@ -72,7 +76,9 @@ public class UserService(IUserRepository repo) : IUserService
             Gender = user.Gender,
             PhoneNumber = user.PhoneNumber,
             PostalCode = user.PostalCode,
-            Role = user.Role
+            Role = user.Role,
+            CreatedAt = user.CreatedAt,
+            UpdatedAt = user.UpdatedAt
         });
     }
 
@@ -112,7 +118,9 @@ public class UserService(IUserRepository repo) : IUserService
             Gender = user.Gender,
             PhoneNumber = user.PhoneNumber,
             PostalCode = user.PostalCode,
-            Role = user.Role
+            Role = user.Role,
+            CreatedAt = user.CreatedAt,
+            UpdatedAt = user.UpdatedAt
         });
     }
 
@@ -131,7 +139,6 @@ public class UserService(IUserRepository repo) : IUserService
         user.Gender = dto.Gender;
         user.PhoneNumber = dto.PhoneNumber;
         user.PostalCode = dto.PostalCode;
-
         user.UpdatedAt = DateTime.UtcNow;
 
         await _repo.Update(user);
@@ -147,7 +154,9 @@ public class UserService(IUserRepository repo) : IUserService
             Gender = user.Gender,
             PhoneNumber = user.PhoneNumber,
             PostalCode = user.PostalCode,
-            Role = user.Role
+            Role = user.Role,
+            CreatedAt = user.CreatedAt,
+            UpdatedAt = user.UpdatedAt
         });
     }
 

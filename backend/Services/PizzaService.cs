@@ -26,7 +26,9 @@ public class PizzaService(IRepository<Pizza> repo) : IPizzaService
             Price = p.Price,
             Description = p.Description,
             Ingredients = p.Ingredients,
-            ImageURL = p.ImageURL
+            ImageURL = p.ImageURL,
+            CreatedAt = p.CreatedAt,
+            UpdatedAt = p.UpdatedAt
         });
     }
 
@@ -45,7 +47,9 @@ public class PizzaService(IRepository<Pizza> repo) : IPizzaService
             Price = pizza.Price,
             Description = pizza.Description,
             Ingredients = pizza.Ingredients,
-            ImageURL = pizza.ImageURL
+            ImageURL = pizza.ImageURL,
+            CreatedAt = pizza.CreatedAt,
+            UpdatedAt = pizza.UpdatedAt
         });
     }
 
@@ -71,7 +75,9 @@ public class PizzaService(IRepository<Pizza> repo) : IPizzaService
             Price = pizza.Price,
             Description = pizza.Description,
             Ingredients = pizza.Ingredients,
-            ImageURL = pizza.ImageURL
+            ImageURL = pizza.ImageURL,
+            CreatedAt = pizza.CreatedAt,
+            UpdatedAt = pizza.UpdatedAt
         });
     }
 
@@ -99,7 +105,9 @@ public class PizzaService(IRepository<Pizza> repo) : IPizzaService
             Price = pizza.Price,
             Description = pizza.Description,
             Ingredients = pizza.Ingredients,
-            ImageURL = pizza.ImageURL
+            ImageURL = pizza.ImageURL,
+            CreatedAt = pizza.CreatedAt,
+            UpdatedAt = pizza.UpdatedAt
         });
     }
 

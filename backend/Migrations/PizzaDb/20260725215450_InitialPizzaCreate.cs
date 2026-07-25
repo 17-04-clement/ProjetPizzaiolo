@@ -6,7 +6,7 @@ using MySql.EntityFrameworkCore.Metadata;
 namespace ProjetPizzaiolo.Migrations.PizzaDb;
 
 /// <inheritdoc />
-public partial class InitialCreate : Migration
+public partial class InitialPizzaCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -25,7 +25,9 @@ public partial class InitialCreate : Migration
                 Price = table.Column<decimal>(type: "decimal(10,2)", precision: 10, scale: 2, nullable: false),
                 Description = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: true),
                 Ingredients = table.Column<string>(type: "varchar(200)", maxLength: 200, nullable: true),
-                ImageURL = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true)
+                ImageURL = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true),
+                CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                UpdatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: true)
             },
             constraints: table =>
             {

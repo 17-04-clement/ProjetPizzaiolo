@@ -20,4 +20,8 @@ public class PizzaReadDto
     public string? Ingredients { get; set; }
 
     public string? ImageURL { get; set; }
+
+    public DateTime CreatedAt { get; set; }
+
+    public DateTime? UpdatedAt { get; set; }
 }

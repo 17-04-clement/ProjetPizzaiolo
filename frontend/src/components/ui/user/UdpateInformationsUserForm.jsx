@@ -1,4 +1,4 @@
-function UdpateInformationsUserForm({ formValues, handleSubmit, handleChange, formatBirthDateForInput, formatPhoneNumberInput }){
+function UdpateInformationsUserForm({ formValues, handleSubmit, handleChange, isSubmitting, formatBirthDateForInput, formatPhoneNumberInput, serverError }){
 
     return (
         <>
@@ -38,9 +38,13 @@ function UdpateInformationsUserForm({ formValues, handleSubmit, handleChange, fo
                     
                 </div>
                 
-                <div className="pizzaDetailButtonContainer">
+                <div className="pizzaDetailButtonContainer pizzaDetailButtonContainerError">
+
+                    {serverError && <p className="errorMessage errorServerMessage">{serverError}</p>}
                     
-                    <button className="pizzaUpdateProfileButton" type="submit">Sauvegarder mes informations</button>
+                    <button className="pizzaUpdateProfileButton" type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? "Sauvegarde des informations..." : "Sauvegarder mes informations "}
+                    </button>
                     
                 </div>
             

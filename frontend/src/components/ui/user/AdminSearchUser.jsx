@@ -4,9 +4,12 @@ import AdminUpdateRoleUser from './AdminUpdateRoleUser';
 
 import { formatBirthDate, formatGenderFR } from '@/utils/helpers';
 
-function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSortChange, handleSearch, isOpen, actionModal, handleClose, styleModalCotent, userSelected, selectedRole, setSelectedRole, handleSubmitDelete, handleSubmitUpdateRole, handleClick }) {
+function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSortChange, handleSearch, isOpen, actionModal, handleClose, styleModalCotent, userSelected, selectedRole, setSelectedRole, handleSubmitDelete, handleSubmitUpdateRole, handleClick, isSubmitting }) {
 
     const modalContent = {
+        
+        errorServer:(<p className="pModalServerError">Impossible de se connecter au serveur...</p>),
+
         updateRole: (
             <AdminUpdateRoleUser
                 userSelected={userSelected}
@@ -14,13 +17,16 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
                 setSelectedRole={setSelectedRole}
                 handleSubmitUpdateRole={handleSubmitUpdateRole}
                 handleClose={handleClose}
+                isSubmitting={isSubmitting}
             />
         ),
+
         deleteUser: (
             <AdminDeleteUser
                 userSelected={userSelected}
                 handleSubmitDelete={handleSubmitDelete}
                 handleClose={handleClose}
+                isSubmitting={isSubmitting}
             />
         ),
     };

@@ -80,17 +80,11 @@ export async function updateUser(id, userData, token) {
 }
 
 export async function changePasswordUser(passwordData, token) {
-    try {
-        await request(API_URL_CHANGE_PASSWORD, {
-            method: "POST",
-            token,
-            body: JSON.stringify(passwordData)
-        }, false);
-
-        return { success: true };
-    } catch {
-        return { success: false, message: "Mauvais mot de passe actuel" };
-    }
+    await request(API_URL_CHANGE_PASSWORD, {
+        method: "POST",
+        token,
+        body: JSON.stringify(passwordData)
+    }, false);
 }
 
 export async function changeRoleUser(id, roleData, token) {

@@ -5,7 +5,11 @@ import Footer from '@/components/layouts/Footer';
 
 import ServiceSearchPizza from '@/features/pizza/ServiceSearchPizza';
 
+import { useAuth } from '@/hooks/useAuth';
+
 function PizzaAdminManagePizzaPage() {
+
+    const { pizzasLoading, pizzasError } = useAuth();
 
     return(
         <>
@@ -13,12 +17,14 @@ function PizzaAdminManagePizzaPage() {
                 text="Gestion des pizzas"
                 titleLink={"Retour au tableau de bord"}
                 to={"/dashboard"} >
+                    
+                {(!pizzasError && !pizzasLoading) &&
+                    <div className="pizzaButtonAddContainer">
 
-                <div className="pizzaButtonAddContainer">
+                        <Link title={"Ajouter une nouvelle pizza"} className="pizzaButton pizzaButtonAdd" to={"/dashboard/pizzas/new"}> Ajouter une nouvelle pizza </Link>
 
-                    <Link title={"Ajouter une nouvelle pizza"} className="pizzaButton pizzaButtonAdd" to={"/dashboard/pizzas/new"}> Ajouter une nouvelle pizza </Link>
-
-                </div>
+                    </div>
+                }
 
             </Header>
 

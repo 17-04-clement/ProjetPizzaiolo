@@ -13,6 +13,7 @@ function ServiceSignUp() {
     const { login } = useAuth();
 
     const [error, setError] = useState("");
+    const [serverError, setServerError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [formData, setFormData] = useState({
@@ -43,6 +44,7 @@ function ServiceSignUp() {
 
         if (name === "passwordUser" || name === "passwordConfirmUser" || name === "emailUser"){
             setError("");
+            setServerError("");
         }
 
         setFormData((prev) => ({
@@ -65,6 +67,16 @@ function ServiceSignUp() {
 
         setIsSubmitting(true);
         setError("");
+        setServerError("");
+
+        const isBackendUnavailable = (error) => {
+            return (
+                error?.message === 'Failed to fetch' ||
+                error?.message === 'SERVER_ERROR' ||
+                (typeof error?.status === 'number' && error.status >= 500) ||
+                error?.status === 0
+            );
+        };
 
         try {
             const registerPayload = {
@@ -91,7 +103,11 @@ function ServiceSignUp() {
             navigate("/dashboard");
 
         } catch (error) {
-            setError(error.message || "Une erreur est survenue pendant l'inscription");
+            if (isBackendUnavailable(error)) {
+                setServerError("Impossible de se connecter au serveur.");
+            } else {
+                setError("Une erreur est survenue pendant l'inscription");
+            }
         } finally {
             setIsSubmitting(false);
         }
@@ -104,6 +120,7 @@ function ServiceSignUp() {
             handleChange={handleChange}
             isSubmitting={isSubmitting}
             error={error}
+            serverError={serverError}
         />
     );
 }

@@ -13,6 +13,7 @@ function ServiceAdminUpdatePizza({ pizza }) {
 
     const { token, loadPizzas } = useAuth();
 
+    const [serverError, setServerError] = useState("");
     const [messageSuccess, setMessageSuccess] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [imageFile, setImageFile] = useState(null);
@@ -24,6 +25,15 @@ function ServiceAdminUpdatePizza({ pizza }) {
         ingredients: pizza.ingredients,
         imageURL: pizza.imageURL,
     });
+
+    const isBackendUnavailable = (error) => {
+        return (
+            error?.message === 'Failed to fetch' ||
+            error?.message === 'SERVER_ERROR' ||
+            (typeof error?.status === 'number' && error.status >= 500) ||
+            error?.status === 0
+        );
+    };
 
     useEffect(() => {
         if (!messageSuccess) return;
@@ -44,6 +54,7 @@ function ServiceAdminUpdatePizza({ pizza }) {
         }
         
         setIsSubmitting(true);
+        setServerError("");
 
         try {
 
@@ -67,8 +78,12 @@ function ServiceAdminUpdatePizza({ pizza }) {
 
             setMessageSuccess(true);
 
-        } catch (e) {
-            console.error(e);
+        } catch (error) {
+
+            if (isBackendUnavailable(error)) {
+                setServerError("Impossible de se connecter au serveur.");
+            }
+            
         } finally {
             setIsSubmitting(false);
         }
@@ -77,6 +92,8 @@ function ServiceAdminUpdatePizza({ pizza }) {
     const handleChange = (e) => {
 
         const { name, value } = e.target;
+        
+        setServerError("");
 
         setForm((prev) => ({
             ...prev,
@@ -105,6 +122,7 @@ function ServiceAdminUpdatePizza({ pizza }) {
                     handleSubmitUpdate={handleSubmitUpdate}
                     handleChange={handleChange}
                     handleImageChange={handleImageChange}
+                    serverError={serverError}
                 />
             )}
         </>

@@ -1,4 +1,4 @@
-function LoginUserForm({ formData, handleSubmit, handleChange, isSubmitting, error }){
+function LoginUserForm({ formData, handleSubmit, handleChange, isSubmitting, error, serverError }){
 
     return (
         <>
@@ -22,11 +22,12 @@ function LoginUserForm({ formData, handleSubmit, handleChange, isSubmitting, err
 
                 <div className="btnSoumissionForm">
                     
+                    {serverError && <p className="errorMessage errorServerMessage">{serverError}</p>}
                     {error && <p className="errorMessage">{error}</p>}
 
                     <p> 🍕 Une fois vos informations remplies, connectez-vous en appuyant sur le bouton ci-dessous et devenir un vrai pizzaiolo ! 🍕</p>
 
-                    <button type="submit" className="buttonSubmitFormUser" disabled={isSubmitting}> 
+                    <button type="submit" className="buttonSubmitFormUser" disabled={Boolean(isSubmitting)} aria-busy={Boolean(isSubmitting)}> 
                         {isSubmitting ? "Connexion..." : "Se connecter"}
                     </button>
                 

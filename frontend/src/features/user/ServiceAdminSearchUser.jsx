@@ -17,6 +17,7 @@ function ServiceAdminSearchUser() {
     const [userSelected, setUserSelected] = useState(null);
     const [actionModal, setActionModal] = useState("");
     const [selectedRole, setSelectedRole] = useState("User");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const { 
         token,
@@ -56,6 +57,7 @@ function ServiceAdminSearchUser() {
     };
 
     const handleClick = (user, action, style) => {
+        setIsSubmitting(false);
         setIsOpen(true);
         setUserSelected(user);
         setStyleModalContent(style);
@@ -74,6 +76,12 @@ function ServiceAdminSearchUser() {
             return;
         }
 
+        if (isSubmitting) {
+            return;
+        }
+
+        setIsSubmitting(true);
+
         try {
             const roleData = { role: selectedRole };
 
@@ -83,13 +91,22 @@ function ServiceAdminSearchUser() {
 
             handleClose();
 
-        } catch (e) {
-            console.error(e);
+        } catch {
+            setActionModal("errorServer");
+
+        } finally {
+            setIsSubmitting(false);
         }
     }
 
     const handleSubmitDelete = async (event) => {
         event.preventDefault();
+
+        if (isSubmitting) {
+            return;
+        }
+
+        setIsSubmitting(true);
 
         try {
             await deleteUser(userSelected.id, token);
@@ -98,8 +115,11 @@ function ServiceAdminSearchUser() {
 
             handleClose();
 
-        } catch (e) {
-            console.error(e);
+        } catch {
+            setActionModal("errorServer");
+
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -116,7 +136,7 @@ function ServiceAdminSearchUser() {
         return (
             <LoadingOrErrorPage 
                 textHeader={"Erreur du serveur"} 
-                textP={"Erreur : " + usersError}
+                textP={usersError}
             />
         );
     }
@@ -138,6 +158,7 @@ function ServiceAdminSearchUser() {
             handleSubmitUpdateRole={handleSubmitUpdateRole}
             handleSubmitDelete={handleSubmitDelete}
             handleClick={handleClick}
+            isSubmitting={isSubmitting}
         />
     );
 }

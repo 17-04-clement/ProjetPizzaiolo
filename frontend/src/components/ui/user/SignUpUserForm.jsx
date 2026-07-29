@@ -1,4 +1,4 @@
-function SignUpUserForm({ formData, handleSubmit, handleChange, isSubmitting, error }){
+function SignUpUserForm({ formData, handleSubmit, handleChange, isSubmitting, error, serverError }){
 
     return (
         <>
@@ -68,12 +68,13 @@ function SignUpUserForm({ formData, handleSubmit, handleChange, isSubmitting, er
 
                 <div className="btnSoumissionForm">
 
+                    {serverError && <p className="errorMessage errorServerMessage">{serverError}</p>}
                     {error && <p className="errorMessage">{error}</p>}
 
                     <p> 🍕 Note : conservez votre mot de passe dans un endroit sûr, comme un gestionnaire de mots de passe, car il sera nécessaire pour le modifier !!! 🍕</p>
                     <p> 🍕 Une fois vos informations remplies, inscrivez-vous en appuyant sur le bouton ci-dessous et devenir un vrai pizzaiolo ! 🍕</p>
 
-                    <button type="submit" className="buttonSubmitFormUser" disabled={isSubmitting}>
+                    <button type="submit" className="buttonSubmitFormUser" disabled={Boolean(isSubmitting)} aria-busy={Boolean(isSubmitting)}>
                         {isSubmitting ? "Inscription..." : "S'inscrire"}
                     </button>
                 </div>

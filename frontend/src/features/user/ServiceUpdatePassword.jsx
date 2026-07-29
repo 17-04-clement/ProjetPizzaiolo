@@ -12,14 +12,25 @@ function ServiceUpdatePassword(){
     const navigate = useNavigate();
     const { token } = useAuth();
 
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [messageUpdateUser, setMessageUpdateUser] = useState(false);
     const [error, setError] = useState("");
+    const [serverError, setServerError] = useState("");
 
     const [form, setForm] = useState({
         currentPasswordUser: "",
         passwordUser: "",
         passwordConfirmUser: ""
     });
+
+    const isBackendUnavailable = (error) => {
+        return (
+            error?.message === 'Failed to fetch' ||
+            error?.message === 'SERVER_ERROR' ||
+            (typeof error?.status === 'number' && error.status >= 500) ||
+            error?.status === 0
+        );
+    };
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -31,6 +42,7 @@ function ServiceUpdatePassword(){
             name === "currentPasswordUser"
         ) {
             setError("");
+            setServerError("");
         }
 
         setForm((prev) => ({
@@ -41,11 +53,18 @@ function ServiceUpdatePassword(){
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        
+        if (isSubmitting) {
+            return;
+        }
 
         if (form.passwordUser !== form.passwordConfirmUser) {
             setError("Les nouveaux mots de passe ne correspondent pas");
             return;
         }
+
+        setIsSubmitting(true);
+        setServerError("");
 
         try {
             const payload = {
@@ -54,16 +73,19 @@ function ServiceUpdatePassword(){
                 confirmPassword: form.passwordConfirmUser
             };
 
-            const result = await changePasswordUser(payload, token);
+            await changePasswordUser(payload, token);
 
-            if (result.success) {
-                setMessageUpdateUser(true);
+            setMessageUpdateUser(true);
+
+        } catch (error) {
+
+            if (isBackendUnavailable(error)) {
+                setServerError("Impossible de se connecter au serveur.");
             } else {
-                setError(result.message);
+                setError("Mauvais mot de passe actuel");
             }
-
-        } catch (e) {
-            console.error(e);
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -86,7 +108,9 @@ function ServiceUpdatePassword(){
                     form={form}
                     handleSubmit={handleSubmit}
                     handleChange={handleChange}
+                    isSubmitting={isSubmitting}
                     error={error}
+                    serverError={serverError}
                 />
             )}
         </>

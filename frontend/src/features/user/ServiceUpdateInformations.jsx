@@ -12,8 +12,10 @@ function ServiceUpdateInformations(){
     const navigate = useNavigate();
     const { user, updateUserProfile } = useAuth();
 
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [messageUpdateUser, setMessageUpdateUser] = useState(false);
     const [form, setForm] = useState(null);
+    const [serverError, setServerError] = useState("");
 
     const buildFormState = (currentUser) => ({
         lastName: currentUser?.lastName || "",
@@ -27,6 +29,15 @@ function ServiceUpdateInformations(){
     });
 
     const formValues = form ?? (user ? buildFormState(user) : null);
+
+    const isBackendUnavailable = (error) => {
+        return (
+            error?.message === 'Failed to fetch' ||
+            error?.message === 'SERVER_ERROR' ||
+            (typeof error?.status === 'number' && error.status >= 500) ||
+            error?.status === 0
+        );
+    };
 
     useEffect(() => {
         if (!messageUpdateUser) return;
@@ -43,6 +54,8 @@ function ServiceUpdateInformations(){
     const handleChange = (e) => {
         const { name, value } = e.target;
 
+        setServerError("");
+
         setForm((prev) => ({
             ...(prev ?? buildFormState(user)),
             [name]: value
@@ -51,6 +64,13 @@ function ServiceUpdateInformations(){
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (isSubmitting) {
+            return;
+        }
+
+        setIsSubmitting(true);
+        setServerError("");
 
         try {
             const updatedUser = {
@@ -68,8 +88,14 @@ function ServiceUpdateInformations(){
 
             setMessageUpdateUser(true);
 
-        } catch (e) {
-            console.error(e);
+        } catch (error) {
+
+            if (isBackendUnavailable(error)) {
+                setServerError("Impossible de se connecter au serveur.");
+            }
+            
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -82,8 +108,10 @@ function ServiceUpdateInformations(){
                     formValues={formValues}
                     handleSubmit={handleSubmit}
                     handleChange={handleChange}
+                    isSubmitting={isSubmitting}
                     formatBirthDateForInput={formatBirthDateForInput}
                     formatPhoneNumberInput={formatPhoneNumberInput}
+                    serverError={serverError}
                 />
             )}
         </>

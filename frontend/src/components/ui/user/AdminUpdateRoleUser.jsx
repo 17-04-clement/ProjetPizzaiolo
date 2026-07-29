@@ -1,6 +1,6 @@
 const ROLE_OPTIONS = ["User", "Admin"];
 
-function AdminUpdateRoleUser({ userSelected, selectedRole, setSelectedRole, handleSubmitUpdateRole, handleClose }){
+function AdminUpdateRoleUser({ userSelected, selectedRole, setSelectedRole, handleSubmitUpdateRole, handleClose, isSubmitting }){
 
     const selectableRoles = userSelected?.role
         ? ROLE_OPTIONS.filter((role) => role !== userSelected.role)
@@ -28,9 +28,13 @@ function AdminUpdateRoleUser({ userSelected, selectedRole, setSelectedRole, hand
 
             <div className="buttonContainerConfirm">
 
-                <button className="buttonYes" onClick={handleSubmitUpdateRole}>Oui</button>
+                <button className="buttonYes" onClick={handleSubmitUpdateRole} disabled={isSubmitting}>
+                    {isSubmitting ? "Oui..." : "Oui"}
+                </button>
 
-                <button className="buttonNo" onClick={handleClose}>Non</button>
+                <button className="buttonNo" onClick={handleClose} disabled={isSubmitting}>
+                    {isSubmitting ? "Non..." : "Non"}
+                </button>
 
             </div>
 

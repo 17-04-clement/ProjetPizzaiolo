@@ -36,15 +36,28 @@ export function useUserManagement(token, user, refreshUser, logout) {
 
             return allUsers;
         } catch (err) {
+
             if (err?.status === 401) {
                 logout?.();
                 setUsers([]);
                 setUsersError('Votre session a expiré. Veuillez vous reconnecter.');
                 return [];
+            } 
+
+            let message;
+
+            switch (err.message) {
+                case "Failed to fetch":
+                    message = "Impossible de se connecter au serveur.";
+                    break;
+
+                case "SERVER_ERROR":
+                    message = "Le serveur a rencontré un problème.";
+                    break;
+
+                default:
+                    message = "Une erreur inattendue est survenue.";
             }
-
-            const message = err.message || 'Impossible de charger les utilisateurs.';
-
             setUsersError(message);
 
             return [];

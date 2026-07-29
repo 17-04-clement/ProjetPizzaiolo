@@ -1,7 +1,13 @@
 import Header from '@/components/layouts/Header'
 import Footer from '@/components/layouts/Footer'
 
-function LoadingOrError({ textHeader, textP }) {
+function LoadingOrError({ textHeader, textP, asPage = false }) {
+
+    const context = <main> <p className="PLoadingOrError">{textP}</p> </main>;
+
+    if(!asPage) {
+        return context
+    }
 
     return (
         <> 
@@ -10,12 +16,8 @@ function LoadingOrError({ textHeader, textP }) {
                 titleLink={"Retour à l'accueil"}
                 to={"/"}
             />
-
-            <main>
-
-                <p className="PLoadingOrError">{textP}</p>
-                
-            </main>
+            
+            {context}
 
             <Footer />
         </>

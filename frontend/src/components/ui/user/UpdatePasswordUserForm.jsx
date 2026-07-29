@@ -1,4 +1,4 @@
-function UdpatePasswordUserForm({ form, handleSubmit, handleChange, error }){
+function UdpatePasswordUserForm({ form, handleSubmit, handleChange, isSubmitting, error, serverError }){
 
     return (
         <form className="formUserUpdatePassword" onSubmit={handleSubmit}>
@@ -18,9 +18,13 @@ function UdpatePasswordUserForm({ form, handleSubmit, handleChange, error }){
             
             <div> {error && <p className="errorMessage">{error}</p>} </div> 
             
-            <div className="pizzaDetailButtonContainer"> 
+            <div className="pizzaDetailButtonContainer pizzaDetailButtonContainerError">
+
+                {serverError && <p className="errorMessage errorServerMessage">{serverError}</p>}
                 
-                <button className="pizzaUpdateProfileButton" type="submit">Modifier mon mot de passe</button> 
+                <button className="pizzaUpdateProfileButton" type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? "Modification du mot de passe..." : "Modifier mon mot de passe"}
+                </button> 
                 
             </div> 
 

@@ -7,11 +7,13 @@ import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage';
 import { useAuth } from '@/hooks/useAuth';
 import { deletePizza } from '@/api/PizzaApi';
 
-function ServiceSearchPizza({ isAdmin }){
+function ServiceSearchPizza({ isAdmin }) {
 
     const [isOpen, setIsOpen] = useState(false);
     const [styleModalCotent, setStyleModalContent] = useState("");
+    const [actionModal, setActionModal] = useState("");
     const [pizzaSelected, setPizzaSelected] = useState(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const {
         token,
@@ -40,10 +42,12 @@ function ServiceSearchPizza({ isAdmin }){
         updateURL(search, value);
     };
 
-    const handleClick = (pizza, style) => {
+    const handleClick = (pizza, action, style) => {
+        setIsSubmitting(false);
         setIsOpen(true);
         setPizzaSelected(pizza);
         setStyleModalContent(style);
+        setActionModal(action);
     };
 
     const handleClose = () => {
@@ -53,6 +57,12 @@ function ServiceSearchPizza({ isAdmin }){
     const handleSubmitDelete = async (event) => {
         event.preventDefault();
 
+        if (isSubmitting) {
+            return;
+        }
+
+        setIsSubmitting(true);
+
         try {
             await deletePizza(pizzaSelected.id, token);
 
@@ -60,8 +70,11 @@ function ServiceSearchPizza({ isAdmin }){
 
             handleClose();
 
-        } catch (e) {
-            console.error(e);
+        } catch {
+            setActionModal("errorServer");
+
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -78,7 +91,7 @@ function ServiceSearchPizza({ isAdmin }){
         return (
             <LoadingOrErrorPage 
                 textHeader={"Erreur du serveur"} 
-                textP={"Erreur : " + pizzasError}
+                textP={pizzasError}
             />
         );
     }
@@ -93,11 +106,13 @@ function ServiceSearchPizza({ isAdmin }){
                 handleSearch={handleSearch}
                 isAdmin={isAdmin}
                 isOpen={isOpen}
+                actionModal={actionModal}
                 handleClose={handleClose}
                 styleModalCotent={styleModalCotent}
                 pizzaSelected={pizzaSelected}
                 handleSubmitDelete={handleSubmitDelete}
                 handleClick={handleClick}
+                isSubmitting={isSubmitting}
             />
         );
     } else {

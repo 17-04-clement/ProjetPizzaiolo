@@ -12,6 +12,7 @@ function ServiceLogin() {
     const { login } = useAuth();
 
     const [error, setError] = useState("");
+    const [serverError, setServerError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [formData, setFormData] = useState({
@@ -24,6 +25,7 @@ function ServiceLogin() {
 
         if (name === "passwordUser" || name === "emailUser"){
             setError("");
+            setServerError("");
         }
 
         setFormData((prev) => ({
@@ -31,6 +33,15 @@ function ServiceLogin() {
             [name]: value,
         }));
     }
+
+    const isBackendUnavailable = (error) => {
+        return (
+            error?.message === 'Failed to fetch' ||
+            error?.message === 'SERVER_ERROR' ||
+            (typeof error?.status === 'number' && error.status >= 500) ||
+            error?.status === 0
+        );
+    };
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -40,8 +51,11 @@ function ServiceLogin() {
         }
 
         setIsSubmitting(true);
+        setError("");
+        setServerError("");
 
         try {
+
             const result = await loginUser({
                 email: formData.emailUser,
                 password: formData.passwordUser
@@ -51,8 +65,14 @@ function ServiceLogin() {
 
             navigate("/dashboard");
 
-        } catch {
-            setError("Email ou mot de passe incorrect");
+        } catch (error) {
+
+            if (isBackendUnavailable(error)) {
+                setServerError("Impossible de se connecter au serveur.");
+            } else {
+                setError("Email ou mot de passe incorrect");
+            }
+            
         } finally {
             setIsSubmitting(false);
         }
@@ -65,6 +85,7 @@ function ServiceLogin() {
             handleChange={handleChange}
             isSubmitting={isSubmitting}
             error={error}
+            serverError={serverError}
         />
     );
 }

@@ -15,11 +15,12 @@ import UserAdminSearchPage from '@/pages/user/UserAdminSearchPage.jsx';
 import UserUpdateInformationsPage from '@/pages/user/UserUpdateInformationsPage.jsx';
 import UserUpdatePasswordPage from '@/pages/user/UserUpdatePasswordPage.jsx';
 
-import LoadingOrError from '@/pages/load-error/LoadingOrErrorPage.jsx';
+import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage.jsx';
 import NotFoundPage from '@/pages/load-error/NotFoundPage.jsx';
 
+import PizzaioloAboutSite from '@/pages/PizzaioloAboutSite';
+
 import { useAuth } from '@/hooks/useAuth';
-import PizzaioloAboutSite from '../pages/PizzaioloAboutSite';
 
 function ProtectedRoute({ requireAdmin = false }) {
     
@@ -27,9 +28,10 @@ function ProtectedRoute({ requireAdmin = false }) {
 
     if (loading) {
         return (
-            <LoadingOrError 
-                textHeader={"Chargement des utilisateurs"}
-                textP={"Veuillez patientez pendant le chargement des utilisateurs..."}
+            <LoadingOrErrorPage 
+                textHeader={"Chargement..."}
+                textP={"Veuillez patientez pendant le chargement de la page..."}
+                asPage
             />
         );
     }
@@ -51,9 +53,10 @@ function PublicOnlyRoute() {
 
     if (loading) {
         return (
-            <LoadingOrError 
-                textHeader={"Chargement des utilisateurs"}
-                textP={"Veuillez patientez pendant le chargement des utilisateurs..."}
+            <LoadingOrErrorPage 
+                textHeader={"Chargement..."}
+                textP={"Veuillez patientez pendant le chargement de la page..."}
+                asPage
             />
         );
     }

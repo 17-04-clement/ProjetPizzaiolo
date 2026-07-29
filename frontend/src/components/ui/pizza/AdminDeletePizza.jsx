@@ -1,4 +1,4 @@
-function AdminDeletePizza({ pizzaSelected, handleSubmitDelete, handleClose }){
+function AdminDeletePizza({ pizzaSelected, handleSubmitDelete, handleClose, isSubmitting }){
     
     return (
         <>
@@ -8,9 +8,13 @@ function AdminDeletePizza({ pizzaSelected, handleSubmitDelete, handleClose }){
 
             <div className="buttonContainerConfirm">
 
-                <button className="buttonYes" onClick={handleSubmitDelete}>Oui</button>
+                <button className="buttonYes" onClick={handleSubmitDelete} disabled={isSubmitting}>
+                    {isSubmitting ? "Oui..." : "Oui"}
+                </button>
 
-                <button className="buttonNo" onClick={handleClose}>Non</button>
+                <button className="buttonNo" onClick={handleClose} disabled={isSubmitting}>
+                    {isSubmitting ? "Non..." : "Non"}
+                </button>
 
             </div>
         </>

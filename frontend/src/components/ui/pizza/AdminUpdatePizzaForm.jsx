@@ -1,4 +1,4 @@
-function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleImageChange }){
+function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleImageChange, serverError }){
 
     return (
         <>
@@ -113,8 +113,12 @@ function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleIm
 
                 </div>
 
-                <div className="pizzaDetailButtonContainer">
-                    <button className="pizzaUpdateProfileButton" type="submit" >Mettre à jour la pizza</button>
+                <div className="pizzaDetailButtonContainer pizzaDetailButtonContainerError">
+
+                    {serverError && <p className="errorMessage errorServerMessage">{serverError}</p>}
+
+                    <button type="submit" className="pizzaUpdateProfileButton" >Mettre à jour la pizza</button>
+
                 </div>
                 
             </form>

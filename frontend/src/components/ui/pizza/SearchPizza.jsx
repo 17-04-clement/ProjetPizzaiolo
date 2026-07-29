@@ -3,9 +3,25 @@ import { useNavigate } from 'react-router-dom';
 import Modal from '@/components/ui/Modal';
 import AdminDeletePizza from '@/components/ui/pizza/AdminDeletePizza';
 
-function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, handleSearch, isAdmin=false, isOpen, handleClose, styleModalCotent, pizzaSelected, handleSubmitDelete, handleClick }){
+function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, handleSearch, isAdmin=false, isOpen, actionModal, handleClose, styleModalCotent, pizzaSelected, handleSubmitDelete, handleClick, isSubmitting }) {
 
     const navigate = useNavigate();
+
+    const cellTableClass = isAdmin ? "pizzaSearchTableBodyCellAdmin" : "pizzaSearchTableBodyCell";
+
+    const modalContent = {
+
+        errorServer:(<p className="pModalServerError">Impossible de se connecter au serveur...</p>),
+        
+        deletePizza: (
+            <AdminDeletePizza
+                pizzaSelected={pizzaSelected}
+                handleSubmitDelete={handleSubmitDelete}
+                handleClose={handleClose}
+                isSubmitting={isSubmitting}
+            />
+        ),
+    };
 
     return (
         <>
@@ -39,12 +55,8 @@ function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, han
 
                 {isAdmin && 
                     <Modal isOpen={isOpen} onClose={handleClose} styleModalContent={styleModalCotent}>
-                
-                        <AdminDeletePizza
-                            pizzaSelected={pizzaSelected}
-                            handleSubmitDelete={handleSubmitDelete}
-                            handleClose={handleClose}
-                        />
+
+                        {modalContent[actionModal] ?? null}
                         
                     </Modal>
                 }
@@ -60,7 +72,7 @@ function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, han
                             <th className="pizzaSearchTableHeaderCell">Gluten</th>
                             <th className="pizzaSearchTableHeaderCell">Description</th>
                             <th className="pizzaSearchTableHeaderCell">Ingrédients</th>
-                            {isAdmin && <th className="pizzaSearchTableHeaderCell"> Actions </th>}
+                            {isAdmin && <th className="pizzaSearchTableHeaderCell">Actions</th>}
                         </tr>
 
                     </thead>
@@ -71,21 +83,21 @@ function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, han
                             
                             <tr className="pizzaSearchTableBodyRow" key={pizza.id} onClick={() => { if(!isAdmin){ navigate(`/pizzas/${pizza.id}`) } } }>
                                 
-                                <td className="pizzaSearchTableBodyCell">{pizza.imageURL && (
-                                    <img 
+                                <td className={cellTableClass}>{pizza.imageURL && (
+                                    <img
                                         className="pizzaDetailImagePublicHome"
                                         width="200px"
                                         src={pizza.imageURL} 
                                         alt={pizza.name}
                                     />
                                 )}</td>
-                                <td className="pizzaSearchTableBodyCell">{pizza.name}</td>
-                                <td className="pizzaSearchTableBodyCell">{pizza.price.toFixed(2)}€</td>
-                                <td className="pizzaSearchTableBodyCell">{pizza.containsGluten ? "Oui" : "Non"}</td>
-                                <td className="pizzaSearchTableBodyCell">{pizza.description}</td>
-                                <td className="pizzaSearchTableBodyCell">{pizza.ingredients}</td>
+                                <td className={cellTableClass}>{pizza.name}</td>
+                                <td className={cellTableClass}>{pizza.price.toFixed(2)}€</td>
+                                <td className={cellTableClass}>{pizza.containsGluten ? "Oui" : "Non"}</td>
+                                <td className={cellTableClass}>{pizza.description}</td>
+                                <td className={cellTableClass}>{pizza.ingredients}</td>
                                 {isAdmin && 
-                                    <td className="pizzaSearchTableBodyCell">
+                                    <td className={cellTableClass}>
 
                                         <div className="buttonsTableContainer">
 
@@ -93,7 +105,7 @@ function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, han
                                                 ✏️ Modifier la pizza 
                                             </button>
 
-                                            <button className='pizzaButton pizzaButtonTable' onClick={() => handleClick(pizza, "modalDeleteContent")}>
+                                            <button className='pizzaButton pizzaButtonTable' onClick={() => handleClick(pizza, "deletePizza", "modalDeleteContent")}>
                                                 ❌ Supprimer la pizza
                                             </button>
 

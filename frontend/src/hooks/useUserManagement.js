@@ -15,9 +15,19 @@ export function useUserManagement(token, user, refreshUser, logout) {
         filteredUsers,
         searchUser,
         sortUserOption,
+        genderFilter,
+        roleFilter,
         setSearchUser,
         setSortUserOption,
-    } = useUserFilter(users, searchParams.get("search") || "", searchParams.get("sort") || "FilterDate1");
+        setGenderFilter,
+        setRoleFilter,
+    } = useUserFilter(
+        users,
+        searchParams.get("search") || "",
+        searchParams.get("sort") || "FilterDefault",
+        searchParams.get("gender") || "All",
+        searchParams.get("role") || "All"
+    );
 
     const loadUsers = useCallback(async () => {
 
@@ -66,11 +76,13 @@ export function useUserManagement(token, user, refreshUser, logout) {
         }
     }, [token, user, logout]);
 
-    const updateURLUserSearch = (newSearch, newSort) => {
+    const updateURLUserSearch = (newSearch = searchUser, newSort = sortUserOption, newGender = genderFilter, newRole = roleFilter) => {
         const params = {};
 
         if (newSearch) params.search = newSearch;
-        if (newSort && newSort !== "FilterDate1") params.sort = newSort;
+        if (newSort && newSort !== "FilterDefault") params.sort = newSort;
+        if (newGender && newGender !== "All") params.gender = newGender;
+        if (newRole && newRole !== "All") params.role = newRole;
 
         setSearchParams(params);
     };
@@ -103,8 +115,12 @@ export function useUserManagement(token, user, refreshUser, logout) {
         updateURLUserSearch,
         setSortUserOption,
         setSearchUser,
+        setGenderFilter,
+        setRoleFilter,
         sortUserOption,
         searchUser,
+        genderFilter,
+        roleFilter,
         filteredUsers,
     };
 }

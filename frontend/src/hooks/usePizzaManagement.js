@@ -15,9 +15,16 @@ export function usePizzaManagement() {
         filteredPizzas,
         search,
         sortOption,
+        glutenFilter,
         setSearch,
-        setSortOption
-    } = usePizzaFilter(pizzas, searchParams.get("search") || "", searchParams.get("sort") || "FilterName1");
+        setSortOption,
+        setGlutenFilter
+    } = usePizzaFilter(
+        pizzas,
+        searchParams.get("search") || "",
+        searchParams.get("sort") || "FilterDefault",
+        searchParams.get("gluten") || "All"
+    );
 
     const loadPizzas = useCallback(async () => {
   
@@ -31,9 +38,11 @@ export function usePizzaManagement() {
             
             return allPizzas;
         } catch (err) {
+            
             let message;
 
             switch (err.message) {
+
                 case "Failed to fetch":
                     message = "Impossible de se connecter au serveur.";
                     break;
@@ -45,17 +54,20 @@ export function usePizzaManagement() {
                 default:
                     message = "Une erreur inattendue est survenue.";
             }
+
             setPizzasError(message);
-        } finally{
+        } finally {
             setpizzasLoading(false);
         }
+        
     }, []);
 
-    const updateURL = (newSearch, newSort) => {
+    const updateURL = (newSearch, newSort, newGluten) => {
         const params = {};
 
         if (newSearch) params.search = newSearch;
-        if (newSort && newSort !== "FilterName1") params.sort = newSort;
+        if (newSort && newSort !== "FilterDefault") params.sort = newSort;
+        if (newGluten && newGluten !== "All") params.gluten = newGluten;
 
         setSearchParams(params);
     };
@@ -69,8 +81,10 @@ export function usePizzaManagement() {
         updateURL,
         setSortOption,
         setSearch,
+        setGlutenFilter,
         sortOption,
         search,
+        glutenFilter,
         filteredPizzas,
     };
 }

@@ -4,7 +4,18 @@ import AdminUpdateRoleUser from './AdminUpdateRoleUser';
 
 import { formatBirthDate, formatGenderFR } from '@/utils/helpers';
 
-function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSortChange, handleSearch, isOpen, actionModal, handleClose, styleModalCotent, userSelected, selectedRole, setSelectedRole, handleSubmitDelete, handleSubmitUpdateRole, handleClick, isSubmitting }) {
+function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSortChange, handleSearch, genderFilter, roleFilter, handleGenderFilterChange, handleRoleFilterChange, handleResetFilters, isOpen, actionModal, handleClose, styleModalCotent, userSelected, selectedRole, setSelectedRole, handleSubmitDelete, handleSubmitUpdateRole, handleClick, isSubmitting }) {
+
+    const toggleSort = (ascOption, descOption) => {
+        const value = sortUserOption === ascOption ? descOption : ascOption;
+        handleSortChange({ target: { value } });
+    };
+
+    const getSortIcon = (ascOption, descOption) => {
+        if (sortUserOption === ascOption) return '▲';
+        if (sortUserOption === descOption) return '▼';
+        return '▲/▼';
+    };
 
     const modalContent = {
         
@@ -35,38 +46,41 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
         <>
             <div className="pizzaSearchContainer">
 
-                <div className="pizzaSearchFilterContainer">
-
-                    <select className="selectionSearchFilter" name="filterSearch" value={sortUserOption} onChange={handleSortChange}>
-
-                        <option value="FilterDate1">Plus ancien utilisateur (tri par défaut)</option>
-                        <option value="FilterName1">Nom alphabétique croissant</option>
-                        <option value="FilterName2">Nom alphabétique décroissant</option>
-                        <option value="FilterFirstName1">Prénom alphabétique croissant</option>
-                        <option value="FilterFirstName2">Prénom alphabétique décroissant</option>
-                        <option value="FilterUserName1">Pseudo alphabétique croissant</option>
-                        <option value="FilterUserName2">Pseudo alphabétique décroissant</option>
-                        <option value="FilterEmail1">Email alphabétique croissant</option>
-                        <option value="FilterEmail2">Email alphabétique décroissant</option>
-                        <option value="FilterBirthday1">Date de naissance plus récente</option>
-                        <option value="FilterBirthday2">Date de naissance plus ancienne</option>
-                        <option value="FilterGender1">Genre Homme</option>
-                        <option value="FilterGender2">Genre Femme</option>
-                        <option value="FilterGender3">Genre Autre</option>
-                        <option value="FilterGender4">Genre Inconnu</option>
-                        <option value="FilterPostalCode1">Code postal croissant</option>
-                        <option value="FilterPostalCode2">Code postal décroissant</option>
-                        <option value="FilterRole1">Rôle utilisateur</option>
-                        <option value="FilterRole2">Rôle Admin utilisateur</option>
-
-                    </select>
-
-                </div>
-
                 <div className="pizzaSearchInputContainer">
 
                     <input className="pizzaSearchInput" value={searchUser} name="pizzaSearch" type="text" placeholder="Rechercher un utilisateur..." onChange={handleSearch} />
 
+                </div>
+
+                <div className="pizzaSearchFilterContainer">
+                    <label className="pizzaSearchGlutenLabel" htmlFor="genderFilter">Genre :</label>
+                    <select
+                        id="genderFilter"
+                        className="pizzaSearchGlutenSelect selectionSearchFilter"
+                        value={genderFilter}
+                        onChange={handleGenderFilterChange}
+                    >
+                        <option value="All">Tous</option>
+                        <option value="Homme">Homme</option>
+                        <option value="Femme">Femme</option>
+                        <option value="Autre">Autre</option>
+                        <option value="Inconnu">Inconnu</option>
+                    </select>
+
+                    <label className="pizzaSearchGlutenLabel" htmlFor="roleFilter">Rôle :</label>
+                    <select
+                        id="roleFilter"
+                        className="pizzaSearchGlutenSelect selectionSearchFilter"
+                        value={roleFilter}
+                        onChange={handleRoleFilterChange}
+                    >
+                        <option value="All">Tous</option>
+                        <option value="User">User</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                    <button type="button" className="pizzaButton pizzaButtonTable" onClick={handleResetFilters} style={{ marginLeft: '10px' }}>
+                        Réinitialiser
+                    </button>
                 </div>
 
             </div>
@@ -83,14 +97,26 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
 
                     <thead className="pizzaSearchTableHeader">
                         <tr>
-                            <th className="pizzaSearchTableHeaderCell">Nom</th>
-                            <th className="pizzaSearchTableHeaderCell">Prénom</th>
-                            <th className="pizzaSearchTableHeaderCell">Pseudo</th>
-                            <th className="pizzaSearchTableHeaderCell">Email</th>
-                            <th className="pizzaSearchTableHeaderCell">Date de naissance</th>
-                            <th className="pizzaSearchTableHeaderCell">Genre</th>
+                            <th className="pizzaSearchTableHeaderCell">
+                                Nom <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterName1", "FilterName2")}> {getSortIcon("FilterName1", "FilterName2")}</button>
+                            </th>
+                            <th className="pizzaSearchTableHeaderCell">
+                                Prénom <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterFirstName1", "FilterFirstName2")}> {getSortIcon("FilterFirstName1", "FilterFirstName2")}</button>
+                            </th>
+                            <th className="pizzaSearchTableHeaderCell">
+                                Pseudo <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterUserName1", "FilterUserName2")}> {getSortIcon("FilterUserName1", "FilterUserName2")}</button>
+                            </th>
+                            <th className="pizzaSearchTableHeaderCell">
+                                Email <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterEmail1", "FilterEmail2")}> {getSortIcon("FilterEmail1", "FilterEmail2")}</button>
+                            </th>
+                            <th className="pizzaSearchTableHeaderCell">
+                                Naissance <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterBirthday1", "FilterBirthday2")}> {getSortIcon("FilterBirthday1", "FilterBirthday2")}</button>
+                            </th>
                             <th className="pizzaSearchTableHeaderCell">Téléphone</th>
-                            <th className="pizzaSearchTableHeaderCell">Code Postal</th>
+                            <th className="pizzaSearchTableHeaderCell">
+                                Code Postal <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterPostalCode1", "FilterPostalCode2")}> {getSortIcon("FilterPostalCode1", "FilterPostalCode2")}</button>
+                            </th>
+                            <th className="pizzaSearchTableHeaderCell">Genre</th>
                             <th className="pizzaSearchTableHeaderCell">Rôle</th>
                             <th className="pizzaSearchTableHeaderCell">Actions</th>
                         </tr>
@@ -107,9 +133,9 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
                                 <td className="pizzaSearchTableBodyCell">{user.userName}</td>
                                 <td className="pizzaSearchTableBodyCell">{user.email}</td>
                                 <td className="pizzaSearchTableBodyCell">{formatBirthDate(user.birthDate)}</td>
-                                <td className="pizzaSearchTableBodyCell">{formatGenderFR(user.gender)}</td>
                                 <td className="pizzaSearchTableBodyCell">{user.phoneNumber}</td>
                                 <td className="pizzaSearchTableBodyCell">{user.postalCode}</td>
+                                <td className="pizzaSearchTableBodyCell">{formatGenderFR(user.gender)}</td>
                                 <td className="pizzaSearchTableBodyCell">{user.role}</td>
                                 <td className="pizzaSearchTableBodyCell">
 

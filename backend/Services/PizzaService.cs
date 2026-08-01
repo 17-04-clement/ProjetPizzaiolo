@@ -13,6 +13,9 @@ namespace ProjetPizzaiolo.Services;
 public class PizzaService(IRepository<Pizza> repo) : IPizzaService
 {
     private readonly IRepository<Pizza> _repo = repo;
+    private static readonly object _dailyPizzaLock = new();
+    private static string? _dailyPizzaCacheDate;
+    private static int? _dailyPizzaCacheId;
 
     public async Task<IEnumerable<PizzaReadDto>> GetAll()
     {
@@ -109,6 +112,58 @@ public class PizzaService(IRepository<Pizza> repo) : IPizzaService
             CreatedAt = pizza.CreatedAt,
             UpdatedAt = pizza.UpdatedAt
         });
+    }
+
+    public async Task<Result<PizzaReadDto>> GetPizzaOfTheDay()
+    {
+        var pizzas = (await _repo.GetAll()).OrderBy(p => p.Id).ToList();
+
+        if (!pizzas.Any())
+            return Result<PizzaReadDto>.Fail("Aucune pizza disponible");
+
+        var today = DateTime.Now.Date.ToString("yyyy-MM-dd");
+
+        lock (_dailyPizzaLock)
+        {
+            if (_dailyPizzaCacheDate == today && _dailyPizzaCacheId.HasValue)
+            {
+                var cachedPizza = pizzas.FirstOrDefault(p => p.Id == _dailyPizzaCacheId.Value);
+                if (cachedPizza != null)
+                {
+                    return Result<PizzaReadDto>.Ok(new PizzaReadDto
+                    {
+                        Id = cachedPizza.Id,
+                        Name = cachedPizza.Name,
+                        ContainsGluten = cachedPizza.ContainsGluten,
+                        Price = cachedPizza.Price,
+                        Description = cachedPizza.Description,
+                        Ingredients = cachedPizza.Ingredients,
+                        ImageURL = cachedPizza.ImageURL,
+                        CreatedAt = cachedPizza.CreatedAt,
+                        UpdatedAt = cachedPizza.UpdatedAt
+                    });
+                }
+            }
+
+            var dayNumber = (int)(DateTime.Now.Date - DateTime.UnixEpoch).TotalDays;
+            var pizzaDuJour = pizzas[dayNumber % pizzas.Count];
+
+            _dailyPizzaCacheDate = today;
+            _dailyPizzaCacheId = pizzaDuJour.Id;
+
+            return Result<PizzaReadDto>.Ok(new PizzaReadDto
+            {
+                Id = pizzaDuJour.Id,
+                Name = pizzaDuJour.Name,
+                ContainsGluten = pizzaDuJour.ContainsGluten,
+                Price = pizzaDuJour.Price,
+                Description = pizzaDuJour.Description,
+                Ingredients = pizzaDuJour.Ingredients,
+                ImageURL = pizzaDuJour.ImageURL,
+                CreatedAt = pizzaDuJour.CreatedAt,
+                UpdatedAt = pizzaDuJour.UpdatedAt
+            });
+        }
     }
 
     public async Task<Result<bool>> Delete(int id)

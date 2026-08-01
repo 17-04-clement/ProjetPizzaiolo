@@ -22,7 +22,9 @@ function ServiceSearchPizza({ isAdmin }) {
         updateURL,
         setSortOption,
         setSearch,
+        setGlutenFilter,
         sortOption,
+        glutenFilter,
         search,
         filteredPizzas,
         loadPizzas,
@@ -32,14 +34,26 @@ function ServiceSearchPizza({ isAdmin }) {
         const value = e.target.value;
 
         setSearch(value);
-        updateURL(value, sortOption);
+        updateURL(value, sortOption, glutenFilter);
     };
 
     const handleSortChange = (e) => {
         const value = e.target.value;
 
         setSortOption(value);
-        updateURL(search, value);
+        updateURL(search, value, glutenFilter);
+    };
+
+    const handleGlutenFilterChange = (value) => {
+        setGlutenFilter(value);
+        updateURL(search, sortOption, value);
+    };
+
+    const handleResetFilters = () => {
+        setSearch("");
+        setSortOption("FilterDefault");
+        setGlutenFilter("All");
+        updateURL("", "FilterDefault", "All");
     };
 
     const handleClick = (pizza, action, style) => {
@@ -102,8 +116,11 @@ function ServiceSearchPizza({ isAdmin }) {
                 filteredPizzas={filteredPizzas}
                 search={search}
                 sortOption={sortOption}
+                glutenFilter={glutenFilter}
                 handleSortChange={handleSortChange}
                 handleSearch={handleSearch}
+                handleGlutenFilterChange={handleGlutenFilterChange}
+                handleResetFilters={handleResetFilters}
                 isAdmin={isAdmin}
                 isOpen={isOpen}
                 actionModal={actionModal}
@@ -121,8 +138,11 @@ function ServiceSearchPizza({ isAdmin }) {
                 filteredPizzas={filteredPizzas}
                 search={search}
                 sortOption={sortOption}
+                glutenFilter={glutenFilter}
                 handleSortChange={handleSortChange}
                 handleSearch={handleSearch}
+                handleGlutenFilterChange={handleGlutenFilterChange}
+                handleResetFilters={handleResetFilters}
                 isAdmin={isAdmin}
             />
         );

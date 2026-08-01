@@ -52,6 +52,14 @@ export async function getPizzas() {
     return result.data;
 }
 
+export async function getPizzaOfTheDay() {
+    const result = await request(`${API_URL_PIZZAS}/today`, {
+        method: "GET",
+    });
+
+    return result.data;
+}
+
 export async function savePizza(pizzaData, token) {
     const result = await request(API_URL_PIZZAS, {
         method: "POST",

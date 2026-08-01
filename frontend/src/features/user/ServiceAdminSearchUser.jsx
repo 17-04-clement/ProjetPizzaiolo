@@ -26,8 +26,12 @@ function ServiceAdminSearchUser() {
         updateURLUserSearch,
         setSortUserOption,
         setSearchUser,
+        setGenderFilter,
+        setRoleFilter,
         sortUserOption,
         searchUser,
+        genderFilter,
+        roleFilter,
         filteredUsers,
         loadUsers,
     } = useAuth();
@@ -43,7 +47,29 @@ function ServiceAdminSearchUser() {
         const value = e.target.value;
 
         setSortUserOption(value);
-        updateURLUserSearch(searchUser, value);
+        updateURLUserSearch(searchUser, value, genderFilter, roleFilter);
+    };
+
+    const handleGenderFilterChange = (e) => {
+        const value = e.target.value;
+
+        setGenderFilter(value);
+        updateURLUserSearch(searchUser, sortUserOption, value, roleFilter);
+    };
+
+    const handleRoleFilterChange = (e) => {
+        const value = e.target.value;
+
+        setRoleFilter(value);
+        updateURLUserSearch(searchUser, sortUserOption, genderFilter, value);
+    };
+
+    const handleResetFilters = () => {
+        setSearchUser("");
+        setSortUserOption("FilterDefault");
+        setGenderFilter("All");
+        setRoleFilter("All");
+        updateURLUserSearch("", "FilterDefault", "All", "All");
     };
 
     const getSelectableRoles = (currentRole) => {
@@ -148,6 +174,10 @@ function ServiceAdminSearchUser() {
             sortUserOption={sortUserOption}
             handleSortChange={handleSortChange}
             handleSearch={handleSearch}
+            genderFilter={genderFilter}
+            roleFilter={roleFilter}
+            handleGenderFilterChange={handleGenderFilterChange}
+            handleRoleFilterChange={handleRoleFilterChange}
             isOpen={isOpen}
             actionModal={actionModal}
             handleClose={handleClose}
@@ -158,6 +188,7 @@ function ServiceAdminSearchUser() {
             handleSubmitUpdateRole={handleSubmitUpdateRole}
             handleSubmitDelete={handleSubmitDelete}
             handleClick={handleClick}
+            handleResetFilters={handleResetFilters}
             isSubmitting={isSubmitting}
         />
     );

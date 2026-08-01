@@ -84,6 +84,19 @@ public class PizzaController(IPizzaService pizzaService) : ControllerBase
         return NoContent();
     }
 
+    // GET PIZZA OF THE DAY
+    [AllowAnonymous]
+    [HttpGet("today")]
+    public async Task<IActionResult> GetPizzaOfTheDay()
+    {
+        var result = await _pizzaService.GetPizzaOfTheDay();
+
+        if (!result.Success || result.Data == null)
+            return NotFound(ApiResponse<string>.CreateFail(result.Message ?? "Pizza du jour introuvable"));
+
+        return Ok(ApiResponse<PizzaReadDto>.CreateSuccess(result.Data));
+    }
+
     // Helper
     private IActionResult HandleResult<T>(Result<T> result)
     {

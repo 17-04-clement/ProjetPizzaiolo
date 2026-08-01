@@ -17,5 +17,7 @@ public interface IPizzaService
 
     Task<Result<PizzaReadDto>> Update(int id, PizzaCreateDto dto);
 
+    Task<Result<PizzaReadDto>> GetPizzaOfTheDay();
+
     Task<Result<bool>> Delete(int id);
 }

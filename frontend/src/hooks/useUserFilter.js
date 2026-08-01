@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react';
 
 import { formatGenderFR } from '@/utils/helpers';
 
-export function useUserFilter(users, initialSearch = "", initialSort = "FilterDate1") {
+export function useUserFilter(users, initialSearch = "", initialSort = "FilterDate1", initialGender = "All", initialRole = "All") {
 
     const [searchUser, setSearchUser] = useState(initialSearch);
     const [sortUserOption, setSortUserOption] = useState(initialSort);
+    const [genderFilter, setGenderFilter] = useState(initialGender);
+    const [roleFilter, setRoleFilter] = useState(initialRole);
 
     const sortUsers = (list, option) => {
         const sorted = [...list];
@@ -66,6 +68,12 @@ export function useUserFilter(users, initialSearch = "", initialSort = "FilterDa
             case "FilterRole2":
                 return sorted.filter(u => u.role === "Admin");
 
+            case "FilterDate1":
+                return sorted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            case "FilterDate2":
+                return sorted.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
             default:
                 return sorted;
         }
@@ -73,6 +81,14 @@ export function useUserFilter(users, initialSearch = "", initialSort = "FilterDa
 
     const filteredUsers = useMemo(() => {
         let result = [...users];
+
+        if (genderFilter && genderFilter !== "All") {
+            result = result.filter(u => formatGenderFR(u.gender) === genderFilter);
+        }
+
+        if (roleFilter && roleFilter !== "All") {
+            result = result.filter(u => u.role === roleFilter);
+        }
 
         if (searchUser) {
             result = result.filter(u => 
@@ -87,13 +103,17 @@ export function useUserFilter(users, initialSearch = "", initialSort = "FilterDa
         result = sortUsers(result, sortUserOption);
 
         return result;
-    }, [users, searchUser, sortUserOption]);
+    }, [users, searchUser, sortUserOption, genderFilter, roleFilter]);
 
     return {
         filteredUsers,
         searchUser,
         sortUserOption,
+        genderFilter,
+        roleFilter,
         setSearchUser,
         setSortUserOption,
+        setGenderFilter,
+        setRoleFilter,
     };
 }

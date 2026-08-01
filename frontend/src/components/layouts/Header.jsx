@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-function Header({ children, text, tileLink, to, hidden=true, isHomePage=false }) {
+function Header({ children, text, titleLink, to, hidden=true, isHomePage=false }) {
 
     return (
         <header>
@@ -9,7 +9,7 @@ function Header({ children, text, tileLink, to, hidden=true, isHomePage=false })
 
                 {hidden &&
 
-                    <Link title={tileLink} className="backToHome" to={to}>
+                    <Link title={titleLink} className="backToHome" to={to}>
                         
                         {!isHomePage 
                             ? <span className="arrow"></span>

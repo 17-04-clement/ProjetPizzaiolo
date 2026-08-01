@@ -3,11 +3,34 @@ import { useNavigate } from 'react-router-dom';
 import Modal from '@/components/ui/Modal';
 import AdminDeletePizza from '@/components/ui/pizza/AdminDeletePizza';
 
-function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, handleSearch, isAdmin=false, isOpen, actionModal, handleClose, styleModalCotent, pizzaSelected, handleSubmitDelete, handleClick, isSubmitting }) {
+function SearchPizza({ filteredPizzas, search, sortOption, glutenFilter, handleSortChange, handleSearch, handleGlutenFilterChange, handleResetFilters, isAdmin=false, isOpen, actionModal, handleClose, styleModalCotent, pizzaSelected, handleSubmitDelete, handleClick, isSubmitting }) {
 
     const navigate = useNavigate();
 
     const cellTableClass = isAdmin ? "pizzaSearchTableBodyCellAdmin" : "pizzaSearchTableBodyCell";
+
+    const toggleSort = (ascOption, descOption) => {
+        const value = sortOption === ascOption ? descOption : ascOption;
+        handleSortChange({ target: { value } });
+    };
+
+    const getSortIcon = (ascOption, descOption) => {
+        if (sortOption === ascOption) return "▲";
+        if (sortOption === descOption) return "▼";
+        return "▲/▼";
+    };
+
+    const getTitleTextSort = (ascOption, descOption) => {
+        if (sortOption === ascOption) return "Trié par ordre croissant";
+        if (sortOption === descOption) return "Trié par ordre décroissant";
+        return "Trié par défaut";
+    };
+
+    const formatDate = (value) => {
+        if (!value) return "";
+        const date = new Date(value);
+        return isNaN(date.getTime()) ? "" : date.toLocaleDateString('fr-FR');
+    };
 
     const modalContent = {
 
@@ -27,25 +50,29 @@ function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, han
         <>
             <div className="pizzaSearchContainer">
 
-                <div className="pizzaSearchFilterContainer">
-
-                    <select className="selectionSearchFilter" name="filterSearch" value={sortOption} onChange={handleSortChange}>
-
-                        <option value="FilterName1">Nom de la pizza (tri par défaut)</option>
-                        <option value="FilterName2">Nom alphabétique croissant</option>
-                        <option value="FilterName3">Nom alphabétique décroissant</option>
-                        <option value="FilterPrice1">Prix croissant</option>
-                        <option value="FilterPrice2">Prix décroissant</option>
-                        <option value="FilterGluten1">Pizza contenant du gluten</option>
-                        <option value="FilterGluten2">Pizza ne contenant pas du gluten</option>
-
-                    </select>
-
-                </div>
-
                 <div className="pizzaSearchInputContainer">
 
                     <input className="pizzaSearchInput" value={search} name="pizzaSearch" type="text" placeholder="Rechercher une pizza..."  onChange={handleSearch} />
+
+                </div>
+
+                <div className="pizzaSearchGlutenContainer">
+
+                    <label className="pizzaSearchGlutenLabel" htmlFor="glutenFilter">Filtrer par gluten :</label>
+                    <select
+                        id="glutenFilter"
+                        className="pizzaSearchGlutenSelect"
+                        value={glutenFilter}
+                        onChange={(e) => handleGlutenFilterChange(e.target.value)}
+                    >
+                        <option value="All">Tous</option>
+                        <option value="Yes">Avec gluten</option>
+                        <option value="No">Sans gluten</option>
+                    </select>
+                    
+                    <button type="button" className="pizzaButton pizzaButtonTable" onClick={handleResetFilters} style={{ marginLeft: '10px' }}>
+                        Réinitialiser
+                    </button>
 
                 </div>
 
@@ -67,11 +94,18 @@ function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, han
 
                         <tr>
                             <th className="pizzaSearchTableHeaderCell">Image de la pizza</th>
-                            <th className="pizzaSearchTableHeaderCell">Nom de la pizza</th>
-                            <th className="pizzaSearchTableHeaderCell">Prix</th>
+                            <th className="pizzaSearchTableHeaderCell">
+                                Nom <button title={getTitleTextSort("FilterName1", "FilterName2")} type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterName1", "FilterName2")}> {getSortIcon("FilterName1", "FilterName2")}</button>
+                            </th>
+                            <th className="pizzaSearchTableHeaderCell">
+                                Prix <button title={getTitleTextSort("FilterPrice1", "FilterPrice2")} type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterPrice1", "FilterPrice2")}> {getSortIcon("FilterPrice1", "FilterPrice2")}</button>
+                            </th>
                             <th className="pizzaSearchTableHeaderCell">Gluten</th>
                             <th className="pizzaSearchTableHeaderCell">Description</th>
                             <th className="pizzaSearchTableHeaderCell">Ingrédients</th>
+                            <th className="pizzaSearchTableHeaderCell">
+                                Date <button title={getTitleTextSort("FilterDate1", "FilterDate2")} type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterDate1", "FilterDate2")}> {getSortIcon("FilterDate1", "FilterDate2")}</button>
+                            </th>
                             {isAdmin && <th className="pizzaSearchTableHeaderCell">Actions</th>}
                         </tr>
 
@@ -96,6 +130,7 @@ function SearchPizza({ filteredPizzas, search, sortOption, handleSortChange, han
                                 <td className={cellTableClass}>{pizza.containsGluten ? "Oui" : "Non"}</td>
                                 <td className={cellTableClass}>{pizza.description}</td>
                                 <td className={cellTableClass}>{pizza.ingredients}</td>
+                                <td className={cellTableClass}>{formatDate(pizza.createdAt)}</td>
                                 {isAdmin && 
                                     <td className={cellTableClass}>
 

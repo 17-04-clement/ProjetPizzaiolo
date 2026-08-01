@@ -30,8 +30,12 @@ export function AuthProvider({ children }) {
         updateURLUserSearch,
         setSortUserOption,
         setSearchUser,
+        setGenderFilter,
+        setRoleFilter,
         sortUserOption,
         searchUser,
+        genderFilter,
+        roleFilter,
         filteredUsers,
     } = useUserManagement(token, user, refreshUser, logout);
 
@@ -43,8 +47,10 @@ export function AuthProvider({ children }) {
         updateURL,
         setSortOption,
         setSearch,
+        setGlutenFilter,
         sortOption,
         search,
+        glutenFilter,
         filteredPizzas,
     } = usePizzaManagement();
 
@@ -86,7 +92,7 @@ export function AuthProvider({ children }) {
         if (loading) {
             return;
         }
-
+        
         loadPizzas();
     }, [loading, loadPizzas]);
 
@@ -123,10 +129,13 @@ export function AuthProvider({ children }) {
 
     const logoutWithContext = () => {
         setSearch("");
-        setSortOption("FilterName1");
+        setSortOption("FilterDefault");
 
-        logout();
+        setSearchUser("");
+        setSortUserOption("FilterDefault");
         setUser(null);
+        
+        logout();
     };
 
     return (
@@ -148,8 +157,12 @@ export function AuthProvider({ children }) {
             updateURLUserSearch,
             setSortUserOption,
             setSearchUser,
+            setGenderFilter,
+            setRoleFilter,
             sortUserOption,
             searchUser,
+            genderFilter,
+            roleFilter,
             filteredUsers,
             updateUserProfile,
 
@@ -161,8 +174,10 @@ export function AuthProvider({ children }) {
             updateURL,
             setSortOption,
             setSearch,
+            setGlutenFilter,
             sortOption,
             search,
+            glutenFilter,
             filteredPizzas,
         }}>
             {children}

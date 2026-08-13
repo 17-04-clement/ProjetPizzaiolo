@@ -1,7 +1,7 @@
 # 🍕 Pizzaiolo - Fullstack Web App
 
-Application web permettant de consulter, rechercher et gérer des pizzas.
-Le projet combine un frontend moderne en **React + Vite** et un backend en **ASP.NET Core Web API (C#)**.
+Pizzaiolo est une application web fullstack permettant de consulter, rechercher et gérer des pizzas. Et également se créer un compte utilisateur !
+Le projet repose sur un frontend moderne développé avec **React + Vite** et une API backend développée avec **ASP.NET Core Web API (C#)**
 
 ---
 
@@ -58,6 +58,7 @@ ProjetPizzaiolo/
 │   ├── public/                                 # Fichiers statiques
 │   ├── src/          
 │   │   ├── api/                                # Fichier connexion et demande de requête du backend
+│   │   │   ├── FavoritePizzaApi.js
 │   │   │   ├── PizzaApi.js
 │   │   │   └── UserApi.js
 │   │   ├── components/                         # Composants réutilisables
@@ -69,13 +70,19 @@ ProjetPizzaiolo/
 │   │   │   │   │   ├── AdminAddPizzaForm.jsx
 │   │   │   │   │   ├── AdminDeletePizza.jsx
 │   │   │   │   │   ├── AdminUpdatePizzaForm.jsx
+│   │   │   │   │   ├── DeleteFavoritePizza.jsx
 │   │   │   │   │   ├── PizzaDetails.jsx
+│   │   │   │   │   ├── PizzaFavoriteModal.jsx
 │   │   │   │   │   └── SearchPizza.jsx
 │   │   │   │   ├── user/
 │   │   │   │   │   ├── AdminDeleteUser.jsx
 │   │   │   │   │   ├── AdminSearchUser.jsx
 │   │   │   │   │   ├── AdminUpdateRoleUser.jsx
+│   │   │   │   │   ├── FavoritePizzaUser.jsx
+│   │   │   │   │   ├── HeaderUserHome.jsx
 │   │   │   │   │   ├── LoginUserForm.jsx
+│   │   │   │   │   ├── MainUserHome.jsx
+│   │   │   │   │   ├── NavBarUserHome.jsx
 │   │   │   │   │   ├── SignUpUserForm.jsx
 │   │   │   │   │   ├── UdpateInformationsUserForm.jsx
 │   │   │   │   │   ├── UpdatePasswordUserForm.jsx
@@ -92,17 +99,21 @@ ProjetPizzaiolo/
 │   │   │   │   └── ServiceSearchPizza.jsx
 │   │   │   ├── user/
 │   │   │   │   ├── ServiceAdminSearchUser.jsx
+│   │   │   │   ├── ServiceFavoritePizza.jsx
+│   │   │   │   ├── ServiceHeaderUserHome.jsx
 │   │   │   │   ├── ServiceLogin.jsx
+│   │   │   │   ├── ServiceMainUserHome.jsx
 │   │   │   │   ├── ServiceSignUp.jsx
 │   │   │   │   ├── ServiceUpdateInformations.jsx
 │   │   │   │   └── ServiceUpdatePassword.jsx
 │   │   ├── hooks/                              # Custom hooks
-│   │   │   ├── useAuth.jsx
-│   │   │   ├── useAuthSession.jsx
-│   │   │   ├── usePizzaFilter.jsx
-│   │   │   ├── usePizzaManagment.jsx
-│   │   │   ├── useUserFilter.jsx
-│   │   │   └── useUserManagement.jsx
+│   │   │   ├── useAuth.js
+│   │   │   ├── useAuthSession.js
+│   │   │   ├── useFavoritePizzaManagement.js
+│   │   │   ├── usePizzaFilter.js
+│   │   │   ├── usePizzaManagment.js
+│   │   │   ├── useUserFilter.js
+│   │   │   └── useUserManagement.js
 │   │   ├── pages/                              # Pages de l'application
 │   │   │   ├── auth/
 │   │   │   │   ├── UserLoginPage.jsx
@@ -112,14 +123,18 @@ ProjetPizzaiolo/
 │   │   │   │   └── NotFoundPage.jsx
 │   │   │   ├── pizza/
 │   │   │   │   ├── PizzaAdminAddPizzaPage.jsx
+│   │   │   │   ├── PizzaAdminManageSearchPage.jsx
 │   │   │   │   ├── PizzaAdminManagePizzaPage.jsx
 │   │   │   │   ├── PizzaAdminUpdatePizzaPage.jsx
 │   │   │   │   ├── PizzaDetailsPage.jsx
 │   │   │   │   ├── PizzaHomePage.jsx
-│   │   │   │   └── PizzaSearchPage.jsx
+│   │   │   │   ├── PizzaSearchPage.jsx
+│   │   │   │   └── PizzaUserSearchPage.jsx
 │   │   │   ├── user/
 │   │   │   │   ├── UserAdminSearchPage.jsx
+│   │   │   │   ├── UserCreatedPizzaPage.jsx
 │   │   │   │   ├── UserDetailsPage.jsx
+│   │   │   │   ├── UserFavoritePizzaPage.jsx
 │   │   │   │   ├── UserHomePage.jsx
 │   │   │   │   ├── UserUpdateInformationsPage.jsx
 │   │   │   │   └── UserUpdatePasswordPage.jsx
@@ -140,9 +155,11 @@ ProjetPizzaiolo/
 │
 ├── backend/
 │   ├── Context/                              # Le DBContext (fichier pour la BDD)
+│   │   ├── FavoriteDbContext.cs
 │   │   ├── PizzaDbContext.cs
 │   │   └── UserDbContext.cs
 │   ├── Controllers/                          # Fichiers Controllers (routes des pizzas...)
+│   │   ├── FavoriteController.cs
 │   │   ├── AuthController.cs
 │   │   ├── PizzaController.cs
 │   │   ├── UploadController.cs
@@ -168,17 +185,23 @@ ProjetPizzaiolo/
 │   ├── Middlewares/                          # Fichiers des Middlewares
 │   │   └── ExceptionMiddleware.cs
 │   ├── Migrations/                           # Fichiers des Migrations (fichier auto-générer)
+│   │   ├── FavoriteDb/...
 │   │   ├── PizzaDb/...                    
 │   │   └── UserDb/...       
 │   ├── Models/                               # Fichiers des Models
+│   │   ├── Favorite.cs
 │   │   ├── Pizzas.cs
 │   │   └── User.cs                          
 │   ├── Repository/                           # Fichiers Repository
+│   │   ├── FavoriteRepository.cs
+│   │   ├── IFavoriteRepository.cs
 │   │   ├── IRepository.cs
 │   │   ├── IUserRepository.cs
 │   │   ├── PizzaRepository.cs
 │   │   └── UserRepository.cs
 │   ├── Services/                             # Fichiers Services
+│   │   └── FavoriteService.cs
+│   │   └── IFavoriteService.cs
 │   │   ├── IImageService.cs
 │   │   ├── ImageService.cs
 │   │   ├── IPizzaService.cs

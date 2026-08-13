@@ -4,6 +4,7 @@ import { AuthContext } from './AuthContext';
 import { useAuthSession } from '@/hooks/useAuthSession';
 import { useUserManagement } from '@/hooks/useUserManagement';
 import { usePizzaManagement } from '@/hooks/usePizzaManagement';
+import { useFavoritePizzaManagement } from '@/hooks/useFavoritePizzaManagement';
 
 export function AuthProvider({ children }) {
 
@@ -54,6 +55,13 @@ export function AuthProvider({ children }) {
         filteredPizzas,
     } = usePizzaManagement();
 
+    const {
+        pizzasFavorite,
+        pizzasFavoriteError,
+        pizzasFavoriteLoading,
+        loadPizzasFavorite,
+    } = useFavoritePizzaManagement(token, user);
+
     const hasInitializedRef = useRef(false);
 
     useEffect(() => {
@@ -95,6 +103,18 @@ export function AuthProvider({ children }) {
         
         loadPizzas();
     }, [loading, loadPizzas]);
+
+    useEffect(() => {
+        if (loading) {
+            return;
+        }
+        
+        if (!token || !user) {
+            return;
+        }
+
+        loadPizzasFavorite();
+    }, [loading, token, user, loadPizzasFavorite]);
 
     const loginWithContext = async (userData, authToken) => {
         try {
@@ -179,6 +199,12 @@ export function AuthProvider({ children }) {
             search,
             glutenFilter,
             filteredPizzas,
+
+            // usePizzaFavoriteManagement
+            pizzasFavorite,
+            pizzasFavoriteError,
+            pizzasFavoriteLoading,
+            loadPizzasFavorite,
         }}>
             {children}
         </AuthContext.Provider>

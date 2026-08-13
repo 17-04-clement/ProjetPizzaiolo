@@ -7,7 +7,7 @@ import ServiceSearchPizza from '@/features/pizza/ServiceSearchPizza';
 
 import { useAuth } from '@/hooks/useAuth';
 
-function PizzaAdminManagePizzaPage() {
+function PizzaAdminManageSearchPizzaPage() {
 
     const { pizzasLoading, pizzasError } = useAuth();
 
@@ -30,7 +30,7 @@ function PizzaAdminManagePizzaPage() {
 
             <main className="pizzaSearchPage">
 
-                <ServiceSearchPizza isAdmin={true} />
+                <ServiceSearchPizza isUserConnected={true} isAdmin={true} />
 
             </main>
 
@@ -39,4 +39,4 @@ function PizzaAdminManagePizzaPage() {
     );
 }
 
-export default PizzaAdminManagePizzaPage;
+export default PizzaAdminManageSearchPizzaPage;

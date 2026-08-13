@@ -40,7 +40,7 @@ function ServiceAdminAddPizza() {
 
         const timer = setTimeout(async () => {
             await loadPizzas();
-            navigate("/dashboard/pizzas");
+            navigate("/dashboard/pizzas/manage");
         }, 1500);
 
         return () => clearTimeout(timer);

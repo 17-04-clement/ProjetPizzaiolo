@@ -9,9 +9,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ProjetPizzaiolo.Repository;
 
-public class PizzaRepository(PizzaDbContext context) : IRepository<Pizza>
+public class PizzaRepository(PizzaDbContext context, FavoriteDbContext contextFavorite) : IRepository<Pizza>
 {
     private readonly PizzaDbContext _context = context;
+    private readonly FavoriteDbContext _contextFavorite = contextFavorite;
 
     // GET ALL
     public async Task<IEnumerable<Pizza>> GetAll()
@@ -43,7 +44,15 @@ public class PizzaRepository(PizzaDbContext context) : IRepository<Pizza>
     public async Task Delete(int id)
     {
         var pizza = await _context.Pizzas.FindAsync(id);
+
         if (pizza == null) return;
+
+        var favorites = await _contextFavorite.Favorites
+            .Where(f => f.PizzaId == id)
+            .ToListAsync();
+
+        _contextFavorite.Favorites.RemoveRange(favorites);
+        await _contextFavorite.SaveChangesAsync();
 
         _context.Pizzas.Remove(pizza);
         await _context.SaveChangesAsync();

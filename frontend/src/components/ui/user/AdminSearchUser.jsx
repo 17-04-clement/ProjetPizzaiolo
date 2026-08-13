@@ -128,16 +128,16 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
 
                             <tr className="pizzaSearchTableBodyRow" key={user.id}>
 
-                                <td className="pizzaSearchTableBodyCell">{user.lastName}</td>
-                                <td className="pizzaSearchTableBodyCell">{user.firstName}</td>
-                                <td className="pizzaSearchTableBodyCell">{user.userName}</td>
-                                <td className="pizzaSearchTableBodyCell">{user.email}</td>
-                                <td className="pizzaSearchTableBodyCell">{formatBirthDate(user.birthDate)}</td>
-                                <td className="pizzaSearchTableBodyCell">{user.phoneNumber}</td>
-                                <td className="pizzaSearchTableBodyCell">{user.postalCode}</td>
-                                <td className="pizzaSearchTableBodyCell">{formatGenderFR(user.gender)}</td>
-                                <td className="pizzaSearchTableBodyCell">{user.role}</td>
-                                <td className="pizzaSearchTableBodyCell">
+                                <td className="pizzaSearchTableBodyCellAdmin">{user.lastName}</td>
+                                <td className="pizzaSearchTableBodyCellAdmin">{user.firstName}</td>
+                                <td className="pizzaSearchTableBodyCellAdmin">{user.userName}</td>
+                                <td className="pizzaSearchTableBodyCellAdmin">{user.email}</td>
+                                <td className="pizzaSearchTableBodyCellAdmin">{formatBirthDate(user.birthDate)}</td>
+                                <td className="pizzaSearchTableBodyCellAdmin">{user.phoneNumber}</td>
+                                <td className="pizzaSearchTableBodyCellAdmin">{user.postalCode}</td>
+                                <td className="pizzaSearchTableBodyCellAdmin">{formatGenderFR(user.gender)}</td>
+                                <td className="pizzaSearchTableBodyCellAdmin">{user.role}</td>
+                                <td className="pizzaSearchTableBodyCellAdmin">
 
                                     <div className="buttonsTableContainer">
 

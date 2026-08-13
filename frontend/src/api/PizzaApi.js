@@ -43,6 +43,7 @@ async function getErrorMessage(response) {
     }
 }
 
+// GET ALL PIZZAS
 export async function getPizzas() {
     const result = await request(API_URL_PIZZAS, {
         method: "GET",
@@ -52,6 +53,7 @@ export async function getPizzas() {
     return result.data;
 }
 
+// GET PIZZA OF DAY
 export async function getPizzaOfTheDay() {
     const result = await request(`${API_URL_PIZZAS}/today`, {
         method: "GET",
@@ -60,6 +62,7 @@ export async function getPizzaOfTheDay() {
     return result.data;
 }
 
+// POST PIZZA (Create)
 export async function savePizza(pizzaData, token) {
     const result = await request(API_URL_PIZZAS, {
         method: "POST",
@@ -70,6 +73,7 @@ export async function savePizza(pizzaData, token) {
     return result.data;
 }
 
+// PUT PIZZA (Update)
 export async function updatePizza(pizzaData, id, token) {
     await request(`${API_URL_PIZZAS}/${id}`, {
         method: "PUT",
@@ -78,6 +82,7 @@ export async function updatePizza(pizzaData, id, token) {
     }, false);
 }
 
+// DELETE PIZZA (Delete)
 export async function deletePizza(id, token) {
     await request(`${API_URL_PIZZAS}/${id}`, {
         method: "DELETE",
@@ -85,13 +90,13 @@ export async function deletePizza(id, token) {
     }, false);
 }
 
+// POST IMAGE PIZZA (Upload)
 export async function uploadPizza(formData, token) {
     const data = await request(`${API_URL_UPLOAD_IMAGE_PIZZA}`, {
         method: "POST",
         body: formData,
         token,
     })
-
 
     return data.url;
 }

@@ -15,7 +15,7 @@ function PizzaSearchPage() {
 
             <main className="pizzaSearchPage">
 
-                <ServiceSearchPizza isAdmin={false} />
+                <ServiceSearchPizza isUserConnected={false} isAdmin={false} />
 
             </main>
 

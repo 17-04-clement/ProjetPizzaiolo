@@ -13,7 +13,7 @@ namespace ProjetPizzaiolo.Services;
 public class PizzaService(IRepository<Pizza> repo) : IPizzaService
 {
     private readonly IRepository<Pizza> _repo = repo;
-    private static readonly object _dailyPizzaLock = new();
+    private static readonly Lock _dailyPizzaLock = new();
     private static string? _dailyPizzaCacheDate;
     private static int? _dailyPizzaCacheId;
 
@@ -118,7 +118,7 @@ public class PizzaService(IRepository<Pizza> repo) : IPizzaService
     {
         var pizzas = (await _repo.GetAll()).OrderBy(p => p.Id).ToList();
 
-        if (!pizzas.Any())
+        if (pizzas.Count == 0)
             return Result<PizzaReadDto>.Fail("Aucune pizza disponible");
 
         var today = DateTime.Now.Date.ToString("yyyy-MM-dd");

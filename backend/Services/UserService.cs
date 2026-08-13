@@ -14,6 +14,7 @@ namespace ProjetPizzaiolo.Services;
 public class UserService(IUserRepository repo) : IUserService
 {
     private readonly IUserRepository _repo = repo;
+
     public async Task<IEnumerable<UserReadDto>> GetAll()
     {
         var users = await _repo.GetAll();

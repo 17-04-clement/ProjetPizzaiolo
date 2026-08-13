@@ -146,7 +146,7 @@ p {
     background: wheat;
     border: 2px solid firebrick;
     border-radius: 5px;
-    width: 50vh;
+    width: 40vh;
     height: 5vh;
 }
 
@@ -537,6 +537,7 @@ p {
     border: 2px solid black;
     border-radius: 8px;
     box-shadow: 0 41px 21px rgba(0, 0, 0, 0.75);
+    z-index: 1000;
 }
 
 .buttonMenuProfile {
@@ -904,9 +905,9 @@ p {
     grid-column-gap: 10px;
 }
 
-.PizzaToday {
+.PizzaDivGrid {
     display: flex;
-    margin: 20px;
+    margin: 15px;
     padding: 10px;
     border: 5px solid wheat;
     background-image: url(/backgroundPizzaDetails.jpg);
@@ -914,22 +915,6 @@ p {
     flex-direction: column;
     align-items: stretch;
     justify-content: space-around;
-}
-
-.PizzaUserCreated {
-    margin: 20px;
-    padding: 10px;
-    border: 5px solid wheat;
-    background-image: url(/backgroundPizzaDetails.jpg);
-    background-size: cover;
-}
-
-.PizzaUserFavorite {
-    margin: 20px;
-    padding: 10px;
-    border: 5px solid wheat;
-    background-image: url(/backgroundPizzaDetails.jpg);
-    background-size: cover;
 }
 
 .pizzaSortHeaderButton {
@@ -947,6 +932,116 @@ p {
     background-color: firebrick;
     color: wheat;
     border: 2px solid wheat;
+}
+
+.navLinksUserHomeContainer {
+    margin: 5px;
+    padding: 5px;
+    grid-column: 1/-1;
+}
+
+.navLinksUserHome {
+    list-style-type: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    background-color: wheat;
+    padding: 10px;
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+.navLinkUserHome {
+    margin: 0px 5px;
+    padding: 5px;
+    text-decoration: none;
+    color: firebrick;
+    font-weight: bold;
+    font-size: medium;
+}
+
+.navListUserHome {
+    border: 2px solid black;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navListUserHome:hover {
+    background-color: firebrick;
+    color: wheat;
+    cursor: pointer;
+    border: 2px solid black;
+    border-radius: 8px;
+}
+
+.navListUserHome:hover .navLinkUserHome {
+    color: wheat;
+}
+
+.navLinkUserHome {
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+.pizzaListContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.pizzaList {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-around;
+    margin: 10px;
+    padding: 10px;
+}
+
+.pizzaListToday {
+    flex: 1;
+}
+
+.pizzaListFavorite {
+    gap: 20px;
+    max-height: 590px;
+    overflow: overlay;
+}
+
+.favoritePizzaItem {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 10px;
+    border: 2px solid firebrick;
+    border-radius: 10px;
+    background-color: wheat;
+}
+
+.pizzaItem {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 10px;
+    border: 2px solid firebrick;
+    border-radius: 10px;
+    background-color: wheat;
+}
+
+.pizzaDetailImageUserHome {
+    max-width: 100px;
+    height: auto;
+}
+
+.pizzaSearchNoFavorite {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
 
 /* ======= STYLE DU SITE POUR LES MOBILES DE 640px DE LARGEUR ======= */
@@ -1065,8 +1160,7 @@ p {
         font-size: 8px;
     }
 
-    .pizzaButton{
-        min-width: 100px;
+    .pizzaButton {
         margin: 5px;
         padding: 5px 10px;
         font-size: small;
@@ -1082,8 +1176,21 @@ p {
         grid-template-rows: repeat(3, 1fr);
     }
 
-    .PizzaToday {
+    .PizzaDivGrid {
         margin: 10px;
         padding: 5px;
+    }
+
+    .navLinksUserHome {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .navLinkUserHome {
+        font-size: small;
+    }
+
+    .favoritePizzaList {
+        height: 400px;
     }
 }

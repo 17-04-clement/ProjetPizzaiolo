@@ -5,20 +5,28 @@ const API_URL_CHANGE_PASSWORD = `${API_BASE_URL}/users/me/change-password`;
 const API_URL_USERS = `${API_BASE_URL}/users`;
 
 async function request(url, options = {}, parseJson = true) {
+
+    const headers = {
+        ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
+        ...(options.headers || {})
+    };
+
+    // On ajoute JSON uniquement si ce n'est pas du FormData
+    if (!(options.body instanceof FormData)) {
+        headers["Content-Type"] = "application/json";
+    }
+
     const response = await fetch(url, {
         ...options,
-        headers: {
-            "Content-Type": "application/json",
-            ...(options.token ? { Authorization: `Bearer ${options.token}` } : {}),
-            ...(options.headers || {})
-        }
+        headers
     });
 
     if (!response.ok) {
-        const errorMessage = parseJson ? await getErrorMessage(response) : "Erreur API";
-        const error = new Error(errorMessage);
-        error.status = response.status; // AJOUT : stocke le code 401, 500, etc.
-        throw error;
+        const errorMessage = parseJson 
+            ? await getErrorMessage(response) 
+            : "Erreur API";
+
+        throw new Error(errorMessage);
     }
 
     if (!parseJson) {
@@ -37,6 +45,7 @@ async function getErrorMessage(response) {
     }
 }
 
+// POST USER (Register)
 export async function saveUser(userData) {
     const result = await request(API_URL_REGISTER, {
         method: "POST",
@@ -46,6 +55,7 @@ export async function saveUser(userData) {
     return result.data;
 }
 
+// POST USER (Login)
 export async function loginUser(userData) {
     return request(API_URL_LOGIN, {
         method: "POST",
@@ -53,6 +63,7 @@ export async function loginUser(userData) {
     });
 }
 
+// GET ALL USERS
 export async function getUsers(token) {
     const result = await request(API_URL_USERS, {
         method: "GET",
@@ -62,6 +73,7 @@ export async function getUsers(token) {
     return result.data;
 }
 
+// GET USER BY ID
 export async function getUserCurrent(id, token) {
     const result = await request(`${API_URL_USERS}/${id}`, {
         method: "GET",
@@ -71,6 +83,7 @@ export async function getUserCurrent(id, token) {
     return result.data;
 }
 
+// PUT USER (Update)
 export async function updateUser(id, userData, token) {
     await request(`${API_URL_USERS}/${id}`, {
         method: "PUT",
@@ -79,6 +92,7 @@ export async function updateUser(id, userData, token) {
     }, false);
 }
 
+// POST USER PASSWORD (Update User Password)
 export async function changePasswordUser(passwordData, token) {
     await request(API_URL_CHANGE_PASSWORD, {
         method: "POST",
@@ -87,6 +101,7 @@ export async function changePasswordUser(passwordData, token) {
     }, false);
 }
 
+// PATCH USER ROLE (Update User Role)
 export async function changeRoleUser(id, roleData, token) {
     await request(`${API_URL_USERS}/${id}/role`, {
         method: "PATCH",
@@ -95,6 +110,7 @@ export async function changeRoleUser(id, roleData, token) {
     }, false);
 }
 
+// DELETE USER (Delete)
 export async function deleteUser(id, token){
     await request(`${API_URL_USERS}/${id}`, {
         method: "DELETE",

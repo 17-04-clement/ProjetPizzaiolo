@@ -8,9 +8,11 @@ using ProjetPizzaiolo.Context;
 using Microsoft.EntityFrameworkCore;
 
 namespace ProjetPizzaiolo.Repository;
-public class UserRepository(UserDbContext context) : IUserRepository
+public class UserRepository(UserDbContext context, FavoriteDbContext contextFavorite) : IUserRepository
 {
     private readonly UserDbContext _context = context;
+
+    private readonly FavoriteDbContext _contextFavorite = contextFavorite;
 
     // GET ALL
     public async Task<IEnumerable<User>> GetAll()
@@ -42,7 +44,15 @@ public class UserRepository(UserDbContext context) : IUserRepository
     public async Task Delete(int id)
     {
         var user = await _context.Users.FindAsync(id);
+
         if (user == null) return;
+
+        var favorites = await _contextFavorite.Favorites
+            .Where(f => f.UserId == id)
+            .ToListAsync();
+
+        _contextFavorite.Favorites.RemoveRange(favorites);
+        await _contextFavorite.SaveChangesAsync();
 
         _context.Users.Remove(user);
         await _context.SaveChangesAsync();

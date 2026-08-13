@@ -2,35 +2,36 @@ import { useNavigate } from 'react-router-dom';
 
 import Modal from '@/components/ui/Modal';
 import AdminDeletePizza from '@/components/ui/pizza/AdminDeletePizza';
+import PizzaFavoriteModal from '@/components/ui/pizza/PizzaFavoriteModal';
 
-function SearchPizza({ filteredPizzas, search, sortOption, glutenFilter, handleSortChange, handleSearch, handleGlutenFilterChange, handleResetFilters, isAdmin=false, isOpen, actionModal, handleClose, styleModalCotent, pizzaSelected, handleSubmitDelete, handleClick, isSubmitting }) {
+function SearchPizza({
+    filteredPizzas,
+    search,
+    glutenFilter,
+    handleSearch,
+    handleGlutenFilterChange,
+    handleResetFilters,
+    isAdmin = false,
+    isUserConnected = false,
+    isOpen,
+    actionModal,
+    handleClose,
+    styleModalCotent,
+    pizzaSelected,
+    handleSubmitDelete,
+    handleClick,
+    isSubmitting,
+    handleAddFavorite,
+    favoriteStatus,
+    toggleSort,
+    getSortIcon,
+    getTitleTextSort,
+    formatDate
+}) {
 
     const navigate = useNavigate();
 
-    const cellTableClass = isAdmin ? "pizzaSearchTableBodyCellAdmin" : "pizzaSearchTableBodyCell";
-
-    const toggleSort = (ascOption, descOption) => {
-        const value = sortOption === ascOption ? descOption : ascOption;
-        handleSortChange({ target: { value } });
-    };
-
-    const getSortIcon = (ascOption, descOption) => {
-        if (sortOption === ascOption) return "▲";
-        if (sortOption === descOption) return "▼";
-        return "▲/▼";
-    };
-
-    const getTitleTextSort = (ascOption, descOption) => {
-        if (sortOption === ascOption) return "Trié par ordre croissant";
-        if (sortOption === descOption) return "Trié par ordre décroissant";
-        return "Trié par défaut";
-    };
-
-    const formatDate = (value) => {
-        if (!value) return "";
-        const date = new Date(value);
-        return isNaN(date.getTime()) ? "" : date.toLocaleDateString('fr-FR');
-    };
+    const cellTableClass = (isAdmin || isUserConnected) ? "pizzaSearchTableBodyCellAdmin" : "pizzaSearchTableBodyCell";
 
     const modalContent = {
 
@@ -44,6 +45,16 @@ function SearchPizza({ filteredPizzas, search, sortOption, glutenFilter, handleS
                 isSubmitting={isSubmitting}
             />
         ),
+
+        addFavoritePizza: (
+            <PizzaFavoriteModal
+                pizzaSelected={pizzaSelected}
+                handleAddFavorite={handleAddFavorite}
+                handleClose={handleClose}
+                isSubmitting={isSubmitting}
+                status={favoriteStatus}
+            />
+        )
     };
 
     return (
@@ -80,7 +91,7 @@ function SearchPizza({ filteredPizzas, search, sortOption, glutenFilter, handleS
 
             <div className="pizzaSearchTableContainer">
 
-                {isAdmin && 
+                {(isAdmin || isUserConnected) && 
                     <Modal isOpen={isOpen} onClose={handleClose} styleModalContent={styleModalCotent}>
 
                         {modalContent[actionModal] ?? null}
@@ -107,6 +118,7 @@ function SearchPizza({ filteredPizzas, search, sortOption, glutenFilter, handleS
                                 Date <button title={getTitleTextSort("FilterDate1", "FilterDate2")} type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterDate1", "FilterDate2")}> {getSortIcon("FilterDate1", "FilterDate2")}</button>
                             </th>
                             {isAdmin && <th className="pizzaSearchTableHeaderCell">Actions</th>}
+                            {isUserConnected && !isAdmin && <th className="pizzaSearchTableHeaderCell">Mettre la pizza en favori</th>}
                         </tr>
 
                     </thead>
@@ -115,8 +127,13 @@ function SearchPizza({ filteredPizzas, search, sortOption, glutenFilter, handleS
 
                         {filteredPizzas.map((pizza) => (
                             
-                            <tr className="pizzaSearchTableBodyRow" key={pizza.id} onClick={() => { if(!isAdmin){ navigate(`/pizzas/${pizza.id}`) } } }>
-                                
+                            <tr className="pizzaSearchTableBodyRow" key={pizza.id} 
+                                onClick={() => { 
+                                    if(!isAdmin && !isUserConnected) { 
+                                        navigate(`/pizzas/${pizza.id}`) 
+                                    }
+                                }}
+                            >
                                 <td className={cellTableClass}>{pizza.imageURL && (
                                     <img
                                         className="pizzaDetailImagePublicHome"
@@ -148,7 +165,13 @@ function SearchPizza({ filteredPizzas, search, sortOption, glutenFilter, handleS
 
                                     </td>
                                 }
-                                
+                                {isUserConnected && !isAdmin &&
+                                    <td className={cellTableClass}>
+                                        <button className='pizzaButton pizzaButtonTable' onClick={() => handleClick(pizza, "addFavoritePizza", "modalAddFavoriteContent")}>
+                                            ⭐ Ajouter aux favoris
+                                        </button>
+                                    </td>
+                                }
                             </tr>
                         ))}
 

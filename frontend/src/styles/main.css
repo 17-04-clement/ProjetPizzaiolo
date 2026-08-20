@@ -1,11 +1,14 @@
-/* ======= RESET DE BASE DU NAVIGATEUR ======= */
+/* =========== RESET DE BASE DU NAVIGATEUR =========== */
 * {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
 }
 
-/* ======= STYLE GÉNÉRAL DU SITE ======= */
+/* ============== STYLES GÉNÉRAL DU SITE ============== */
+
+/* ====== STYLES DES BALISES HTML NATIVES ====== */
+
 html, body, #root {
     display: flex;
     min-height: 100vh;
@@ -48,98 +51,51 @@ textarea {
     align-content: center;
 }
 
-.h2TitleModal {
-    background-color: wheat;
-    border-radius: 10px;
-}
-
-.headerTitle {
-    grid-column: 2;
-    margin: 0;
-    justify-self: center;
-    font-size: x-large;
-}
-
-.pModal{
-    width: 300px;
-}
-
 p {
     font-size: 18px;
     margin: 10px 0px;
     text-align: center;
 }
 
-.footer-text {
-    font-size: 14px;
-    margin: 10px 0px;
-    text-align: center;
-}
+/* ====== STYLES COMMUN UTILISÉ DANS DIFFÉRENTES PAGES ====== */
 
-.headerContainer {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    margin: 5px;
-    padding: 5px;
-    align-items: center;
-}
-
-.myButtonHome {
-    margin-top: 30px;
-    padding: 40px 40px;
-    background-color: wheat;
-    color: firebrick;
-    border: 2px solid firebrick;
-    border-radius: 5px;
-    font-size: 18px;
-    cursor: pointer;
+.error-message {
+    color: red;
     font-weight: bold;
-    text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.myButtonHome:hover {
-    background-color: firebrick;
-    color: wheat;
-    border: 2px solid wheat;
-}
-
-.buttonsHeader {
+.account-actions {
     grid-column: 3;
     justify-self: end;
     display: flex;
     flex-direction: row-reverse;
 }
 
-.buttonsConInc {
-    margin: 5px;
-    padding: 15px 10px;
-    background-color: wheat;
-    color: black;
-    border: 2px solid black;
-    border-radius: 10px;
-    font-size: medium;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.buttonsConInc:hover {
-    background-color: firebrick;
-    color: white;
-    border: 2px solid white;
-    cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.pizzaSearchPage {
+.collection-page {
     background-attachment: fixed;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    justify-content: flex-start;
+    justify-content: center;
 }
 
-.pizzaSearchInput{
+.search-filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 5px;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-input {
     margin: 5px;
     padding: 20px;
     font-size: 15px;
@@ -150,49 +106,24 @@ p {
     height: 5vh;
 }
 
-.pizzaSearchInput:focus-visible{
+.search-input:focus-visible{
     outline-color: firebrick;
 }
 
-.pizzaSearchTableContainer {
-    margin: 20px 5px;
-    overflow-x: auto;
+.filter-container {
     display: flex;
-    justify-content: start;
-    align-items: stretch;
-    flex: 1;
-    flex-direction: column;
-}
-
-.pizzaSearchInputContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.pizzaSearchContainer {
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 5px;
-}
-
-.pizzaSearchGlutenContainer {
-    display: flex;
+    flex-direction: row;
     align-items: center;
     gap: 8px;
     margin: 5px;
 }
 
-.pizzaSearchGlutenLabel {
+.filter-label {
     color: firebrick;
     font-weight: 700;
 }
 
-.pizzaSearchGlutenSelect {
+.filter-select-options {
     margin: 0;
     padding: 10px;
     font-size: 14px;
@@ -203,18 +134,11 @@ p {
     cursor: pointer;
 }
 
-.pizzaSearchGlutenSelect:focus-visible {
+.filter-select-options:focus-visible {
     outline-color: firebrick;
 }
 
-.pizzaSearchFilterContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.selectionSearchFilter {
-    margin: 5px;
+.filter-select-role {
     padding: 10px;
     font-size: 15px;
     background-color: wheat;
@@ -223,11 +147,21 @@ p {
     border-radius: 5px;
 }
 
-.selectionSearchFilter:focus-visible{
+.filter-select-role:focus-visible{
     outline-color: firebrick;
 }
 
-.pizzaSearchTable {
+.table-container {
+    margin: 20px 5px;
+    overflow-x: auto;
+    display: flex;
+    justify-content: start;
+    align-items: stretch;
+    flex: 1;
+    flex-direction: column;
+}
+
+.table-collection {
     margin: 10px;
     background-color: wheat;
     border: 2px solid firebrick;
@@ -236,24 +170,24 @@ p {
     overflow-wrap: anywhere;
 }
 
-.pizzaSearchTableHeader {
+.table-header-collection {
     font-size: medium;
     background-color: firebrick;
     color: wheat;
     overflow-wrap: break-word;
 }
 
-.pizzaSearchTableBodyRow:hover {
+.table-row-collection:hover {
     background-color: #808080;
 }
 
-.pizzaSearchTableHeaderCell {
+.table-header-cell-collection {
     border: 2px solid wheat;
     border-radius: 5px;
     padding: 5px;
 }
 
-.pizzaSearchTableBodyCell {
+.table-body-cell-collection--public {
     min-width: 150px;
     border: 2px solid firebrick;
     border-radius: 5px;
@@ -261,7 +195,7 @@ p {
     cursor: pointer;
 }
 
-.pizzaSearchTableBodyCellAdmin {
+.table-body-cell-collection {
     min-width: 150px;
     border: 2px solid firebrick;
     border-radius: 5px;
@@ -269,45 +203,14 @@ p {
     cursor: context-menu;
 }
 
-.backToHome{
-    margin-right: 15px;
-    width: 60px;
-    height: 60px;
-    border: 2px solid white;
-    border-radius: 50%;
-    background: firebrick;
-    color: white;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-}
-
-.backToHome:hover {
-    background-color:coral;
-    color: white;
-    border: 2px solid white;
-}
-
-.arrow {
-    margin-left: 5px;
-    width: 15px;
-    height: 15px;
-    border-left: 3px solid white;
-    border-bottom: 3px solid white;
-    transform: rotate(45deg);
-}
-
-.pizzaDetailPage {
+.details-page {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
 }
 
-.pizzaDetailContainer{
+.details-container {
     margin: 20px 10px;
     display: flex;
     align-items: center;
@@ -316,7 +219,7 @@ p {
     flex: 1;
 }
 
-.pizzaDetailList {
+.details-collection {
     display: grid;
     grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
     grid-auto-flow: row;
@@ -336,7 +239,7 @@ p {
     min-width: 0;
 }
 
-.pizzaDetailLabel {
+.details-label {
     margin: 5px;
     padding: 10px;
     background-color: firebrick;
@@ -347,7 +250,8 @@ p {
     font-weight: bold;
 }
 
-.pizzaDetailValue {
+.details-value {
+    font-family: sans-serif;
     text-align-last: center;
     margin: 5px;
     padding: 10px;
@@ -360,30 +264,30 @@ p {
     width: 100%;
 }
 
-
-.pizzaDetailImage {
+.detail-image {
     max-width: 50%;
     height: auto;
 }
 
-.pizzaDetailImagePublicHome{
+.table-image-collection {
+    width: 200px;
     max-width: 100%;
     height: auto;
 }
 
-.PLoadingOrError {
+.text-information {
     margin: 20px;
     padding: 25px;
     border: 2px solid firebrick;
     background-color: wheat;
 }
 
-.formUserContainer {
-    width: min(100%, 720px);
+.auth-form {
+    width: min(100%, 640px);
     display: flex;
     flex-direction: column;
     justify-content: space-around;
-    align-items: center;
+    align-items: stretch;
     margin: 15px;
     padding: 15px;
     background-color: wheat;
@@ -391,23 +295,11 @@ p {
     border-radius: 10px;
 }
 
-.formUserContainerConnexion {
-    align-items: stretch;
-}
-
-.inputsContainerInscription {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(4, 1fr);
-    grid-column-gap: 10px;
-    grid-row-gap: 10px;
-}
-
-.inputLabelContainer {
+.form-field {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
-    align-items: center;
+    align-items: stretch;
     margin: 10px;
     padding: 10px;
     background-color: firebrick;
@@ -415,11 +307,7 @@ p {
     border-radius: 10px;
 }
 
-.inputLabelContainerConnexion {
-    align-items: stretch;
-}
-
-.inputformUser {
+.form-field__input {
     margin: 5px;
     padding: 10px;
     font-size: 15px;
@@ -429,41 +317,19 @@ p {
     border-radius: 5px;
 }
 
-.labelUser {
+.form-field__label {
+    align-self: center;
     font-weight: bold;
     margin-bottom: 5px;
 }
 
-.labelUser::before {
+.form-field__label::before {
     content: "* ";
     color: rgb(255, 174, 0);
 }
 
-.labelUserConnexion {
-    text-align: center;
-}
 
-.labelUserConnexion::before {
-    content: none;
-}
-
-.sexeContainerRadio {
-    border: 2px solid black;
-    border-radius: 10px;
-    padding: 10px;
-    background-color: wheat;
-    display: flex;
-    gap: 30px;
-}
-
-.inputsContainerConnexion {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, 1fr);
-    grid-row-gap: 10px;
-}
-
-.btnSoumissionForm {
+.submit-button-container {
     margin: 5px;
     padding: 10px;
     display: flex;
@@ -471,7 +337,7 @@ p {
     align-items: stretch;
 }
 
-.buttonSubmitFormUser {
+.submit-button {
     margin-top: 10px;
     padding: 10px 30px;
     background-color: firebrick;
@@ -482,91 +348,19 @@ p {
     cursor: pointer;
 }
 
-.buttonSubmitFormUser:disabled {
+.submit-button:disabled {
     opacity: 0.7;
     cursor: auto;
     filter: grayscale(0.2);
 }
 
-.buttonSubmitFormUser:disabled:hover {
+.submit-button:disabled:hover {
     background-color: firebrick;
     color: wheat;
     border-color: black;
 }
 
-.errorMessage {
-    color: red;
-    font-weight: bold;
-}
-
-.profileH1 {
-    margin: 10px;
-    padding: 5px;
-    background-color: wheat;
-    border: 2px solid firebrick;
-    border-radius: 5px;
-}
-
-.profileHomeButton {
-    font-size: large;
-    width: 60px;
-    height: 60px;
-    border: 2px solid black;
-    border-radius: 50%;
-    background: wheat;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.profileHomeButton:hover {
-    background-color: firebrick;
-    border: 2px solid white;
-    color: white;
-}
-
-.isOpenDivProfile {
-    width: 240px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px;
-    position: absolute;
-    top: 70px;
-    right: 0px;
-    background: firebrick;
-    border: 2px solid black;
-    border-radius: 8px;
-    box-shadow: 0 41px 21px rgba(0, 0, 0, 0.75);
-    z-index: 1000;
-}
-
-.buttonMenuProfile {
-    margin: 5px;
-    padding: 10px 5px;
-    background-color: wheat;
-    color: black;
-    border: 2px solid black;
-    border-radius: 10px;
-    font-size: medium;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.buttonMenuProfile:hover {
-    background-color: firebrick;
-    color:white;
-    cursor: pointer;
-}
-
-.inputsContainerDetailUser {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(4, 1fr);
-    grid-column-gap: 10px;
-    grid-row-gap: 10px;
-}
-
-.pizzaDetailButtonContainer {
+.actions-button-container {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -575,11 +369,11 @@ p {
     padding: 10px;
 }
 
-.pizzaDetailButtonContainerError {
+.actions-error-container {
     flex-direction: column;
 }
 
-.pizzaUpdateProfileButton {
+.action-button {
     margin: 5px;
     padding: 10px 30px;
     background-color: firebrick;
@@ -591,25 +385,25 @@ p {
     text-decoration: none;
 }
 
-.pizzaUpdateProfileButton:disabled {
+.action-button:disabled {
     opacity: 0.7;
     cursor: auto;
     filter: grayscale(0.2);
 }
 
-.pizzaUpdateProfileButton:disabled:hover {
+.action-button:disabled:hover {
     background-color: firebrick;
     color: wheat;
     border: 2px solid black;
 }
 
-.pizzaUpdateProfileButton:hover {
+.action-button:hover {
     background-color: wheat;
     color: firebrick;
     border: 2px solid firebrick;
 }
 
-.formUserUpdatePassword {
+.form-update {
     width: min(100%, 900px);
     display: flex;
     flex-direction: column;
@@ -618,37 +412,13 @@ p {
     flex: 1;
 }
 
-.formUserUpdateProfile {
-    width: min(100%, 900px);
+.information-container {
     display: flex;
+    align-items: center;
     flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
-    flex: 1;
 }
 
-.messageSuccess {
-    padding: 25px;
-    border: 2px solid firebrick;
-    background-color: wheat;
-}
-
-.dateInput {
-    font-family: sans-serif;
-}
-
-.pizzaSearchTableContainerAdmin {
-    margin: 0px 30px 10px;
-}
-
-.pizzaButtonAddContainer {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-}
-
-.pizzaButton {
+.default-button {
     margin: 5px;
     padding: 10px;
     background-color: firebrick;
@@ -660,45 +430,93 @@ p {
     text-decoration: none;
 }
 
-.pizzaButton:hover {
+.default-button:hover {
     background-color: wheat;
     color: firebrick;
     margin: 5px;
     border: 2px solid firebrick;
 }
 
-.pizzaButtonTable {
+.table-default-button {
     margin: 5px;
     padding: 10px;
     font-size: small;
 }
 
-.pizzaButtonAdd::before {
-    content: "+";
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 1.4rem;
-    height: 1.4rem;
-    margin-right: 2px;
-    border-radius: 50%;
-    background: wheat;
-    color: firebrick;
-    font-weight: bold;
-}
-
-.pizzaButtonAdd:hover::before  {
-    background-color: firebrick;
-    color: wheat;
-}
-
-.buttonsTableContainer {
+.table-buttons-container {
     display: flex;
     flex-direction: row;
     justify-content: space-around;
 }
 
-.modalOverlay {
+.form-field--pizza {
+    padding: 5px;
+    width: min(100%, 900px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    flex: 1;
+}
+
+.radio-container--gluten {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+}
+
+.input-gluten {
+    margin: 5px 10px;
+}
+
+.upload__image--pizza::file-selector-button {
+    background-color: firebrick;
+    color: wheat;
+    border: none;
+    padding: 10px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.table-sort-button {
+    margin-left: 5px;
+    padding: 2px 5px;
+    background-color: wheat;
+    color: firebrick;
+    border: 2px solid firebrick;
+    border-radius: 5px;
+    font-size: small;
+    cursor: pointer;
+}
+
+.table-sort-button:hover {
+    background-color: firebrick;
+    color: wheat;
+    border: 2px solid wheat;
+}
+
+/* STYLES DE LA MODAL */
+
+.modal-title {
+    background-color: wheat;
+    border-radius: 10px;
+}
+
+.modal-text {
+    width: 300px;
+}
+
+.modal-server-error {
+    padding: 5px;
+    border: 1px solid black;
+    background-color: wheat;
+    border-radius: 5px;
+}
+
+.modal-overlay-container {
     position: fixed;
     inset: 0;
     display: flex;
@@ -706,7 +524,7 @@ p {
     align-items: center;
 }
 
-.modalClose {
+.modal-close {
     border: 2px solid black;
     width: 1.8rem;
     height: 1.8rem;
@@ -722,14 +540,21 @@ p {
     font-weight: bold;
 }
 
-.modalDeleteContent {
+.modal-content--favorite {
     min-height: 200px;
     max-height: 400px;
     min-width: 400px;
     max-width: 600px;
 }
 
-.modalUpdateRoleContent {
+.modal-content--delete {
+    min-height: 200px;
+    max-height: 400px;
+    min-width: 400px;
+    max-width: 600px;
+}
+
+.modal-content--update-role {
     min-height: 220px;
     max-height: 400px;
     min-width: 400px;
@@ -739,7 +564,7 @@ p {
     gap: 10px;
 }
 
-.modalRoleLabel {
+.modal-label--role {
     font-weight: bold;
     color: wheat;
     margin-top: 5px;
@@ -758,14 +583,7 @@ p {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.pModalServerError {
-    padding: 5px;
-    border: 1px solid black;
-    background-color: wheat;
-    border-radius: 5px;
-}
-
-.buttonContainerConfirm {
+.modal-confirm-container {
     border-radius: 20px;
     border: 2px solid black;
     margin: 5px 0px 0px;
@@ -777,12 +595,12 @@ p {
     align-items: center;
 }
 
-.buttonYes {
+.modal__confirm-button {
     border-radius: 8px;
     border: 2px solid black;
     background-color: rgb(59, 211, 22);
     margin: 10px;
-    padding: 10px 20px;
+    padding: 5px 10px;
     cursor: pointer;
     font-size: 20px;
     font-weight: bold;
@@ -790,12 +608,12 @@ p {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.buttonNo {
+.modal__cancel-button {
     border-radius: 8px;
     border: 2px solid black;
     background-color: rgb(245, 63, 63);
     margin: 10px;
-    padding: 10px 20px;
+    padding: 5px 10px;
     cursor: pointer;
     font-size: 20px;
     font-weight: bold;
@@ -803,44 +621,53 @@ p {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.buttonYes:hover {
+.modal__confirm-button:hover {
     background-color: green;
 }
 
-.buttonNo:hover {
+.modal__cancel-button:hover {
     background-color: rgb(184, 3, 3);
 }
 
-.formPizzaUpdateProfile {
+/* STYLES DU HEADER */
+
+.header-container {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    margin: 5px;
     padding: 5px;
-    width: min(100%, 900px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
     align-items: center;
-    flex: 1;
 }
 
-.inputRadio {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    gap: 30px;
-}
-
-.inputGluten {
-    margin: 5px 10px;
-}
-
-.uploadPizzaImage::file-selector-button {
-    background-color: firebrick;
-    color: wheat;
-    border: none;
-    padding: 10px 10px;
-    border-radius: 8px;
+.back-arrow {
+    margin-right: 15px;
+    width: 60px;
+    height: 60px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: firebrick;
+    color: white;
     cursor: pointer;
-    font-size: 12px;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.back-arrow:hover {
+    background-color:coral;
+    color: white;
+    border: 2px solid white;
+}
+
+.arrow {
+    margin-left: 5px;
+    width: 15px;
+    height: 15px;
+    border-left: 3px solid white;
+    border-bottom: 3px solid white;
+    transform: rotate(45deg);
 }
 
 .about {
@@ -850,7 +677,295 @@ p {
     font-weight: bold;
 }
 
-.aboutContainer{
+.page-title {
+    grid-column: 2;
+    margin: 0;
+    justify-self: center;
+    font-size: x-large;
+}
+
+/* STYLES DU FOOTER */
+
+.copyright {
+    font-size: 14px;
+    margin: 10px 0px;
+    text-align: center;
+}
+
+/* STYLES DE LA NAVBAR */
+
+.buttons-nav-container {
+    margin: 5px;
+    padding: 5px;
+    grid-column: 1/-1;
+}
+
+.list-links {
+    list-style-type: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    background-color: wheat;
+    padding: 10px;
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+.list-element {
+    border: 2px solid black;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.list-element:hover {
+    background-color: firebrick;
+    color: wheat;
+    cursor: pointer;
+    border: 2px solid black;
+    border-radius: 8px;
+}
+
+.link {
+    margin: 0px 5px;
+    padding: 5px;
+    text-decoration: none;
+    color: firebrick;
+    font-weight: bold;
+    font-size: medium;
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+.link:hover {
+    color: wheat;
+}
+
+/* STYLES DU BOUTON PROFILE */
+
+.profile-button {
+    font-size: large;
+    width: 60px;
+    height: 60px;
+    border: 2px solid black;
+    border-radius: 50%;
+    background: wheat;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.profile-button:hover {
+    background-color: firebrick;
+    border: 2px solid white;
+    color: white;
+}
+
+.profile-menu--open {
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    position: absolute;
+    top: 70px;
+    right: 0px;
+    background: firebrick;
+    border: 2px solid black;
+    border-radius: 8px;
+    box-shadow: 0 41px 21px rgba(0, 0, 0, 0.75);
+    z-index: 1000;
+}
+
+.menu-button {
+    margin: 5px;
+    padding: 10px 5px;
+    background-color: wheat;
+    color: black;
+    border: 2px solid black;
+    border-radius: 10px;
+    font-size: medium;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu-button:hover {
+    background-color: firebrick;
+    color:white;
+    cursor: pointer;
+}
+
+/* STYLES BOUTON D'AJOUT DE PIZZA */
+
+.button-container--add {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.default-button--add::before {
+    content: "+";
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-right: 2px;
+    border-radius: 50%;
+    background: wheat;
+    color: firebrick;
+    font-weight: bold;
+}
+
+.default-button--add:hover::before  {
+    background-color: firebrick;
+    color: wheat;
+}
+
+/* PAGE HOME DU SITE (TOUT PUBLIC) */
+
+.start-pizza-button {
+    margin-top: 30px;
+    padding: 40px 40px;
+    background-color: wheat;
+    color: firebrick;
+    border: 2px solid firebrick;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.start-pizza-button:hover {
+    background-color: firebrick;
+    color: wheat;
+    border: 2px solid wheat;
+}
+
+.auth-buttons {
+    margin: 5px;
+    padding: 15px 10px;
+    background-color: wheat;
+    color: black;
+    border: 2px solid black;
+    border-radius: 10px;
+    font-size: medium;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-buttons:hover {
+    background-color: firebrick;
+    color: white;
+    border: 2px solid white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* PAGE GESTION DES PIZZAS FAVORITES */
+
+.nothing-favorite-container {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+/* PAGE PRINCIPALE DE L'UTILISATEUR CONNECTÉ */
+
+.dashboard--user {
+    width: stretch;
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr;
+    grid-column-gap: 10px;
+}
+
+.dashboard-element {
+    display: flex;
+    margin: 15px;
+    padding: 10px;
+    border: 5px solid wheat;
+    background-image: url(/backgroundPizzaDetails.jpg);
+    background-size: cover;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-around;
+}
+
+.dashboard-list-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dashboard-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-around;
+    margin: 10px;
+    padding: 10px;
+}
+
+.list--today-pizza {
+    flex: 1;
+}
+
+.list--favorite-pizza {
+    gap: 5px;
+    max-height: 580px;
+    overflow: overlay;
+}
+
+.list-item--favorite-pizza {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border: 2px solid firebrick;
+    border-radius: 10px;
+    background-color: wheat;
+}
+
+.list-item--today-pizza {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 10px;
+    border: 2px solid firebrick;
+    border-radius: 10px;
+    background-color: wheat;
+}
+
+/* PAGE D'INSCRIPTION */
+
+.register-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    grid-column-gap: 10px;
+    grid-row-gap: 10px;
+}
+
+/* PAGE DE CONNEXION */
+
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 1fr);
+    grid-row-gap: 10px;
+}
+
+/* PAGE À PROPOS */
+
+.about-container {
     width: min(100%, 1000px);
     margin: 10px;
     padding: 10px;
@@ -863,7 +978,7 @@ p {
     font-weight: bold;
 }
 
-.divListAbout {
+.collection-about-container {
     width: min(100%, 800px);
     display: flex;
     flex-direction: column;
@@ -874,7 +989,7 @@ p {
     border-radius: 50px;
 }
 
-.pAbout {
+.about-text {
     width: min(100%, 800px);
     margin: 15px;
     padding: 15px;
@@ -882,12 +997,12 @@ p {
     border-radius: 50px;
 }
 
-.pAboutList {
+.collection-about-text {
     text-decoration: underline;
     text-decoration-style: double;
 }
 
-.listAbout {
+.collection-about {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -896,172 +1011,21 @@ p {
     gap: 10px;
 }
 
-.dashboardUserGrid {
-    width: stretch;
-    display: grid;
-    flex: 1;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 1fr;
-    grid-column-gap: 10px;
-}
+/* ======= STYLE GÉNERAL DU SITE POUR LES APPAREILS MOBILES DE 640px DE LARGEUR ======= */
 
-.PizzaDivGrid {
-    display: flex;
-    margin: 15px;
-    padding: 10px;
-    border: 5px solid wheat;
-    background-image: url(/backgroundPizzaDetails.jpg);
-    background-size: cover;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: space-around;
-}
-
-.pizzaSortHeaderButton {
-    margin-left: 5px;
-    padding: 2px 5px;
-    background-color: wheat;
-    color: firebrick;
-    border: 2px solid firebrick;
-    border-radius: 5px;
-    font-size: small;
-    cursor: pointer;
-}
-
-.pizzaSortHeaderButton:hover {
-    background-color: firebrick;
-    color: wheat;
-    border: 2px solid wheat;
-}
-
-.navLinksUserHomeContainer {
-    margin: 5px;
-    padding: 5px;
-    grid-column: 1/-1;
-}
-
-.navLinksUserHome {
-    list-style-type: none;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    background-color: wheat;
-    padding: 10px;
-    border: 2px solid black;
-    border-radius: 10px;
-}
-
-.navLinkUserHome {
-    margin: 0px 5px;
-    padding: 5px;
-    text-decoration: none;
-    color: firebrick;
-    font-weight: bold;
-    font-size: medium;
-}
-
-.navListUserHome {
-    border: 2px solid black;
-    border-radius: 8px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.navListUserHome:hover {
-    background-color: firebrick;
-    color: wheat;
-    cursor: pointer;
-    border: 2px solid black;
-    border-radius: 8px;
-}
-
-.navListUserHome:hover .navLinkUserHome {
-    color: wheat;
-}
-
-.navLinkUserHome {
-    display: inline-block;
-    transition: color 0.2s ease;
-}
-
-.pizzaListContainer {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.pizzaList {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: space-around;
-    margin: 10px;
-    padding: 10px;
-}
-
-.pizzaListToday {
-    flex: 1;
-}
-
-.pizzaListFavorite {
-    gap: 20px;
-    max-height: 590px;
-    overflow: overlay;
-}
-
-.favoritePizzaItem {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-    padding: 10px;
-    border: 2px solid firebrick;
-    border-radius: 10px;
-    background-color: wheat;
-}
-
-.pizzaItem {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-    padding: 10px;
-    border: 2px solid firebrick;
-    border-radius: 10px;
-    background-color: wheat;
-}
-
-.pizzaDetailImageUserHome {
-    max-width: 100px;
-    height: auto;
-}
-
-.pizzaSearchNoFavorite {
-    flex: 1;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-}
-
-/* ======= STYLE DU SITE POUR LES MOBILES DE 640px DE LARGEUR ======= */
 @media (max-width: 640px) {
 
     .headerTitle {
         font-size: large;
     }
 
-    .profileH1 {
-        font-size: medium;
-    }
-
-    .myButtonHome {
+    .start-pizza-button {
         margin-top: 20px;
         padding: 20px;
         font-size: 15px;
     }
 
-    .backToHome {
+    .back-arrow {
         width: 50px;
         height: 50px;
     }
@@ -1078,66 +1042,70 @@ p {
         font-weight: bold;
     }
 
-    .buttonsConInc {
+    .auth-buttons {
         margin: 5px;
         padding: 5px;
     }
 
-    .buttonsHeader {
+    .account-actions {
         flex-direction: column-reverse;
     }
 
-    .pizzaDetailValue{
+    .filter-container {
+        flex-direction: column;
+    }
+
+    .details-value {
         margin: 5px;
         padding: 5px;
         overflow-wrap: anywhere;
         font-size: small;
     }
-    .pizzaDetailLabel{
+    .details-label {
         margin: 5px;
         padding: 5px;
         font-size: small;
     }
 
-    .pizzaDetailList{
+    .details-collection {
         grid-template-columns: minmax(115px, 1fr) minmax(0, 3fr);
         margin: 0px;
         padding: 0px;
     }
 
-    .pizzaUpdateProfileButton {
+    .action-button {
         padding: 5px;
         font-size: medium;
     }
 
-    .inputsContainerInscription{
+    .register-container {
         grid-template-columns: 1fr;
         grid-template-rows: repeat(9, 1fr);
     }
 
-    .formUserContainer {
+    .auth-form {
         width: auto;
         padding: 5px;
     }
 
-    .inputLabelContainer {
+    .form-field {
         margin: 5px;
         padding: 5px;
     }
 
-    .inputformUser {
+    .form-field__input {
         margin: 5px;
         padding: 10px;
         font-size: 15px;
     }
 
-    .pizzaDetailButtonContainer {
+    .actions-button-container {
         margin: 5px;
         padding: 5px;
         flex-direction: column;
     }
 
-    .modalDeleteContent{
+    .modal-content--favorite {
         margin: 10px;
         padding: 20px;
         min-height: 200px;
@@ -1146,7 +1114,7 @@ p {
         max-width: 600px;
     }
 
-    .modalUpdateRoleContent {
+    .modal-content--delete {
         margin: 10px;
         padding: 20px;
         min-height: 200px;
@@ -1155,42 +1123,47 @@ p {
         max-width: 600px;
     }
 
-    .uploadPizzaImage::file-selector-button {
+    .modal-content--update-role {
+        margin: 10px;
+        padding: 20px;
+        min-height: 200px;
+        max-height: 400px;
+        min-width: 300px;
+        max-width: 600px;
+    }
+
+    .upload__image--pizza::file-selector-button {
         padding: 5px;
         font-size: 8px;
     }
 
-    .pizzaButton {
+    .default-button {
         margin: 5px;
         padding: 5px 10px;
         font-size: small;
     }
 
-    .buttonContainerConfirm {
+    .modal-confirm-container {
         margin: 5px;
         padding: 10px 20px;
     }
 
-    .dashboardUserGrid {
+    .dashboard--user {
         grid-template-columns: 1fr;
         grid-template-rows: repeat(3, 1fr);
     }
 
-    .PizzaDivGrid {
+    .dashboard-element {
         margin: 10px;
         padding: 5px;
     }
 
-    .navLinksUserHome {
+    .list-links {
         flex-direction: column;
         gap: 5px;
     }
 
-    .navLinkUserHome {
+    .link {
         font-size: small;
-    }
-
-    .favoritePizzaList {
-        height: 400px;
     }
 }

@@ -2,17 +2,17 @@ function DeleteFavoritePizza({ pizzaId, handleDeleteFavorite, handleClose, isSub
 
     return (
         <>
-            <h2 className="h2TitleModal">Supprimer des favoris...</h2>
+            <h2 className="modal-title">Supprimer des favoris...</h2>
 
-            <p>Êtes-vous sûr de vouloir supprimer cette pizza de vos favoris ?</p>
+            <p className="modal-text">Êtes-vous sûr de vouloir supprimer cette pizza de vos favoris ?</p>
 
-            <div className="buttonContainerConfirm">
+            <div className="modal-confirm-container">
 
-                <button className="buttonYes" onClick={() => handleDeleteFavorite(pizzaId)} disabled={isSubmitting}>
+                <button className="modal__confirm-button" onClick={() => handleDeleteFavorite(pizzaId)} disabled={isSubmitting}>
                     {isSubmitting ? "Suppression..." : "Oui"}
                 </button>
                 
-                <button className="buttonNo" onClick={handleClose} disabled={isSubmitting}>
+                <button className="modal__cancel-button" onClick={handleClose} disabled={isSubmitting}>
                     {isSubmitting ? "Non..." : "Non"}
                 </button>
 

@@ -2,17 +2,17 @@ function AdminDeletePizza({ pizzaSelected, handleSubmitDelete, handleClose, isSu
     
     return (
         <>
-            <h2 className="h2TitleModal">Supprimer une pizza...</h2>
-                            
-            <p>Voulez vous vraiment supprimer la Pizza {pizzaSelected.name} ?</p>
+            <h2 className="modal-title">Supprimer une pizza...</h2>
 
-            <div className="buttonContainerConfirm">
+            <p className="modal-text">Voulez vous vraiment supprimer la Pizza {pizzaSelected.name} ?</p>
 
-                <button className="buttonYes" onClick={handleSubmitDelete} disabled={isSubmitting}>
+            <div className="modal-confirm-container">
+
+                <button className="modal__confirm-button" onClick={handleSubmitDelete} disabled={isSubmitting}>
                     {isSubmitting ? "Oui..." : "Oui"}
                 </button>
 
-                <button className="buttonNo" onClick={handleClose} disabled={isSubmitting}>
+                <button className="modal__cancel-button" onClick={handleClose} disabled={isSubmitting}>
                     {isSubmitting ? "Non..." : "Non"}
                 </button>
 

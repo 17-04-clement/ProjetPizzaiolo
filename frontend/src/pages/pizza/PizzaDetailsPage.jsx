@@ -37,7 +37,7 @@ function PizzaDetailsPage() {
                 to={"/pizzas"}
             />
             
-            <main className="pizzaDetailPage">
+            <main className="details-page">
 
                 <PizzaDetails pizza={pizza} />
             

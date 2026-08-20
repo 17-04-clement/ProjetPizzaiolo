@@ -8,14 +8,14 @@ function AdminUpdateRoleUser({ userSelected, selectedRole, setSelectedRole, hand
 
     return (
         <>
-            <h2 className="h2TitleModal">Modifier le rôle de l'utilisateur...</h2>
+            <h2 className="modal-title">Modifier le rôle de l'utilisateur...</h2>
                             
-            <p className="pModal">Voulez vous vraiment modifier le rôle de l'Utilisateur {userSelected.userName} ?</p>
+            <p className="modal-text">Voulez vous vraiment modifier le rôle de l'Utilisateur {userSelected.userName} ?</p>
 
-            <label className="modalRoleLabel" htmlFor="selectRoleUser">Nouveau rôle</label>
+            <label className="modal-label--role" htmlFor="selectRoleUser">Nouveau rôle</label>
             <select
                 id="selectRoleUser"
-                className="selectionSearchFilter"
+                className="filter-select-role"
                 value={selectedRole}
                 onChange={(e) => setSelectedRole(e.target.value)}
             >
@@ -26,13 +26,13 @@ function AdminUpdateRoleUser({ userSelected, selectedRole, setSelectedRole, hand
                 ))}
             </select>
 
-            <div className="buttonContainerConfirm">
+            <div className="modal-confirm-container">
 
-                <button className="buttonYes" onClick={handleSubmitUpdateRole} disabled={isSubmitting}>
+                <button className="modal__confirm-button" onClick={handleSubmitUpdateRole} disabled={isSubmitting}>
                     {isSubmitting ? "Oui..." : "Oui"}
                 </button>
 
-                <button className="buttonNo" onClick={handleClose} disabled={isSubmitting}>
+                <button className="modal__cancel-button" onClick={handleClose} disabled={isSubmitting}>
                     {isSubmitting ? "Non..." : "Non"}
                 </button>
 

@@ -86,7 +86,7 @@ function ServiceFavoritePizza() {
         <>
             <FavoritePizzaUser pizzasFavorite={pizzasFavorite} onDeleteRequest={handleOpenDeleteModal} />
 
-            <Modal isOpen={isOpen} onClose={handleCloseDeleteModal} styleModalContent="modalDeleteContent">
+            <Modal isOpen={isOpen} onClose={handleCloseDeleteModal} styleModalContent="modal-content--delete">
                 <DeleteFavoritePizza
                     pizzaId={selectedPizza?.id}
                     handleDeleteFavorite={handleDeleteFavorite}

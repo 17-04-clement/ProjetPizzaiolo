@@ -4,29 +4,29 @@ function NavBarUserHome() {
 
     return (
         <>
-            <div className="navLinksUserHomeContainer">
+            <div className="buttons-nav-container">
 
-                    <nav>
+                <nav>
+                    
+                    <ul className="list-links">
+
+                        <li className="list-element">
+                            <Link title="Voir les pizzas !" className="link" to="/dashboard/pizzas">🍕 Voir les pizzas 🍕</Link>
+                        </li>
                         
-                        <ul className="navLinksUserHome">
+                        <li className="list-element">
+                            <Link title="Voir mes pizzas créées" className="link" to="/dashboard/pizzas/created">📝 Gérer mes pizzas créées 📝</Link>
+                        </li>
 
-                            <li className="navListUserHome">
-                                <Link title="Voir les pizzas !" className="navLinkUserHome" to="/dashboard/pizzas">🍕 Voir les pizzas 🍕</Link>
-                            </li>
-                            
-                            <li className="navListUserHome">
-                                <Link title="Voir mes pizzas créées" className="navLinkUserHome" to="/dashboard/pizzas/created">📝 Gérer mes pizzas créées 📝</Link>
-                            </li>
+                        <li className="list-element">
+                            <Link title="Voir mes pizzas favorites" className="link" to="/dashboard/pizzas/favorites">⭐ Gérer mes pizzas favorites ⭐</Link>
+                        </li>
 
-                            <li className="navListUserHome">
-                                <Link title="Voir mes pizzas favorites" className="navLinkUserHome" to="/dashboard/pizzas/favorites">⭐ Gérer mes pizzas favorites ⭐</Link>
-                            </li>
+                    </ul>
 
-                        </ul>
+                </nav>
 
-                    </nav>
-
-                </div>
+            </div>
         </>
     );    
 }

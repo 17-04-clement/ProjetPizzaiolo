@@ -5,24 +5,24 @@ function PizzaFavoriteModal({ pizzaSelected, handleAddFavorite, handleClose, isS
 
     return (
         <>
-            <h2 className="h2TitleModal">Ajouter aux favoris...</h2>
+            <h2 className="modal-title">Ajouter aux favoris...</h2>
 
             {!isSuccess ? (
                 <>
-                    <p>Voulez-vous ajouter la pizza {pizzaSelected?.name} à vos favoris ?</p>
+                    <p className="modal-text">Voulez-vous ajouter la pizza {pizzaSelected?.name} à vos favoris ?</p>
 
-                    <div className="buttonContainerConfirm">
-                        <button className="buttonYes" onClick={(event) => handleAddFavorite(pizzaSelected, event)} disabled={isSubmitting}>
+                    <div className="modal-confirm-container">
+                        <button className="modal__confirm-button" onClick={(event) => handleAddFavorite(pizzaSelected, event)} disabled={isSubmitting}>
                             {isSubmitting ? "Oui..." : "Oui"}
                         </button>
 
-                        <button className="buttonNo" onClick={handleClose} disabled={isSubmitting}>
+                        <button className="modal__cancel-button" onClick={handleClose} disabled={isSubmitting}>
                             {isSubmitting ? "Non..." : "Non"}
                         </button>
                     </div>
 
                     {hasError && (
-                        <p className="pModalServerError" style={{ marginTop: '12px' }}>
+                        <p className="modal-server-error" style={{ marginTop: '12px' }}>
                             {status.message}
                         </p>
                     )}
@@ -31,8 +31,8 @@ function PizzaFavoriteModal({ pizzaSelected, handleAddFavorite, handleClose, isS
                 <>
                     <p>✅ Pizza ajoutée à vos favoris avec succès !</p>
 
-                    <div className="buttonContainerConfirm" style={{ justifyContent: 'center', marginTop: '12px' }}>
-                        <button className="buttonYes" onClick={handleClose}>
+                    <div className="modal-confirm-container" style={{ justifyContent: 'center', marginTop: '12px' }}>
+                        <button className="modal__confirm-button" onClick={handleClose}>
                             Fermer
                         </button>
                     </div>

@@ -13,20 +13,20 @@ function PizzaioloAboutSite() {
 
             <main>
 
-                <div className="aboutContainer">
+                <div className="about-container">
 
                     <h2>🍕 Projet Pizzaiolo - Fullstack Web App 🍕</h2>
                     
-                    <p className="pAbout">
+                    <p className="about-text">
                         Ce projet est une application web permettant de consulter, rechercher et gérer des pizzas.
                         Le projet combine un frontend en React (avec Vite) et un backend en en C# (avec ASP.NET Core Web API).
                     </p>
 
-                    <div className="divListAbout">
+                    <div className="collection-about-container">
 
-                        <p className="pAboutList">Le site Pizzaiolo permet de :</p>
+                        <p className="collection-about-text">Le site Pizzaiolo permet de :</p>
                     
-                        <ul className="listAbout">
+                        <ul className="collection-about">
                             <li>👀 Consulter une liste de pizzas</li>
                             <li>🔍 Rechercher et filtrer des pizzas</li>
                             <li>📄 Voir le détail d’une pizza</li>

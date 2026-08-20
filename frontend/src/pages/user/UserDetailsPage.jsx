@@ -22,15 +22,15 @@ function UserDetailsPage() {
                 to={"/dashboard"}
             />
 
-            <main className="pizzaDetailPage">
+            <main className="details-page">
 
                 <UserDetails user={user} />
 
-                <div className="pizzaDetailButtonContainer">
+                <div className="actions-button-container">
 
-                    <Link className="pizzaUpdateProfileButton" to="/dashboard/profile/update">Mettre à jour mes informations</Link>
+                    <Link className="action-button" to="/dashboard/profile/update">Mettre à jour mes informations</Link>
 
-                    <Link className="pizzaUpdateProfileButton" to="/dashboard/profile/update-password">Modifier mon mot de passe</Link>
+                    <Link className="action-button" to="/dashboard/profile/update-password">Modifier mon mot de passe</Link>
 
                 </div>
             

@@ -2,9 +2,9 @@ function MessageSuccess({ message }) {
     
     return (
 
-        <div className="messageSuccess">
+        <div className="information-container">
 
-            <p>{message}</p>
+            <p className="text-information">{message}</p> 
 
         </div>
 

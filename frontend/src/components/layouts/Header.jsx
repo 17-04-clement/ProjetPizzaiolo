@@ -5,11 +5,11 @@ function Header({ children, text, titleLink, to, hidden=true, isHomePage=false }
     return (
         <header>
 
-            <div className="headerContainer">
+            <div className="header-container">
 
                 {hidden &&
 
-                    <Link title={titleLink} className="backToHome" to={to}>
+                    <Link title={titleLink} className="back-arrow" to={to}>
                         
                         {!isHomePage 
                             ? <span className="arrow"></span>
@@ -19,7 +19,7 @@ function Header({ children, text, titleLink, to, hidden=true, isHomePage=false }
                     </Link>
                 }
 
-                <h1 className="headerTitle">Projet Pizzaiolo - {text}</h1>
+                <h1 className="page-title">Projet Pizzaiolo - {text}</h1>
                 
                 {children}
 

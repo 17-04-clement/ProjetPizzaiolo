@@ -28,9 +28,9 @@ function ServiceMainUserHome() {
                 const pizza = await getPizzaOfTheDay();
                 setPizzaDuJour(pizza);
                 setPizzaDuJourError(null);
-            } catch (error) {
+            } catch {
                 setPizzaDuJourError(
-                    error.message || 'Impossible de charger la pizza du jour.'
+                    'Impossible de se connecter au serveur.'
                 );
             } finally {
                 setPizzaDuJourLoading(false);
@@ -48,7 +48,7 @@ function ServiceMainUserHome() {
         loadPizzasFavorite();
     }, [user, loadPizzasFavorite]);
 
-        if (pizzaDuJourLoading && pizzasFavoriteLoading) {
+    if (pizzaDuJourLoading && pizzasFavoriteLoading) {
         return (
             <LoadingOrErrorPage
                 textHeader="Chargement..."
@@ -74,7 +74,7 @@ function ServiceMainUserHome() {
         return (
             <LoadingOrErrorPage
                 textHeader="Pas de pizza"
-                textP="Aucune pizza du jour disponible."
+                textP="Impossible de récupérer la pizza du jour."
             />
         );
     }

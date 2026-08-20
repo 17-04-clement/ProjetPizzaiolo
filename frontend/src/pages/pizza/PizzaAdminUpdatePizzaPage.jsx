@@ -35,7 +35,7 @@ function PizzaAdminUpdatePizzaPage() {
             <Header
                 text="Modifier une pizza"
                 titleLink="Retour à la liste des pizzas"
-                to="/dashboard/pizzas"
+                to="/dashboard/pizzas/manage"
             />
 
             <main>

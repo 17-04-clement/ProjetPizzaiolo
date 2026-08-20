@@ -21,6 +21,17 @@ async function request(url, options = {}, parseJson = true) {
         headers
     });
 
+    if (response.status === 401) {
+        // 1. On vide le stockage local pour que l'app sache qu'on est déconnecté
+        localStorage.removeItem('token');
+        localStorage.removeItem('user'); 
+        
+        // 2. On redirige vers la page de login
+        window.location.href = '/connexion';
+        
+        throw new Error("Session expirée. Veuillez vous reconnecter.");
+    }
+
     if (!response.ok) {
         const errorMessage = parseJson 
             ? await getErrorMessage(response) 

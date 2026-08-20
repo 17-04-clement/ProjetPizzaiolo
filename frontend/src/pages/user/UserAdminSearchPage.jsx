@@ -13,7 +13,7 @@ function UserAdminSearchPage() {
                 to={"/dashboard"}
             />
 
-            <main className="pizzaSearchPage">
+            <main className="collection-page">
 
                 <ServiceAdminSearchUser />
 

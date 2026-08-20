@@ -13,9 +13,9 @@ function UserUpdateInformationsPage() {
                 to={"/dashboard/profile"}
             />
 
-            <main className="pizzaDetailPage">
+            <main className="details-page">
 
-                <div className="pizzaDetailContainer">
+                <div className="details-container">
 
                     <ServiceUpdateInformations />
 

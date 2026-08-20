@@ -31,11 +31,11 @@ function SearchPizza({
 
     const navigate = useNavigate();
 
-    const cellTableClass = (isAdmin || isUserConnected) ? "pizzaSearchTableBodyCellAdmin" : "pizzaSearchTableBodyCell";
+    const cellTableClass = (isAdmin || isUserConnected) ? "table-body-cell-collection" : "table-body-cell-collection--public";
 
     const modalContent = {
 
-        errorServer:(<p className="pModalServerError">Impossible de se connecter au serveur...</p>),
+        errorServer:(<p className="modal-server-error">Impossible de se connecter au serveur...</p>),
         
         deletePizza: (
             <AdminDeletePizza
@@ -59,20 +59,20 @@ function SearchPizza({
 
     return (
         <>
-            <div className="pizzaSearchContainer">
+            <div className="search-filter-container">
 
-                <div className="pizzaSearchInputContainer">
+                <div className="search-container">
 
-                    <input className="pizzaSearchInput" value={search} name="pizzaSearch" type="text" placeholder="Rechercher une pizza..."  onChange={handleSearch} />
+                    <input className="search-input" value={search} name="pizzaSearch" type="text" placeholder="Rechercher une pizza..."  onChange={handleSearch} />
 
                 </div>
 
-                <div className="pizzaSearchGlutenContainer">
+                <div className="filter-container">
 
-                    <label className="pizzaSearchGlutenLabel" htmlFor="glutenFilter">Filtrer par gluten :</label>
+                    <label className="filter-label" htmlFor="glutenFilter">Filtrer par gluten :</label>
                     <select
                         id="glutenFilter"
-                        className="pizzaSearchGlutenSelect"
+                        className="filter-select-options"
                         value={glutenFilter}
                         onChange={(e) => handleGlutenFilterChange(e.target.value)}
                     >
@@ -81,7 +81,7 @@ function SearchPizza({
                         <option value="No">Sans gluten</option>
                     </select>
                     
-                    <button type="button" className="pizzaButton pizzaButtonTable" onClick={handleResetFilters} style={{ marginLeft: '10px' }}>
+                    <button type="button" className="default-button table-default-button" onClick={handleResetFilters} style={{ marginLeft: '10px' }}>
                         Réinitialiser
                     </button>
 
@@ -89,7 +89,7 @@ function SearchPizza({
 
             </div>
 
-            <div className="pizzaSearchTableContainer">
+            <div className="table-container">
 
                 {(isAdmin || isUserConnected) && 
                     <Modal isOpen={isOpen} onClose={handleClose} styleModalContent={styleModalCotent}>
@@ -99,26 +99,26 @@ function SearchPizza({
                     </Modal>
                 }
 
-                <table className="pizzaSearchTable">
+                <table className="table-collection">
 
-                    <thead className="pizzaSearchTableHeader">
+                    <thead className="table-header-collection">
 
                         <tr>
-                            <th className="pizzaSearchTableHeaderCell">Image de la pizza</th>
-                            <th className="pizzaSearchTableHeaderCell">
-                                Nom <button title={getTitleTextSort("FilterName1", "FilterName2")} type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterName1", "FilterName2")}> {getSortIcon("FilterName1", "FilterName2")}</button>
+                            <th className="table-header-cell-collection">Image de la pizza</th>
+                            <th className="table-header-cell-collection">
+                                Nom <button title={getTitleTextSort("FilterName1", "FilterName2")} type="button" className="table-sort-button" onClick={() => toggleSort("FilterName1", "FilterName2")}> {getSortIcon("FilterName1", "FilterName2")}</button>
                             </th>
-                            <th className="pizzaSearchTableHeaderCell">
-                                Prix <button title={getTitleTextSort("FilterPrice1", "FilterPrice2")} type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterPrice1", "FilterPrice2")}> {getSortIcon("FilterPrice1", "FilterPrice2")}</button>
+                            <th className="table-header-cell-collection">
+                                Prix <button title={getTitleTextSort("FilterPrice1", "FilterPrice2")} type="button" className="table-sort-button" onClick={() => toggleSort("FilterPrice1", "FilterPrice2")}> {getSortIcon("FilterPrice1", "FilterPrice2")}</button>
                             </th>
-                            <th className="pizzaSearchTableHeaderCell">Gluten</th>
-                            <th className="pizzaSearchTableHeaderCell">Description</th>
-                            <th className="pizzaSearchTableHeaderCell">Ingrédients</th>
-                            <th className="pizzaSearchTableHeaderCell">
-                                Date <button title={getTitleTextSort("FilterDate1", "FilterDate2")} type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterDate1", "FilterDate2")}> {getSortIcon("FilterDate1", "FilterDate2")}</button>
+                            <th className="table-header-cell-collection">Gluten</th>
+                            <th className="table-header-cell-collection">Description</th>
+                            <th className="table-header-cell-collection">Ingrédients</th>
+                            <th className="table-header-cell-collection">
+                                Date <button title={getTitleTextSort("FilterDate1", "FilterDate2")} type="button" className="table-sort-button" onClick={() => toggleSort("FilterDate1", "FilterDate2")}> {getSortIcon("FilterDate1", "FilterDate2")}</button>
                             </th>
-                            {isAdmin && <th className="pizzaSearchTableHeaderCell">Actions</th>}
-                            {isUserConnected && !isAdmin && <th className="pizzaSearchTableHeaderCell">Mettre la pizza en favori</th>}
+                            {isAdmin && <th className="table-header-cell-collection">Actions</th>}
+                            {isUserConnected && !isAdmin && <th className="table-header-cell-collection">Mettre en favori</th>}
                         </tr>
 
                     </thead>
@@ -127,17 +127,17 @@ function SearchPizza({
 
                         {filteredPizzas.map((pizza) => (
                             
-                            <tr className="pizzaSearchTableBodyRow" key={pizza.id} 
+                            <tr className="table-row-collection" key={pizza.id} 
                                 onClick={() => { 
                                     if(!isAdmin && !isUserConnected) { 
                                         navigate(`/pizzas/${pizza.id}`) 
                                     }
                                 }}
                             >
+                            
                                 <td className={cellTableClass}>{pizza.imageURL && (
                                     <img
-                                        className="pizzaDetailImagePublicHome"
-                                        width="200px"
+                                        className="table-image-collection"
                                         src={pizza.imageURL} 
                                         alt={pizza.name}
                                     />
@@ -151,13 +151,13 @@ function SearchPizza({
                                 {isAdmin && 
                                     <td className={cellTableClass}>
 
-                                        <div className="buttonsTableContainer">
+                                        <div className="table-buttons-container">
 
-                                            <button className='pizzaButton pizzaButtonTable' onClick={() => navigate(`/dashboard/pizzas/${pizza.id}/edit`)}> 
+                                            <button className="default-button table-default-button" onClick={() => navigate(`/dashboard/pizzas/${pizza.id}/edit`)}> 
                                                 ✏️ Modifier la pizza 
                                             </button>
 
-                                            <button className='pizzaButton pizzaButtonTable' onClick={() => handleClick(pizza, "deletePizza", "modalDeleteContent")}>
+                                            <button className="default-button table-default-button" onClick={() => handleClick(pizza, "deletePizza", "modal-content--delete")}>
                                                 ❌ Supprimer la pizza
                                             </button>
 
@@ -167,11 +167,12 @@ function SearchPizza({
                                 }
                                 {isUserConnected && !isAdmin &&
                                     <td className={cellTableClass}>
-                                        <button className='pizzaButton pizzaButtonTable' onClick={() => handleClick(pizza, "addFavoritePizza", "modalAddFavoriteContent")}>
+                                        <button className="default-button table-default-button" onClick={() => handleClick(pizza, "addFavoritePizza", "modal-content--favorite")}>
                                             ⭐ Ajouter aux favoris
                                         </button>
                                     </td>
                                 }
+
                             </tr>
                         ))}
 

@@ -2,13 +2,13 @@ function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleIm
 
     return (
         <>
-            <form onSubmit={handleSubmitUpdate} className="formPizzaUpdateProfile">
+            <form onSubmit={handleSubmitUpdate} className="form-field--pizza">
 
-                <div className="pizzaDetailList">
+                <div className="details-collection">
 
-                    <label className="pizzaDetailLabel" htmlFor="name">Nom de pizza:</label>
+                    <label className="details-label" htmlFor="name">Nom de pizza:</label>
                     <input
-                        className="pizzaDetailValue"
+                        className="details-value"
                         type="text"
                         id='name'
                         name='name'
@@ -20,9 +20,9 @@ function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleIm
                         required
                     />
 
-                    <label className="pizzaDetailLabel" htmlFor="price">Prix de pizza:</label>
+                    <label className="details-label" htmlFor="price">Prix de pizza:</label>
                     <input
-                        className="pizzaDetailValue"
+                        className="details-value"
                         type="number"
                         id='price'
                         name='price'
@@ -35,12 +35,12 @@ function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleIm
                         required
                     />
 
-                    <legend className="pizzaDetailLabel" htmlFor="containsGluten"> Gluten: </legend>
-                    <div className="pizzaDetailValue inputRadio">
+                    <legend className="details-label" htmlFor="containsGluten"> Gluten: </legend>
+                    <div className="details-value radio-container--gluten">
                         <label>
                             Oui
                             <input
-                                className="inputGluten"
+                                className="input-gluten"
                                 type="radio"
                                 name="containsGluten"
                                 value="true"
@@ -52,7 +52,7 @@ function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleIm
                         <label>
                             Non
                             <input
-                                className="inputGluten"
+                                className="input-gluten"
                                 type="radio"
                                 name="containsGluten"
                                 value="false"
@@ -63,9 +63,9 @@ function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleIm
                         </label>
                     </div>
 
-                    <label className="pizzaDetailLabel" htmlFor="description">Description:</label>
+                    <label className="details-label" htmlFor="description">Description:</label>
                     <textarea
-                        className="pizzaDetailValue"
+                        className="details-value"
                         id="description"
                         name="description"
                         maxLength="250"
@@ -76,9 +76,9 @@ function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleIm
                         required
                     />
 
-                    <label className="pizzaDetailLabel" htmlFor="ingredients">Ingredients:</label>
+                    <label className="details-label" htmlFor="ingredients">Ingredients:</label>
                     <input 
-                        className="pizzaDetailValue"
+                        className="details-value"
                         type="text"
                         id="ingredients"
                         name="ingredients"
@@ -89,21 +89,20 @@ function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleIm
                         required
                     />
 
-                    <label className="pizzaDetailLabel" htmlFor="imageURL">Image courante de la pizza: </label>
+                    <label className="details-label" htmlFor="imageURL">Image courante de la pizza: </label>
                     {form.imageURL && (
-                        <span className="pizzaDetailValue">
+                        <span className="details-value">
                             <img 
-                                className="pizzaDetailImage"
-                                width="200px"
+                                className="detail-image"
                                 src={form.imageURL} 
                                 alt={form.name}
                             />
                         </span>
                     )}
 
-                    <label className="pizzaDetailLabel" htmlFor="imageURL"> Mettre à jour l'image :</label>
+                    <label className="details-label" htmlFor="imageURL"> Mettre à jour l'image :</label>
                     <input
-                        className="pizzaDetailValue uploadPizzaImage" 
+                        className="details-value upload__image--pizza" 
                         type="file" 
                         id="imageURL" 
                         name="imageURL"
@@ -113,11 +112,11 @@ function AdminUpdatePizzaForm({ form, handleSubmitUpdate, handleChange, handleIm
 
                 </div>
 
-                <div className="pizzaDetailButtonContainer pizzaDetailButtonContainerError">
+                <div className="actions-button-container actions-error-container">
 
-                    {serverError && <p className="errorMessage errorServerMessage">{serverError}</p>}
+                    {serverError && <p className="errorMessage">{serverError}</p>}
 
-                    <button type="submit" className="pizzaUpdateProfileButton" >Mettre à jour la pizza</button>
+                    <button type="submit" className="action-button" >Mettre à jour la pizza</button>
 
                 </div>
                 

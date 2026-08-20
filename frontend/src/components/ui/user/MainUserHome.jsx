@@ -2,21 +2,21 @@ function MainUserHome({ pizzaDuJour, pizzasFavorite, pizzasFavoriteLoading, pizz
 
     return (
         <>
-            <div className="dashboardUserGrid">
+            <div className="dashboard--user">
                     
-                <div className="PizzaDivGrid">
+                <div className="dashboard-element">
 
-                    <p className="pizzaDetailLabel">La Pizza du jour :</p>
+                    <p className="details-label">La Pizza du jour :</p>
 
-                    <div className="pizzaListContainer">
+                    <div className="dashboard-list-container">
 
-                        <ul className="pizzaList pizzaListToday">
+                        <ul className="dashboard-list list--today-pizza">
 
-                            <li className="pizzaItem">La {pizzaDuJour.name}</li>
+                            <li className="list-item--today-pizza">La {pizzaDuJour.name}</li>
 
-                            <li className="pizzaItem">{pizzaDuJour.description}</li>
+                            <li className="list-item--today-pizza">{pizzaDuJour.description}</li>
 
-                            <li className="pizzaItem"><img className="pizzaDetailImage" src={pizzaDuJour.imageURL} alt={pizzaDuJour.name} /> </li>
+                            <li className="list-item--today-pizza"><img className="detail-image" src={pizzaDuJour.imageURL} alt={pizzaDuJour.name} /> </li>
 
                         </ul>
             
@@ -24,11 +24,11 @@ function MainUserHome({ pizzaDuJour, pizzasFavorite, pizzasFavoriteLoading, pizz
 
                 </div>
 
-                <div className="PizzaDivGrid">
+                <div className="dashboard-element">
 
-                    <p className="pizzaDetailLabel">Vos pizzas créée :</p>
+                    <p className="details-label">Vos pizzas créée :</p>
 
-                    <div className="pizzaListContainer">
+                    <div className="dashboard-list-container">
 
                         <p>Vous n'avez aucune pizza créée de votre part pour l'instant... (en cours de développement)</p>
 
@@ -37,31 +37,31 @@ function MainUserHome({ pizzaDuJour, pizzasFavorite, pizzasFavoriteLoading, pizz
 
                 </div>
 
-                <div className="PizzaDivGrid">
+                <div className="dashboard-element">
 
-                    <p className="pizzaDetailLabel">Vos pizzas favorites :</p>
+                    <p className="details-label">Vos pizzas favorites :</p>
 
-                    <div className="pizzaListContainer">
+                    <div className="dashboard-list-container">
 
                         {pizzasFavoriteLoading ? (
 
-                            <p className="PLoadingOrError">Chargement de vos favoris...</p>
+                            <p className="text-information">Chargement de vos favoris...</p>
 
                         ) : pizzasFavoriteError ? (
 
-                            <p className="PLoadingOrError">{pizzasFavoriteError}</p>
+                            <p className="text-information">{pizzasFavoriteError}</p>
 
                         ) : pizzasFavorite.length > 0 ? (
 
-                            <ul className="pizzaList pizzaListFavorite">
+                            <ul className="dashboard-list list--favorite-pizza">
 
                                 {pizzasFavorite.map((pizza) => (
 
-                                    <li key={pizza.id} className="favoritePizzaItem">
+                                    <li key={pizza.id} className="list-item--favorite-pizza">
 
-                                        <img className="pizzaDetailImage pizzaDetailImageUserHome" src={pizza.imageURL} alt={pizza.name} />
+                                        <img className="detail-image" width="120px" src={pizza.imageURL} alt={pizza.name} />
 
-                                        <p className="pizzaDetailLabel">La {pizza.name}</p>
+                                        <p className="details-label">La {pizza.name}</p>
 
                                     </li>
                                 ))}
@@ -70,7 +70,7 @@ function MainUserHome({ pizzaDuJour, pizzasFavorite, pizzasFavoriteLoading, pizz
 
                         ) : (
 
-                            <p className="PLoadingOrError">Vous n'avez aucune pizza favorite pour le moment. Cherchez-en une ! et ajoutez-la à vos favoris.</p>
+                            <p className="text-information">Vous n'avez aucune pizza favorite pour le moment. Cherchez-en une ! et ajoutez-la à vos favoris.</p>
                         
                         )}
 

@@ -19,18 +19,22 @@ function PizzaAdminManageSearchPizzaPage() {
                 to={"/dashboard"} >
                     
                 {(!pizzasError && !pizzasLoading) &&
-                    <div className="pizzaButtonAddContainer">
 
-                        <Link title={"Ajouter une nouvelle pizza"} className="pizzaButton pizzaButtonAdd" to={"/dashboard/pizzas/new"}> Ajouter une nouvelle pizza </Link>
+                    <div className="button-container--add">
+
+                        <Link title={"Ajouter une nouvelle pizza"} className="default-button default-button--add" to={"/dashboard/pizzas/new"}> Ajouter une nouvelle pizza </Link>
 
                     </div>
                 }
 
             </Header>
 
-            <main className="pizzaSearchPage">
+            <main className="collection-page">
 
-                <ServiceSearchPizza isUserConnected={true} isAdmin={true} />
+                <ServiceSearchPizza 
+                    isUserConnected={true}
+                    isAdmin={true} 
+                />
 
             </main>
 

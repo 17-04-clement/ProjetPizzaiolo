@@ -6,26 +6,28 @@ function FavoritePizzaUser({ pizzasFavorite, onDeleteRequest }) {
         <>
             {favoriteList.length === 0 ? (
 
-                <div className="pizzaSearchNoFavorite">
-                    <p className="PLoadingOrError">Vous n'avez aucune pizza favorite pour le moment. Cherchez-en une ! et ajoutez-la à vos favoris.</p>
+                <div className="nothing-favorite-container">
+
+                    <p className="text-information">Vous n'avez aucune pizza favorite pour le moment. Cherchez-en une ! et ajoutez-la à vos favoris.</p>
+
                 </div>
 
             ) : (
 
-                <div className="pizzaSearchTableContainer">
+                <div className="table-container">
 
-                    <table className="pizzaSearchTable">
+                    <table className="table-collection">
                         
-                        <thead className="pizzaSearchTableHeader">
+                        <thead className="table-header-collection">
 
                             <tr>
-                                <th className="pizzaSearchTableHeaderCell">Image</th>
-                                <th className="pizzaSearchTableHeaderCell">Nom</th>
-                                <th className="pizzaSearchTableHeaderCell">Prix</th>
-                                <th className="pizzaSearchTableHeaderCell">Gluten</th>
-                                <th className="pizzaSearchTableHeaderCell">Description</th>
-                                <th className="pizzaSearchTableHeaderCell">Ingrédients</th>
-                                <th className="pizzaSearchTableHeaderCell">Actions</th>
+                                <th className="table-header-cell-collection">Image</th>
+                                <th className="table-header-cell-collection">Nom</th>
+                                <th className="table-header-cell-collection">Prix</th>
+                                <th className="table-header-cell-collection">Gluten</th>
+                                <th className="table-header-cell-collection">Description</th>
+                                <th className="table-header-cell-collection">Ingrédients</th>
+                                <th className="table-header-cell-collection">Actions</th>
                             </tr>
                             
                         </thead>
@@ -34,24 +36,25 @@ function FavoritePizzaUser({ pizzasFavorite, onDeleteRequest }) {
 
                             {favoriteList.map((pizza) => (
 
-                                <tr className="pizzaSearchTableBodyRow" key={pizza.id}>
-                                    <td className="pizzaSearchTableBodyCellAdmin">
+                                <tr className="table-row-collection" key={pizza.id}>
+
+                                    <td className="table-body-cell-collection">
                                         <img 
-                                            className="pizzaDetailImagePublicHome"
-                                            width="200px" 
+                                            className="table-image-collection"
                                             src={pizza.imageURL} 
                                             alt={pizza.name} />
                                     </td>
-                                    <td className="pizzaSearchTableBodyCellAdmin">{pizza.name}</td>
-                                    <td className="pizzaSearchTableBodyCellAdmin">{pizza.price.toFixed(2)}€</td>
-                                    <td className="pizzaSearchTableBodyCellAdmin">{pizza.containsGluten ? "Oui" : "Non"}</td>
-                                    <td className="pizzaSearchTableBodyCellAdmin">{pizza.description}</td>
-                                    <td className="pizzaSearchTableBodyCellAdmin">{pizza.ingredients}</td>
-                                    <td className="pizzaSearchTableBodyCellAdmin">
-                                        <button className='pizzaButton pizzaButtonTable' onClick={() => onDeleteRequest(pizza)}>
+                                    <td className="table-body-cell-collection">{pizza.name}</td>
+                                    <td className="table-body-cell-collection">{pizza.price.toFixed(2)}€</td>
+                                    <td className="table-body-cell-collection">{pizza.containsGluten ? "Oui" : "Non"}</td>
+                                    <td className="table-body-cell-collection">{pizza.description}</td>
+                                    <td className="table-body-cell-collection">{pizza.ingredients}</td>
+                                    <td className="table-body-cell-collection">
+                                        <button className="default-button table-default-button" onClick={() => onDeleteRequest(pizza)}>
                                             ❌ Supprimer la pizza de mes favoris
                                         </button>
                                     </td>
+
                                 </tr>
                             ))}
 

@@ -13,13 +13,13 @@ function NotFoundPage() {
                 
             <main>
 
-                <div className="PLoadingOrError">
+                <span className="text-information">
 
                     <h1>🍕 404 - Cette route du site du Pizzaiolo n'existe pas ! 🍕</h1>
 
                     <p> On a fouillé dans le four, mais cette page est introuvable. Peut-être qu'elle existera un jour... </p>
 
-                </div>
+                </span>
             
             </main>
 

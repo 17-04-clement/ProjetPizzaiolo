@@ -19,7 +19,7 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
 
     const modalContent = {
         
-        errorServer:(<p className="pModalServerError">Impossible de se connecter au serveur...</p>),
+        errorServer:(<p className="modal-server-error">Impossible de se connecter au serveur...</p>),
 
         updateRole: (
             <AdminUpdateRoleUser
@@ -44,19 +44,20 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
 
     return (
         <>
-            <div className="pizzaSearchContainer">
+            <div className="search-filter-container">
 
-                <div className="pizzaSearchInputContainer">
+                <div className="search-container">
 
-                    <input className="pizzaSearchInput" value={searchUser} name="pizzaSearch" type="text" placeholder="Rechercher un utilisateur..." onChange={handleSearch} />
+                    <input className="search-input" value={searchUser} name="pizzaSearch" type="text" placeholder="Rechercher un utilisateur..." onChange={handleSearch} />
 
                 </div>
 
-                <div className="pizzaSearchFilterContainer">
-                    <label className="pizzaSearchGlutenLabel" htmlFor="genderFilter">Genre :</label>
+                <div className="filter-container">
+
+                    <label className="filter-label" htmlFor="genderFilter">Genre :</label>
                     <select
                         id="genderFilter"
-                        className="pizzaSearchGlutenSelect selectionSearchFilter"
+                        className="filter-select-options"
                         value={genderFilter}
                         onChange={handleGenderFilterChange}
                     >
@@ -67,10 +68,10 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
                         <option value="Inconnu">Inconnu</option>
                     </select>
 
-                    <label className="pizzaSearchGlutenLabel" htmlFor="roleFilter">Rôle :</label>
+                    <label className="filter-label" htmlFor="roleFilter">Rôle :</label>
                     <select
                         id="roleFilter"
-                        className="pizzaSearchGlutenSelect selectionSearchFilter"
+                        className="filter-select-options"
                         value={roleFilter}
                         onChange={handleRoleFilterChange}
                     >
@@ -78,14 +79,14 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
                         <option value="User">User</option>
                         <option value="Admin">Admin</option>
                     </select>
-                    <button type="button" className="pizzaButton pizzaButtonTable" onClick={handleResetFilters} style={{ marginLeft: '10px' }}>
+                    <button type="button" className="default-button table-default-button" onClick={handleResetFilters} style={{ marginLeft: '10px' }}>
                         Réinitialiser
                     </button>
                 </div>
 
             </div>
 
-            <div className="pizzaSearchTableContainer">
+            <div className="table-container">
 
                 <Modal isOpen={isOpen} onClose={handleClose} styleModalContent={styleModalCotent}>
                     
@@ -93,32 +94,32 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
 
                 </Modal>
             
-                <table className="pizzaSearchTable">
+                <table className="table-collection">
 
-                    <thead className="pizzaSearchTableHeader">
+                    <thead className="table-header-collection">
                         <tr>
-                            <th className="pizzaSearchTableHeaderCell">
-                                Nom <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterName1", "FilterName2")}> {getSortIcon("FilterName1", "FilterName2")}</button>
+                            <th className="table-header-cell-collection">
+                                Nom <button type="button" className="table-sort-button" onClick={() => toggleSort("FilterName1", "FilterName2")}> {getSortIcon("FilterName1", "FilterName2")}</button>
                             </th>
-                            <th className="pizzaSearchTableHeaderCell">
-                                Prénom <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterFirstName1", "FilterFirstName2")}> {getSortIcon("FilterFirstName1", "FilterFirstName2")}</button>
+                            <th className="table-header-cell-collection">
+                                Prénom <button type="button" className="table-sort-button" onClick={() => toggleSort("FilterFirstName1", "FilterFirstName2")}> {getSortIcon("FilterFirstName1", "FilterFirstName2")}</button>
                             </th>
-                            <th className="pizzaSearchTableHeaderCell">
-                                Pseudo <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterUserName1", "FilterUserName2")}> {getSortIcon("FilterUserName1", "FilterUserName2")}</button>
+                            <th className="table-header-cell-collection">
+                                Pseudo <button type="button" className="table-sort-button" onClick={() => toggleSort("FilterUserName1", "FilterUserName2")}> {getSortIcon("FilterUserName1", "FilterUserName2")}</button>
                             </th>
-                            <th className="pizzaSearchTableHeaderCell">
-                                Email <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterEmail1", "FilterEmail2")}> {getSortIcon("FilterEmail1", "FilterEmail2")}</button>
+                            <th className="table-header-cell-collection">
+                                Email <button type="button" className="table-sort-button" onClick={() => toggleSort("FilterEmail1", "FilterEmail2")}> {getSortIcon("FilterEmail1", "FilterEmail2")}</button>
                             </th>
-                            <th className="pizzaSearchTableHeaderCell">
-                                Naissance <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterBirthday1", "FilterBirthday2")}> {getSortIcon("FilterBirthday1", "FilterBirthday2")}</button>
+                            <th className="table-header-cell-collection">
+                                Naissance <button type="button" className="table-sort-button" onClick={() => toggleSort("FilterBirthday1", "FilterBirthday2")}> {getSortIcon("FilterBirthday1", "FilterBirthday2")}</button>
                             </th>
-                            <th className="pizzaSearchTableHeaderCell">Téléphone</th>
-                            <th className="pizzaSearchTableHeaderCell">
-                                Code Postal <button type="button" className="pizzaSortHeaderButton" onClick={() => toggleSort("FilterPostalCode1", "FilterPostalCode2")}> {getSortIcon("FilterPostalCode1", "FilterPostalCode2")}</button>
+                            <th className="table-header-cell-collection">Téléphone</th>
+                            <th className="table-header-cell-collection">
+                                Code Postal <button type="button" className="table-sort-button" onClick={() => toggleSort("FilterPostalCode1", "FilterPostalCode2")}> {getSortIcon("FilterPostalCode1", "FilterPostalCode2")}</button>
                             </th>
-                            <th className="pizzaSearchTableHeaderCell">Genre</th>
-                            <th className="pizzaSearchTableHeaderCell">Rôle</th>
-                            <th className="pizzaSearchTableHeaderCell">Actions</th>
+                            <th className="table-header-cell-collection">Genre</th>
+                            <th className="table-header-cell-collection">Rôle</th>
+                            <th className="table-header-cell-collection">Actions</th>
                         </tr>
                     </thead>
 
@@ -126,34 +127,34 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
 
                         {filteredUsers.map((user) => (
 
-                            <tr className="pizzaSearchTableBodyRow" key={user.id}>
+                            <tr className="table-row-collection" key={user.id}>
 
-                                <td className="pizzaSearchTableBodyCellAdmin">{user.lastName}</td>
-                                <td className="pizzaSearchTableBodyCellAdmin">{user.firstName}</td>
-                                <td className="pizzaSearchTableBodyCellAdmin">{user.userName}</td>
-                                <td className="pizzaSearchTableBodyCellAdmin">{user.email}</td>
-                                <td className="pizzaSearchTableBodyCellAdmin">{formatBirthDate(user.birthDate)}</td>
-                                <td className="pizzaSearchTableBodyCellAdmin">{user.phoneNumber}</td>
-                                <td className="pizzaSearchTableBodyCellAdmin">{user.postalCode}</td>
-                                <td className="pizzaSearchTableBodyCellAdmin">{formatGenderFR(user.gender)}</td>
-                                <td className="pizzaSearchTableBodyCellAdmin">{user.role}</td>
-                                <td className="pizzaSearchTableBodyCellAdmin">
+                                <td className="table-body-cell-collection">{user.lastName}</td>
+                                <td className="table-body-cell-collection">{user.firstName}</td>
+                                <td className="table-body-cell-collection">{user.userName}</td>
+                                <td className="table-body-cell-collection">{user.email}</td>
+                                <td className="table-body-cell-collection">{formatBirthDate(user.birthDate)}</td>
+                                <td className="table-body-cell-collection">{user.phoneNumber}</td>
+                                <td className="table-body-cell-collection">{user.postalCode}</td>
+                                <td className="table-body-cell-collection">{formatGenderFR(user.gender)}</td>
+                                <td className="table-body-cell-collection">{user.role}</td>
+                                <td className="table-body-cell-collection">
 
-                                    <div className="buttonsTableContainer">
+                                    <div className="table-buttons-container">
 
-                                        <button title="Modifier le rôle de l'utilisateur" className="pizzaButton pizzaButtonTable" onClick={() => handleClick(user, "updateRole", "modalUpdateRoleContent")}> 
+                                        <button title="Modifier le rôle de l'utilisateur" className="default-button table-default-button" onClick={() => handleClick(user, "updateRole", "modal-content--update-role")}> 
                                             🔑 
                                         </button>
 
-                                        <button title="Supprimer le compte de l'utilisateur" className="pizzaButton pizzaButtonTable" onClick={() => handleClick(user, "deleteUser", "modalDeleteContent")}>
+                                        <button title="Supprimer le compte de l'utilisateur" className="default-button table-default-button" onClick={() => handleClick(user, "deleteUser", "modal-content--delete")}>
                                             ❌ 
                                         </button>
 
                                     </div>
 
                                 </td>
-                            </tr>
 
+                            </tr>
                         ))}
 
                     </tbody>

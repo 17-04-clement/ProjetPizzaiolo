@@ -3,10 +3,16 @@ import Footer from '@/components/layouts/Footer'
 
 function LoadingOrError({ textHeader, textP, asPage = false }) {
 
-    const context = <main> <p className="PLoadingOrError">{textP}</p> </main>;
+    const context = <main> <p className="text-information">{textP}</p> </main>;
 
     if(!asPage) {
-        return context
+        return (
+            <div className="information-container">
+
+                <p className="text-information">{textP}</p> 
+
+            </div>
+        );
     }
 
     return (

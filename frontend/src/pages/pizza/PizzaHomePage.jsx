@@ -18,17 +18,17 @@ function PizzaHomePage() {
                 to={"/about"}
                 isHomePage={true} >
 
-                <div className="buttonsHeader">
+                <div className="account-actions">
 
                     {!user ? (
                         <>
-                            <Link title="Bouton de connexion" className="buttonsConInc" to="/connexion"> Connexion </Link>
-                            <Link title="Bouton d'inscription" className="buttonsConInc" to="/inscription"> Inscription </Link>
+                            <Link title="Bouton de connexion" className="auth-buttons" to="/connexion"> Connexion </Link>
+                            <Link title="Bouton d'inscription" className="auth-buttons" to="/inscription"> Inscription </Link>
                         </>
                     ) : (
                         <>
-                            <Link title="Accéder à mon espace" className="buttonsConInc" to="/dashboard"> Mon espace </Link>
-                            <Link title="Bouton d'inscription" className="buttonsConInc" to="/inscription"> Inscription </Link>
+                            <Link title="Accéder à mon espace" className="auth-buttons" to="/dashboard"> Mon espace </Link>
+                            <Link title="Bouton d'inscription" className="auth-buttons" to="/inscription"> Inscription </Link>
                         </>
                         
                     )}
@@ -41,7 +41,7 @@ function PizzaHomePage() {
 
                 <h1>Bienvenue sur le site du Pizzaiolo !</h1>
 
-                <Link title="Voir les pizzas !" className="myButtonHome" to="/pizzas">🍕 Voir les pizzas maintenant ! 🍕</Link>
+                <Link title="Voir les pizzas !" className="start-pizza-button" to="/pizzas">🍕 Voir les pizzas maintenant ! 🍕</Link>
 
             </main>
                 

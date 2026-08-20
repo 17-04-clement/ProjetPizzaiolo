@@ -2,13 +2,13 @@ function AdminAddPizzaForm({ form, handleSubmitCreate, handleChange, handleImage
 
     return (
         <>
-            <form onSubmit={handleSubmitCreate} className="formPizzaUpdateProfile">
+            <form onSubmit={handleSubmitCreate} className="form-field--pizza">
 
-                <div className="pizzaDetailList">
+                <div className="details-collection">
 
-                    <label className="pizzaDetailLabel" htmlFor="name">Nom de pizza :</label>
+                    <label className="details-label" htmlFor="name">Nom de pizza :</label>
                     <input
-                        className="pizzaDetailValue"
+                        className="details-value"
                         type="text"
                         id="name"
                         name="name"
@@ -20,9 +20,9 @@ function AdminAddPizzaForm({ form, handleSubmitCreate, handleChange, handleImage
                         required
                     />
 
-                    <label className="pizzaDetailLabel" htmlFor="price">Prix de pizza :</label>
+                    <label className="details-label" htmlFor="price">Prix de pizza :</label>
                     <input
-                        className="pizzaDetailValue"
+                        className="details-value"
                         type="number"
                         id="price"
                         name="price"
@@ -35,13 +35,13 @@ function AdminAddPizzaForm({ form, handleSubmitCreate, handleChange, handleImage
                         required
                     />
 
-                    <legend className="pizzaDetailLabel" htmlFor="containsGluten">Contient du Gluten :</legend>
-                    <div className="pizzaDetailValue inputRadio">
+                    <legend className="details-label" htmlFor="containsGluten">Contient du Gluten :</legend>
+                    <div className="details-value radio-container--gluten">
 
                         <label>
                             Oui
                             <input
-                                className="inputGluten"
+                                className="input-gluten"
                                 type="radio"
                                 id="containsGluten"
                                 name="containsGluten"
@@ -55,7 +55,7 @@ function AdminAddPizzaForm({ form, handleSubmitCreate, handleChange, handleImage
                         <label>
                             Non
                             <input
-                                className="inputGluten"
+                                className="input-gluten"
                                 type="radio"
                                 id="containsGluten"
                                 name="containsGluten"
@@ -68,9 +68,9 @@ function AdminAddPizzaForm({ form, handleSubmitCreate, handleChange, handleImage
 
                     </div>
 
-                    <label className="pizzaDetailLabel" htmlFor="description">Description de la pizza :</label>
+                    <label className="details-label" htmlFor="description">Description de la pizza :</label>
                     <textarea
-                        className="pizzaDetailValue"
+                        className="details-value"
                         id="description"
                         name="description"
                         maxLength="250"
@@ -81,9 +81,9 @@ function AdminAddPizzaForm({ form, handleSubmitCreate, handleChange, handleImage
                         required
                     />
 
-                    <label className="pizzaDetailLabel" htmlFor="ingredients">Ingredients de la pizza :</label>
+                    <label className="details-label" htmlFor="ingredients">Ingredients de la pizza :</label>
                     <input
-                        className="pizzaDetailValue"
+                        className="details-value"
                         type="text"
                         id='ingredients'
                         name='ingredients'
@@ -93,9 +93,9 @@ function AdminAddPizzaForm({ form, handleSubmitCreate, handleChange, handleImage
                         onChange={handleChange} required
                     />
 
-                    <label className="pizzaDetailLabel" htmlFor="imageURL">Image de la pizza: </label>
+                    <label className="details-label" htmlFor="imageURL">Image de la pizza: </label>
                     <input 
-                        className="pizzaDetailValue uploadPizzaImage" 
+                        className="details-value upload__image--pizza" 
                         type="file" 
                         id="imageURL" 
                         name="imageURL"
@@ -106,11 +106,11 @@ function AdminAddPizzaForm({ form, handleSubmitCreate, handleChange, handleImage
 
                 </div>
 
-                <div className="pizzaDetailButtonContainer pizzaDetailButtonContainerError">
+                <div className="actions-button-container actions-error-container">
 
-                    {serverError && <p className="errorMessage errorServerMessage">{serverError}</p>}
+                    {serverError && <p className="errorMessage">{serverError}</p>}
 
-                    <button type="submit" className="pizzaUpdateProfileButton">Ajouter la nouvelle pizza !</button>
+                    <button type="submit" className="action-button">Ajouter la nouvelle pizza !</button>
                     
                 </div>
 

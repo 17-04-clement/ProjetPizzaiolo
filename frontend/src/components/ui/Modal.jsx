@@ -6,11 +6,11 @@ function Modal({ isOpen, onClose, children, styleModalContent }){
 
     return (
 
-        <div className="modalOverlay">
+        <div className="modal-overlay-container">
 
             <div className={`modal ${styleModalContent}`} onClick={(e) => e.stopPropagation()}>
 
-                <button className="modalClose" onClick={onClose}>x</button>
+                <button className="modal-close" onClick={onClose}>x</button>
 
                 {children}
 

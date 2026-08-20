@@ -9,13 +9,16 @@ function PizzaSearchPage() {
         <>
             <Header 
                 text="Recherche de pizzas"
-                titleLink={"Retour à l'accueil"}
+                titleLink={"Retour au tableau de bord"}
                 to={"/"}
             />
 
-            <main className="pizzaSearchPage">
+            <main className="collection-page">
 
-                <ServiceSearchPizza isUserConnected={false} isAdmin={false} />
+                <ServiceSearchPizza 
+                    isUserConnected={false}
+                    isAdmin={false} 
+                />
 
             </main>
 

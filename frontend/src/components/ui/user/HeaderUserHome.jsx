@@ -8,20 +8,20 @@ function HeaderUserHome({user, isOpen, setIsOpen, onClickDelete}) {
     
     return (
         <>
-            <div className="buttonsHeader">
+            <div className="account-actions">
                                             
                 <button
-                    className="profileHomeButton"
+                    className="profile-button"
                     onClick={() => setIsOpen(prev => !prev)}
                 >
                     {getInitiales(user.firstName, user.lastName)}
                 </button>
 
                 {isOpen && (
-                    <div className="isOpenDivProfile">
+                    <div className="profile-menu--open">
 
                         <button
-                            className="buttonMenuProfile"
+                            className="menu-button"
                             onClick={() => navigate("/dashboard/profile")}
                         >
                             Accéder à mes informations
@@ -29,7 +29,7 @@ function HeaderUserHome({user, isOpen, setIsOpen, onClickDelete}) {
 
                         {user.role === "Admin" && (
                             <button
-                                className="buttonMenuProfile"
+                                className="menu-button"
                                 onClick={() => navigate("/dashboard/users")}
                             >
                                 Gérer les utilisateurs
@@ -38,7 +38,7 @@ function HeaderUserHome({user, isOpen, setIsOpen, onClickDelete}) {
 
                         {user.role === "Admin" && (
                             <button
-                                className="buttonMenuProfile"
+                                className="menu-button"
                                 onClick={() => navigate("/dashboard/pizzas/manage")}
                             >
                                 Gérer les pizzas
@@ -46,7 +46,7 @@ function HeaderUserHome({user, isOpen, setIsOpen, onClickDelete}) {
                         )}
 
                         <button
-                            className="buttonMenuProfile"
+                            className="menu-button"
                             onClick={onClickDelete}
                         >
                             Déconnexion

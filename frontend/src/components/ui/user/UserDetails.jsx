@@ -4,33 +4,33 @@ function UserDetails({ user }){
 
     return (
         <>
-            <div className="pizzaDetailContainer">
+            <div className="details-container">
             
-                <dl className="pizzaDetailList">
+                <dl className="details-collection">
 
-                    <dt className="pizzaDetailLabel">Nom :</dt>
-                    <dd className="pizzaDetailValue">{user.lastName || "-"}</dd>
+                    <dt className="details-label">Nom :</dt>
+                    <dd className="details-value">{user.lastName || "-"}</dd>
 
-                    <dt className="pizzaDetailLabel">Prénom :</dt>
-                    <dd className="pizzaDetailValue">{user.firstName || "-"}</dd>
+                    <dt className="details-label">Prénom :</dt>
+                    <dd className="details-value">{user.firstName || "-"}</dd>
 
-                    <dt className="pizzaDetailLabel">Pseudo :</dt>
-                    <dd className="pizzaDetailValue">{user.userName || "-"}</dd>
+                    <dt className="details-label">Pseudo :</dt>
+                    <dd className="details-value">{user.userName || "-"}</dd>
 
-                    <dt className="pizzaDetailLabel">Email :</dt>
-                    <dd className="pizzaDetailValue">{user.email || "-"}</dd>
+                    <dt className="details-label">Email :</dt>
+                    <dd className="details-value">{user.email || "-"}</dd>
 
-                    <dt className="pizzaDetailLabel">Date de naissance :</dt>
-                    <dd className="pizzaDetailValue">{formatBirthDate(user.birthDate) || "-"}</dd>
+                    <dt className="details-label">Date de naissance :</dt>
+                    <dd className="details-value">{formatBirthDate(user.birthDate) || "-"}</dd>
 
-                    <dt className="pizzaDetailLabel">Sexe :</dt>
-                    <dd className="pizzaDetailValue">{formatGenderFR(user.gender) || "-"}</dd>
+                    <dt className="details-label">Sexe :</dt>
+                    <dd className="details-value">{formatGenderFR(user.gender) || "-"}</dd>
 
-                    <dt className="pizzaDetailLabel">Téléphone :</dt>
-                    <dd className="pizzaDetailValue">{user.phoneNumber || "-"}</dd>
+                    <dt className="details-label">Téléphone :</dt>
+                    <dd className="details-value">{user.phoneNumber || "-"}</dd>
 
-                    <dt className="pizzaDetailLabel">Code postale :</dt>
-                    <dd className="pizzaDetailValue">{user.postalCode || "-"}</dd>
+                    <dt className="details-label">Code postale :</dt>
+                    <dd className="details-value">{user.postalCode || "-"}</dd>
 
                 </dl>
 

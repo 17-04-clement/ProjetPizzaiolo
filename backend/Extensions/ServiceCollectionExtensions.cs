@@ -32,6 +32,9 @@ public static class ServiceCollectionExtensions
         services.AddDbContext<FavoriteDbContext>(options =>
             options.UseMySQL(connectionString!, b => b.EnableRetryOnFailure()));
 
+        services.AddDbContext<CustomPizzaDbContext>(options =>
+            options.UseMySQL(connectionString!, b => b.EnableRetryOnFailure()));
+
         return services;
     }
 
@@ -76,12 +79,14 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IRepository<Pizza>, PizzaRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IFavoriteRepository, FavoriteRepository>();
+        services.AddScoped<ICustomPizzaRepository, CustomPizzaRepository>();
 
         // Services métier
         services.AddScoped<IPizzaService, PizzaService>();
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IImageService, ImageService>();
         services.AddScoped<IFavoriteService, FavoriteService>();
+        services.AddScoped<ICustomPizzaService, CustomPizzaService>();
 
         // Security
         services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();

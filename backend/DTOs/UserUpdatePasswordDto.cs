@@ -1,6 +1,6 @@
 ﻿/*
  * ProjetPizzaiolo - DTOs/ChangePasswordDto.cs
- * Rôle : DTO utilisé pour la modification d'un mot de passe utilisateur
+ * Rôle : DTO de lecture exposé par l'API pour la modification d'un mot de passe utilisateur
  */
 
 using System.ComponentModel.DataAnnotations;

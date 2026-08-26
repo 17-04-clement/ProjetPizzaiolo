@@ -1,6 +1,6 @@
 ﻿/*
  * ProjetPizzaiolo - DTOs/UserUdpateDto.cs
- * Rôle : DTO de lecture exposé par l'API pour représenter un utilisateur.
+ * Rôle : DTO de lecture exposé par l'API pour la modification des informations (hors mot de passe) d'un utilisateur.
  */
 
 using ProjetPizzaiolo.Enums;

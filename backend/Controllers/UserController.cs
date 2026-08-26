@@ -27,6 +27,7 @@ public class UserController(IUserService userService) : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var users = await _userService.GetAll();
+
         return Ok(ApiResponse<IEnumerable<UserReadDto>>.CreateSuccess(users));
     }
 

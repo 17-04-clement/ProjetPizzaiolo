@@ -155,12 +155,14 @@ ProjetPizzaiolo/
 │
 ├── backend/
 │   ├── Context/                              # Le DBContext (fichier pour la BDD)
+│   │   ├── CustomPizzaDbContext.cs
 │   │   ├── FavoriteDbContext.cs
 │   │   ├── PizzaDbContext.cs
 │   │   └── UserDbContext.cs
 │   ├── Controllers/                          # Fichiers Controllers (routes des pizzas...)
-│   │   ├── FavoriteController.cs
 │   │   ├── AuthController.cs
+│   │   ├── CustomPizzaController
+│   │   ├── FavoriteController.cs
 │   │   ├── PizzaController.cs
 │   │   ├── UploadController.cs
 │   │   └── UserController.cs
@@ -169,6 +171,8 @@ ProjetPizzaiolo/
 │   │   │   └── ApiResponse.cs
 │   │   ├── Results/
 │   │   │   └── Result.cs
+│   │   ├── CustomPizzaCreateDto.cs
+│   │   ├── CustomPizzaReadDto.cs
 │   │   ├── PizzaCreateDto.cs
 │   │   ├── PizzaReadDto.cs
 │   │   ├── UserCreateDto.cs
@@ -185,23 +189,29 @@ ProjetPizzaiolo/
 │   ├── Middlewares/                          # Fichiers des Middlewares
 │   │   └── ExceptionMiddleware.cs
 │   ├── Migrations/                           # Fichiers des Migrations (fichier auto-générer)
+│   │   ├── CustomPizzaDb/...
 │   │   ├── FavoriteDb/...
 │   │   ├── PizzaDb/...                    
 │   │   └── UserDb/...       
 │   ├── Models/                               # Fichiers des Models
+│   │   ├── CustomPizza.cs
 │   │   ├── Favorite.cs
 │   │   ├── Pizzas.cs
 │   │   └── User.cs                          
 │   ├── Repository/                           # Fichiers Repository
+│   │   ├── CustomPizzaRepository.cs
 │   │   ├── FavoriteRepository.cs
+│   │   ├── ICustomPizzaRepository
 │   │   ├── IFavoriteRepository.cs
 │   │   ├── IRepository.cs
 │   │   ├── IUserRepository.cs
 │   │   ├── PizzaRepository.cs
 │   │   └── UserRepository.cs
 │   ├── Services/                             # Fichiers Services
-│   │   └── FavoriteService.cs
-│   │   └── IFavoriteService.cs
+│   │   ├── CustomPizzaService
+│   │   ├── FavoriteService.cs
+│   │   ├── ICustomPizzaService.cs
+│   │   ├── IFavoriteService.cs
 │   │   ├── IImageService.cs
 │   │   ├── ImageService.cs
 │   │   ├── IPizzaService.cs

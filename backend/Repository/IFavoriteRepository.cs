@@ -10,7 +10,10 @@ namespace ProjetPizzaiolo.Repository;
 public interface IFavoriteRepository
 {
     Task<Favorite?> GetByUserIdAndPizzaId(int userId, int pizzaId);
+
     Task<IEnumerable<Favorite>> GetAll(int userId);
+
     Task Add(Favorite favorite);
+
     Task Delete(Favorite favorite);
 }

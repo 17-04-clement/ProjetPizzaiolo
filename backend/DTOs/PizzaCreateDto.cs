@@ -1,6 +1,6 @@
 ﻿/*
  * ProjetPizzaiolo - DTOs/PizzaCreateDto.cs
- * Rôle : DTO utilisé pour la création et la mise à jour d'une pizza.
+ * Rôle : DTO de lecture exposé par l'API pour la création et la mise à jour d'une pizza.
  */
 
 using System.ComponentModel.DataAnnotations;

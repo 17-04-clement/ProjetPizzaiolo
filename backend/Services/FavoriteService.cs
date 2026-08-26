@@ -25,6 +25,7 @@ public class FavoriteService(IFavoriteRepository repo, IRepository<Pizza> pizzaR
         foreach (var favorite in allFavorites)
         {
             var pizza = await _pizzaRepo.Get(favorite.PizzaId);
+
             if (pizza != null)
             {
                 favoritePizzas.Add(new PizzaReadDto

@@ -1,6 +1,6 @@
 ﻿/*
  * ProjetPizzaiolo - DTOs/UserCreateDto.cs
- * Rôle : DTO utilisé pour la création et la mise à jour d'un utilisateur.
+ * Rôle : DTO de lecture exposé par l'API pour la création d'un utilisateur.
  */
 
 using ProjetPizzaiolo.Enums;

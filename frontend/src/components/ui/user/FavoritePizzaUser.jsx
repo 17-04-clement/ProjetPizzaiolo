@@ -42,7 +42,8 @@ function FavoritePizzaUser({ pizzasFavorite, onDeleteRequest }) {
                                         <img 
                                             className="table-image-collection"
                                             src={pizza.imageURL} 
-                                            alt={pizza.name} />
+                                            alt={pizza.name}
+                                        />
                                     </td>
                                     <td className="table-body-cell-collection">{pizza.name}</td>
                                     <td className="table-body-cell-collection">{pizza.price.toFixed(2)}€</td>

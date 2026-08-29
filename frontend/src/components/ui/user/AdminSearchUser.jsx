@@ -4,7 +4,28 @@ import AdminUpdateRoleUser from './AdminUpdateRoleUser';
 
 import { formatBirthDate, formatGenderFR } from '@/utils/helpers';
 
-function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSortChange, handleSearch, genderFilter, roleFilter, handleGenderFilterChange, handleRoleFilterChange, handleResetFilters, isOpen, actionModal, handleClose, styleModalCotent, userSelected, selectedRole, setSelectedRole, handleSubmitDelete, handleSubmitUpdateRole, handleClick, isSubmitting }) {
+function AdminSearchUser({ 
+    filteredUsers,
+    searchUser,
+    sortUserOption,
+    handleSortChange,
+    handleSearch,
+    genderFilter,
+    roleFilter,
+    handleGenderFilterChange,
+    handleRoleFilterChange,
+    handleResetFilters,
+    isOpen,
+    actionModal,
+    handleClose,
+    styleModalCotent,
+    userSelected,
+    selectedRole,
+    setSelectedRole,
+    handleSubmitDelete,
+    handleSubmitUpdateRole,
+    handleClick, 
+    isSubmitting }) {
 
     const toggleSort = (ascOption, descOption) => {
         const value = sortUserOption === ascOption ? descOption : ascOption;
@@ -79,7 +100,7 @@ function AdminSearchUser({ filteredUsers, searchUser, sortUserOption, handleSort
                         <option value="User">User</option>
                         <option value="Admin">Admin</option>
                     </select>
-                    <button type="button" className="default-button table-default-button" onClick={handleResetFilters} style={{ marginLeft: '10px' }}>
+                    <button type="button" className="default-button table-default-button" onClick={handleResetFilters} style={{ width: 'auto', marginLeft: '10px' }}>
                         Réinitialiser
                     </button>
                 </div>

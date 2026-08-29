@@ -51,7 +51,6 @@ export function useFavoritePizzaManagement(token, user) {
         pizzasFavorite,
         pizzasFavoriteLoading,
         pizzasFavoriteError,
-        setPizzasFavorite,
         loadPizzasFavorite
     };
 }

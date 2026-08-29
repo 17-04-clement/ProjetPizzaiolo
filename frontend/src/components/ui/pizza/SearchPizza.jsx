@@ -26,8 +26,7 @@ function SearchPizza({
     toggleSort,
     getSortIcon,
     getTitleTextSort,
-    formatDate
-}) {
+    formatDate }) {
 
     const navigate = useNavigate();
 
@@ -63,7 +62,7 @@ function SearchPizza({
 
                 <div className="search-container">
 
-                    <input className="search-input" value={search} name="pizzaSearch" type="text" placeholder="Rechercher une pizza..."  onChange={handleSearch} />
+                    <input className="search-input" value={search} name="pizzaSearch" type="text" placeholder="Rechercher une pizza..." onChange={handleSearch} />
 
                 </div>
 
@@ -81,7 +80,7 @@ function SearchPizza({
                         <option value="No">Sans gluten</option>
                     </select>
                     
-                    <button type="button" className="default-button table-default-button" onClick={handleResetFilters} style={{ marginLeft: '10px' }}>
+                    <button type="button" className="default-button table-default-button" onClick={handleResetFilters} style={{ width: 'auto', marginLeft: '10px' }}>
                         Réinitialiser
                     </button>
 
@@ -167,9 +166,11 @@ function SearchPizza({
                                 }
                                 {isUserConnected && !isAdmin &&
                                     <td className={cellTableClass}>
+
                                         <button className="default-button table-default-button" onClick={() => handleClick(pizza, "addFavoritePizza", "modal-content--favorite")}>
                                             ⭐ Ajouter aux favoris
                                         </button>
+                                        
                                     </td>
                                 }
 

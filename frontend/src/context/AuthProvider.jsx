@@ -5,6 +5,7 @@ import { useAuthSession } from '@/hooks/useAuthSession';
 import { useUserManagement } from '@/hooks/useUserManagement';
 import { usePizzaManagement } from '@/hooks/usePizzaManagement';
 import { useFavoritePizzaManagement } from '@/hooks/useFavoritePizzaManagement';
+import { useCustomPizzaManagement } from '@/hooks/useCustomPizzaManagement';
 
 export function AuthProvider({ children }) {
 
@@ -62,6 +63,14 @@ export function AuthProvider({ children }) {
         loadPizzasFavorite,
     } = useFavoritePizzaManagement(token, user);
 
+    const {
+        customPizzas,
+        customPizzasLoading,
+        customPizzasError,
+        loadCustomPizzas,
+        loadAllCustomPizzasUsers
+    } = useCustomPizzaManagement(token, user);
+
     const hasInitializedRef = useRef(false);
 
     useEffect(() => {
@@ -115,6 +124,19 @@ export function AuthProvider({ children }) {
 
         loadPizzasFavorite();
     }, [loading, token, user, loadPizzasFavorite]);
+
+    useEffect(() => {
+        if (loading) {
+            return;
+        }
+
+        if(!token || !user) {
+            return;
+        }
+
+        loadCustomPizzas();
+        loadAllCustomPizzasUsers();
+    }, [loading, token, user, loadCustomPizzas, loadAllCustomPizzasUsers]);
 
     const loginWithContext = async (userData, authToken) => {
         try {
@@ -205,6 +227,13 @@ export function AuthProvider({ children }) {
             pizzasFavoriteError,
             pizzasFavoriteLoading,
             loadPizzasFavorite,
+
+            // useCustomPizzaManagement
+            customPizzas,
+            customPizzasError,
+            customPizzasLoading,
+            loadCustomPizzas,
+            loadAllCustomPizzasUsers
         }}>
             {children}
         </AuthContext.Provider>

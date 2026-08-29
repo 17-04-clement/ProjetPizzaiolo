@@ -12,10 +12,11 @@ Le projet repose sur un frontend moderne développé avec **React + Vite** et un
 - 👀 Consulter une liste de pizzas
 - 🔍 Rechercher et filtrer des pizzas
 - 📄 Voir le détail d’une pizza
-- ➕ Ajouter / modifier / supprimer des pizzas pour l'admin seulement (CRUD via API)
-- 👦 Se créer un compte et consulter la liste des pizzas, mettre en favoris ces pizzas, ...
+- ➕ Ajouter / modifier / supprimer des pizzas connus dans le monde (pour l'admin seulement (CRUD via API))
+- 👦 Se créer un compte et consulter la liste des pizzas, mettre en favoris ces pizzas, gestion de son profil utilisateur.
 - 🔐 Authentification utilisateur
-- ❤️ (future) Système de favoris
+- ❤️ Gestion de ces favoris
+- 🍕 Créer ces propres pizzas quand on est connecté
 
 ---
 
@@ -58,6 +59,7 @@ ProjetPizzaiolo/
 │   ├── public/                                 # Fichiers statiques
 │   ├── src/          
 │   │   ├── api/                                # Fichier connexion et demande de requête du backend
+│   │   │   ├── CustomPizzaApi.js
 │   │   │   ├── FavoritePizzaApi.js
 │   │   │   ├── PizzaApi.js
 │   │   │   └── UserApi.js
@@ -67,17 +69,22 @@ ProjetPizzaiolo/
 │   │   │   │   └── Header.jsx
 │   │   │   ├── ui/
 │   │   │   │   ├── pizza/
+│   │   │   │   │   ├── AddPizzaCustomForm.jsx
 │   │   │   │   │   ├── AdminAddPizzaForm.jsx
 │   │   │   │   │   ├── AdminDeletePizza.jsx
 │   │   │   │   │   ├── AdminUpdatePizzaForm.jsx
+│   │   │   │   │   ├── DeleteCustomPizza.jsx
 │   │   │   │   │   ├── DeleteFavoritePizza.jsx
 │   │   │   │   │   ├── PizzaDetails.jsx
 │   │   │   │   │   ├── PizzaFavoriteModal.jsx
-│   │   │   │   │   └── SearchPizza.jsx
+│   │   │   │   │   ├── SearchPizza.jsx
+│   │   │   │   │   └── UpdatePizzaCustomForm.jsx
 │   │   │   │   ├── user/
 │   │   │   │   │   ├── AdminDeleteUser.jsx
 │   │   │   │   │   ├── AdminSearchUser.jsx
 │   │   │   │   │   ├── AdminUpdateRoleUser.jsx
+│   │   │   │   │   ├── CustomPizzaAllUsers.jsx
+│   │   │   │   │   ├── CustomPizzaUser.jsx
 │   │   │   │   │   ├── FavoritePizzaUser.jsx
 │   │   │   │   │   ├── HeaderUserHome.jsx
 │   │   │   │   │   ├── LoginUserForm.jsx
@@ -94,11 +101,15 @@ ProjetPizzaiolo/
 │   │   │   └── AuthProvider.jsx
 │   │   ├── features/                           # Logique des pages
 │   │   │   ├── pizza/
+│   │   │   │   ├── ServiceAddCustomPizza.jsx
 │   │   │   │   ├── ServiceAdminAddForm.jsx
 │   │   │   │   ├── ServiceAdminUpdateForm.jsx
-│   │   │   │   └── ServiceSearchPizza.jsx
+│   │   │   │   ├── ServiceSearchPizza.jsx
+│   │   │   │   └── ServiceUpdateCustomPizza.jsx
 │   │   │   ├── user/
 │   │   │   │   ├── ServiceAdminSearchUser.jsx
+│   │   │   │   ├── ServiceAllCustomPizzaUsers.jsx
+│   │   │   │   ├── ServiceCustomPizza.jsx
 │   │   │   │   ├── ServiceFavoritePizza.jsx
 │   │   │   │   ├── ServiceHeaderUserHome.jsx
 │   │   │   │   ├── ServiceLogin.jsx
@@ -109,6 +120,7 @@ ProjetPizzaiolo/
 │   │   ├── hooks/                              # Custom hooks
 │   │   │   ├── useAuth.js
 │   │   │   ├── useAuthSession.js
+│   │   │   ├── useCustomPizzaManagement.js
 │   │   │   ├── useFavoritePizzaManagement.js
 │   │   │   ├── usePizzaFilter.js
 │   │   │   ├── usePizzaManagment.js
@@ -122,6 +134,7 @@ ProjetPizzaiolo/
 │   │   │   │   ├── LoadingOrErrorPage.jsx
 │   │   │   │   └── NotFoundPage.jsx
 │   │   │   ├── pizza/
+│   │   │   │   ├── PizzaAddCustomPage.jsx
 │   │   │   │   ├── PizzaAdminAddPizzaPage.jsx
 │   │   │   │   ├── PizzaAdminManageSearchPage.jsx
 │   │   │   │   ├── PizzaAdminManagePizzaPage.jsx
@@ -129,10 +142,12 @@ ProjetPizzaiolo/
 │   │   │   │   ├── PizzaDetailsPage.jsx
 │   │   │   │   ├── PizzaHomePage.jsx
 │   │   │   │   ├── PizzaSearchPage.jsx
+│   │   │   │   ├── PizzaUpdateCustomPage.jsx
 │   │   │   │   └── PizzaUserSearchPage.jsx
 │   │   │   ├── user/
 │   │   │   │   ├── UserAdminSearchPage.jsx
 │   │   │   │   ├── UserCreatedPizzaPage.jsx
+│   │   │   │   ├── UserCustomPizzasListPage.jsx
 │   │   │   │   ├── UserDetailsPage.jsx
 │   │   │   │   ├── UserFavoritePizzaPage.jsx
 │   │   │   │   ├── UserHomePage.jsx
@@ -283,6 +298,7 @@ Frontend :
 - [x] Recherche + filtres
 - [x] Custom hook (usePizzaFilter)
 - [x] Intégration API backend
+- [x] Création de pizzas
 - [ ] Tests unitaires
 
 Backend :
@@ -297,9 +313,7 @@ Backend :
 
 ## 📝 Fonctionnalités Prévues
 
-- ❤️ Système de favoris
-- 🧾 Gestion de profil utilisateur
-- 🍕 Création de pizzas personnalisées
+- Aucune (pour l'instant...)
 
 ## 📌 Objectif du projet
 

@@ -7,6 +7,8 @@ import PizzaAdminManageSearchPage from '@/pages/pizza/PizzaAdminManageSearchPage
 import PizzaAdminAddPizzaPage from '@/pages/pizza/PizzaAdminAddPizzaPage.jsx';
 import PizzaAdminUpdatePizzaPage from '@/pages/pizza/PizzaAdminUpdatePizzaPage.jsx';
 import PizzaUserSearchPage from '@/pages/pizza/PizzaUserSearchPage.jsx';
+import PizzaAddCustomPage from '@/pages/pizza/PizzaAddCustomPage.jsx'
+import PizzaUpdateCustomPage from '@/pages/pizza/PizzaUpdateCustomPage';
 
 import UserSignUpPage from '@/pages/auth/UserSignUpPage.jsx';
 import UserLoginPage from '@/pages/auth/UserLoginPage.jsx';
@@ -17,6 +19,7 @@ import UserUpdateInformationsPage from '@/pages/user/UserUpdateInformationsPage.
 import UserUpdatePasswordPage from '@/pages/user/UserUpdatePasswordPage.jsx';
 import UserFavoritePizzaPage from '@/pages/user/UserFavoritePizzaPage.jsx';
 import UserCreatedPizzaPage from '@/pages/user/UserCreatedPizzaPage.jsx';
+import UserCustomPizzasListPage from '@/pages/user/UserCustomPizzasListPage.jsx'
 
 import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage.jsx';
 import NotFoundPage from '@/pages/load-error/NotFoundPage.jsx';
@@ -94,7 +97,9 @@ function AppRouter() {
                 <Route path="/dashboard/profile/update" element={<UserUpdateInformationsPage />} />
                 <Route path="/dashboard/profile/update-password" element={<UserUpdatePasswordPage />} />
                 <Route path="/dashboard/pizzas/favorites" element={<UserFavoritePizzaPage />} />
-                <Route path="/dashboard/pizzas/created" element={<UserCreatedPizzaPage />} />
+                <Route path="/dashboard/pizzas/custom" element={<UserCreatedPizzaPage />} />
+                <Route path="/dashboard/pizzas/custom/new" element={<PizzaAddCustomPage />}/>
+                <Route path="/dashboard/pizzas/custom/:id/edit" element={<PizzaUpdateCustomPage />} />
                 <Route path="/dashboard/pizzas" element={<PizzaUserSearchPage />} />
             </Route>
 
@@ -103,6 +108,7 @@ function AppRouter() {
                 <Route path="/dashboard/pizzas/manage" element={<PizzaAdminManageSearchPage />} />
                 <Route path="/dashboard/pizzas/new" element={<PizzaAdminAddPizzaPage />} />
                 <Route path="/dashboard/pizzas/:id/edit" element={<PizzaAdminUpdatePizzaPage />} />
+                <Route path="/dashboard/users/custom-pizzas" element={<UserCustomPizzasListPage />}/>
             </Route>
 
             <Route path="/about" element={<PizzaioloAboutSite />} />

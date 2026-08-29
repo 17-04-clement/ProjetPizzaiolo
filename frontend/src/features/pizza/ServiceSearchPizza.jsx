@@ -5,8 +5,11 @@ import SearchPizza from '@/components/ui/pizza/SearchPizza';
 import LoadingOrErrorPage from '@/pages/load-error/LoadingOrErrorPage';
 
 import { useAuth } from '@/hooks/useAuth';
+
 import { deletePizza } from '@/api/PizzaApi';
 import { addFavoritePizza } from '@/api/FavoritePizzaApi';
+
+import { formatDate } from '@/utils/helpers';
 
 function ServiceSearchPizza({ isAdmin, isUserConnected }) {
 
@@ -177,12 +180,6 @@ function ServiceSearchPizza({ isAdmin, isUserConnected }) {
         if (sortOption === ascOption) return "Trié par ordre croissant";
         if (sortOption === descOption) return "Trié par ordre décroissant";
         return "Trié par défaut";
-    };
-
-    const formatDate = (value) => {
-        if (!value) return "";
-        const date = new Date(value);
-        return isNaN(date.getTime()) ? "" : date.toLocaleDateString('fr-FR');
     };
     
     if(isAdmin){

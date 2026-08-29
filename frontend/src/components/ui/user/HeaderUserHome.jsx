@@ -39,6 +39,15 @@ function HeaderUserHome({user, isOpen, setIsOpen, onClickDelete}) {
                         {user.role === "Admin" && (
                             <button
                                 className="menu-button"
+                                onClick={() => navigate("/dashboard/users/custom-pizzas")}
+                            >
+                                Voir les pizzas des utilisateurs
+                            </button>
+                        )}
+
+                        {user.role === "Admin" && (
+                            <button
+                                className="menu-button"
                                 onClick={() => navigate("/dashboard/pizzas/manage")}
                             >
                                 Gérer les pizzas

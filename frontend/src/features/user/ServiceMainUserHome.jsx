@@ -16,6 +16,10 @@ function ServiceMainUserHome() {
         pizzasFavoriteError,
         pizzasFavoriteLoading,
         loadPizzasFavorite,
+        customPizzas,
+        customPizzasLoading,
+        customPizzasError,
+        loadCustomPizzas
     } = useAuth();
 
     const [pizzaDuJour, setPizzaDuJour] = useState(null);
@@ -48,7 +52,15 @@ function ServiceMainUserHome() {
         loadPizzasFavorite();
     }, [user, loadPizzasFavorite]);
 
-    if (pizzaDuJourLoading && pizzasFavoriteLoading) {
+    useEffect(() => {
+        if (!user) {
+            return;
+        }
+
+        loadCustomPizzas();
+    }, [user, loadCustomPizzas]);
+
+    if (pizzaDuJourLoading && pizzasFavoriteLoading && customPizzasLoading) {
         return (
             <LoadingOrErrorPage
                 textHeader="Chargement..."
@@ -61,7 +73,7 @@ function ServiceMainUserHome() {
         return null;
     }
 
-    if (pizzaDuJourError && pizzasFavoriteError) {
+    if (pizzaDuJourError && pizzasFavoriteError && customPizzasError) {
         return (
             <LoadingOrErrorPage
                 textHeader="Erreur"
@@ -86,6 +98,9 @@ function ServiceMainUserHome() {
                 pizzasFavorite={pizzasFavorite}
                 pizzasFavoriteLoading={pizzasFavoriteLoading}
                 pizzasFavoriteError={pizzasFavoriteError}
+                customPizzas={customPizzas}
+                customPizzasLoading={customPizzasLoading}
+                customPizzasError={customPizzasError}
             /> 
         </>
     );

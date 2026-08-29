@@ -15,11 +15,11 @@ function NavBarUserHome() {
                         </li>
                         
                         <li className="list-element">
-                            <Link title="Voir mes pizzas créées" className="link" to="/dashboard/pizzas/created">📝 Gérer mes pizzas créées 📝</Link>
+                            <Link title="Voir mes pizzas créées" className="link" to="/dashboard/pizzas/custom">📝 Voir et gérer mes pizzas créées 📝</Link>
                         </li>
 
                         <li className="list-element">
-                            <Link title="Voir mes pizzas favorites" className="link" to="/dashboard/pizzas/favorites">⭐ Gérer mes pizzas favorites ⭐</Link>
+                            <Link title="Voir mes pizzas favorites" className="link" to="/dashboard/pizzas/favorites">⭐ Voir et gérer mes pizzas favorites ⭐</Link>
                         </li>
 
                     </ul>

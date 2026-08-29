@@ -59,3 +59,12 @@ export function formatPhoneNumberInput(phoneNumberValue) {
 
     return cleanedNumber;
 }
+
+// Fonction d'affichage d'un format de Date
+export const formatDate = (value) => {
+    if (!value) return "";
+
+    const date = new Date(value);
+    
+    return isNaN(date.getTime()) ? "" : date.toLocaleDateString('fr-FR');
+};

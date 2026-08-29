@@ -438,6 +438,7 @@ p {
 }
 
 .table-default-button {
+    width: stretch;
     margin: 5px;
     padding: 10px;
     font-size: small;
@@ -802,6 +803,10 @@ p {
     justify-content: flex-end;
 }
 
+.button-center {
+    justify-content: center;
+}
+
 .default-button--add::before {
     content: "+";
     display: inline-flex;
@@ -914,12 +919,33 @@ p {
 
 .list--today-pizza {
     flex: 1;
+    gap: 5px;
+    max-height: 580px;
 }
 
 .list--favorite-pizza {
+    flex: 1;
     gap: 5px;
     max-height: 580px;
     overflow: overlay;
+}
+
+.list--custom-pizza {
+    flex: 1;
+    gap: 5px;
+    max-height: 580px;
+    overflow: overlay;
+}
+
+.list-item--custom-pizza {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-evenly;
+    padding: 10px;
+    border: 2px solid firebrick;
+    border-radius: 10px;
+    background-color: wheat;
 }
 
 .list-item--favorite-pizza {
@@ -1165,5 +1191,9 @@ p {
 
     .link {
         font-size: small;
+    }
+
+    .table-buttons-container {
+        flex-direction: column;
     }
 }

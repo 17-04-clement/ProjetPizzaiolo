@@ -1,4 +1,4 @@
-function DeleteFavoritePizza({ pizzaId, handleDeleteFavorite, handleClose, isSubmitting, }) {
+function DeleteFavoritePizza({ pizzaId, handleDeleteFavorite, handleClose, isSubmitting }) {
 
     return (
         <>

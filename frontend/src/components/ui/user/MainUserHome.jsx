@@ -1,4 +1,6 @@
-function MainUserHome({ pizzaDuJour, pizzasFavorite, pizzasFavoriteLoading, pizzasFavoriteError }) {
+import { Link } from 'react-router-dom';
+
+function MainUserHome({ pizzaDuJour, pizzasFavorite, pizzasFavoriteLoading, pizzasFavoriteError, customPizzas, customPizzasLoading, customPizzasError }) {
 
     return (
         <>
@@ -12,11 +14,23 @@ function MainUserHome({ pizzaDuJour, pizzasFavorite, pizzasFavoriteLoading, pizz
 
                         <ul className="dashboard-list list--today-pizza">
 
-                            <li className="list-item--today-pizza">La {pizzaDuJour.name}</li>
+                            <li className="list-item--today-pizza">
 
-                            <li className="list-item--today-pizza">{pizzaDuJour.description}</li>
+                                <p className="details-label">La {pizzaDuJour.name}</p>
 
-                            <li className="list-item--today-pizza"><img className="detail-image" src={pizzaDuJour.imageURL} alt={pizzaDuJour.name} /> </li>
+                            </li>
+
+                            <li className="list-item--today-pizza">
+                                
+                                <p>{pizzaDuJour.description}</p>
+                                
+                            </li>
+
+                            <li className="list-item--today-pizza">
+                                
+                                <img className="detail-image" src={pizzaDuJour.imageURL} alt={pizzaDuJour.name} /> 
+                            
+                            </li>
 
                         </ul>
             
@@ -30,8 +44,44 @@ function MainUserHome({ pizzaDuJour, pizzasFavorite, pizzasFavoriteLoading, pizz
 
                     <div className="dashboard-list-container">
 
-                        <p>Vous n'avez aucune pizza créée de votre part pour l'instant... (en cours de développement)</p>
+                        {customPizzasLoading ? (
+                            <p className="text-information">Chargement de vos pizzas créées...</p>
 
+                        ) : customPizzasError ? (
+
+                            <p className="text-information">{customPizzasError}</p>
+
+                        ) : customPizzas.length > 0 ? (
+                            
+                            <ul className="dashboard-list list--custom-pizza">
+
+                                {customPizzas.map((pizza) => (
+
+                                    <li key={pizza.id} className="list-item--custom-pizza">
+
+                                        <p className="details-label">La {pizza.name}</p>
+
+                                        <p> {pizza.description} </p>
+
+                                    </li>
+                                ))}
+
+                            </ul>
+
+                        ) : (
+                            <>
+                                <p>Vous n'avez aucune pizza créée de votre part pour l'instant...</p>
+
+                                <div className="button-container--add button-center">
+
+                                    <Link title={"Ajouter une nouvelle pizza"} className="default-button default-button--add" to={"/dashboard/pizzas/custom/new"}> Créer une nouvelle pizza customisée </Link>
+
+                                </div>
+                            </>
+                           
+
+                        )}
+                        
                     </div>
 
 

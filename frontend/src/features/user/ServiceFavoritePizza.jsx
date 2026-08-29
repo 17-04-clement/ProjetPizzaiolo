@@ -62,7 +62,6 @@ function ServiceFavoritePizza() {
     
         loadPizzasFavorite();
     }, [user, loadPizzasFavorite]);
-    
 
     if (pizzasFavoriteLoading) {
         return (

@@ -1,12 +1,31 @@
 import { useCallback, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { getAllCustomPizzas, getAllUsersCustomPizzas } from '@/api/CustomPizzaApi';
+
+import { useCustomPizzaFilter } from '@/hooks/useCustomPizzaFilter';
 
 export function useCustomPizzaManagement(token, user) {
 
     const [customPizzas, setCustomPizzas] = useState([]);
     const [customPizzasLoading, setCustomPizzasLoading] = useState(true);
     const [customPizzasError, setCustomPizzasError] = useState(null);
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const {
+        filteredCustomPizzas,
+        searchCustom,
+        sortOptionCustom,
+        glutenFilterCustom,
+        setSearchCustom,
+        setSortOptionCustom,
+        setGlutenFilterCustom,
+    } = useCustomPizzaFilter(
+        customPizzas,
+        searchParams.get("search") || "",
+        searchParams.get("sort") || "FilterDefault",
+        searchParams.get("gluten") || "All"
+    );
 
     const loadCustomPizzas = useCallback(async () => {
 
@@ -86,11 +105,29 @@ export function useCustomPizzaManagement(token, user) {
 
     }, [token, user])
 
+    const updateURLCustom = (newSearch, newSort, newGluten) => {
+        const params = {};
+
+        if (newSearch) params.search = newSearch;
+        if (newSort && newSort !== "FilterDefault") params.sort = newSort;
+        if (newGluten && newGluten !== "All") params.gluten = newGluten;
+
+        setSearchParams(params);
+    };
+
     return {
         customPizzas,
         customPizzasLoading,
         customPizzasError,
         loadCustomPizzas,
-        loadAllCustomPizzasUsers
+        loadAllCustomPizzasUsers,
+        updateURLCustom,
+        setSearchCustom,
+        setSortOptionCustom,
+        setGlutenFilterCustom,
+        sortOptionCustom,
+        searchCustom,
+        glutenFilterCustom,
+        filteredCustomPizzas,
     };
 }

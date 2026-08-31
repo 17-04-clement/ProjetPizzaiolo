@@ -61,6 +61,14 @@ export function AuthProvider({ children }) {
         pizzasFavoriteError,
         pizzasFavoriteLoading,
         loadPizzasFavorite,
+        updateURLFavorite,
+        setSearchFavorite,
+        setSortOptionFavorite,
+        setGlutenFilterFavorite,
+        sortOptionFavorite,
+        searchFavorite,
+        glutenFilterFavorite,
+        filteredFavoritePizzas,
     } = useFavoritePizzaManagement(token, user);
 
     const {
@@ -68,7 +76,15 @@ export function AuthProvider({ children }) {
         customPizzasLoading,
         customPizzasError,
         loadCustomPizzas,
-        loadAllCustomPizzasUsers
+        loadAllCustomPizzasUsers,
+        updateURLCustom,
+        setSearchCustom,
+        setSortOptionCustom,
+        setGlutenFilterCustom,
+        sortOptionCustom,
+        searchCustom,
+        glutenFilterCustom,
+        filteredCustomPizzas,
     } = useCustomPizzaManagement(token, user);
 
     const hasInitializedRef = useRef(false);
@@ -227,13 +243,29 @@ export function AuthProvider({ children }) {
             pizzasFavoriteError,
             pizzasFavoriteLoading,
             loadPizzasFavorite,
+            updateURLFavorite,
+            setSortOptionFavorite,
+            setSearchFavorite,
+            setGlutenFilterFavorite,
+            sortOptionFavorite,
+            searchFavorite,
+            glutenFilterFavorite,
+            filteredFavoritePizzas,
 
             // useCustomPizzaManagement
             customPizzas,
             customPizzasError,
             customPizzasLoading,
             loadCustomPizzas,
-            loadAllCustomPizzasUsers
+            loadAllCustomPizzasUsers,
+            updateURLCustom,
+            setSearchCustom,
+            setSortOptionCustom,
+            setGlutenFilterCustom,
+            sortOptionCustom,
+            searchCustom,
+            glutenFilterCustom,
+            filteredCustomPizzas,
         }}>
             {children}
         </AuthContext.Provider>

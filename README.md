@@ -120,7 +120,9 @@ ProjetPizzaiolo/
 │   │   ├── hooks/                              # Custom hooks
 │   │   │   ├── useAuth.js
 │   │   │   ├── useAuthSession.js
+│   │   │   ├── useCustomPizzaFilter.js
 │   │   │   ├── useCustomPizzaManagement.js
+│   │   │   ├── useFavoritePizzaFilter.js
 │   │   │   ├── useFavoritePizzaManagement.js
 │   │   │   ├── usePizzaFilter.js
 │   │   │   ├── usePizzaManagment.js

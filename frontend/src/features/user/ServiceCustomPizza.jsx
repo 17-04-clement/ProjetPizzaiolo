@@ -14,6 +14,10 @@ import { formatDate } from '@/utils/helpers';
 
 function ServiceCustomPizza() {
 
+    const [selectedPizza, setSelectedPizza] = useState(null);
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+
     const {
         user,
         token,
@@ -21,11 +25,41 @@ function ServiceCustomPizza() {
         customPizzas,
         customPizzasLoading,
         customPizzasError,
+        updateURLCustom,
+        setSearchCustom,
+        setSortOptionCustom,
+        setGlutenFilterCustom,
+        sortOptionCustom,
+        searchCustom,
+        glutenFilterCustom,
+        filteredCustomPizzas,
     } = useAuth();
 
-    const [selectedPizza, setSelectedPizza] = useState(null);
-    const [isDeleting, setIsDeleting] = useState(false);
-    const [isOpen, setIsOpen] = useState(false);
+    const handleSearch = (e) => {
+        const value = e.target.value;
+
+        setSearchCustom(value);
+        updateURLCustom(value, sortOptionCustom, glutenFilterCustom);
+    };
+
+    const handleSortChange = (e) => {
+        const value = e.target.value;
+
+        setSortOptionCustom(value);
+        updateURLCustom(searchCustom, value, glutenFilterCustom);
+    };
+
+    const handleGlutenFilterChange = (value) => {
+        setGlutenFilterCustom(value);
+        updateURLCustom(searchCustom, sortOptionCustom, value);
+    };
+
+    const handleResetFilters = () => {
+        setSearchCustom("");
+        setSortOptionCustom("FilterDefault");
+        setGlutenFilterCustom("All");
+        updateURLCustom("", "FilterDefault", "All");
+    };
 
     const handleOpenDeleteModal = (pizza) => {
         setSelectedPizza(pizza);
@@ -83,9 +117,39 @@ function ServiceCustomPizza() {
         );
     }
 
+    const toggleSort = (ascOption, descOption) => {
+        const value = sortOptionCustom === ascOption ? descOption : ascOption;
+        handleSortChange({ target: { value } });
+    };
+
+    const getSortIcon = (ascOption, descOption) => {
+        if (sortOptionCustom === ascOption) return "▲";
+        if (sortOptionCustom === descOption) return "▼";
+        return "▲/▼";
+    };
+
+    const getTitleTextSort = (ascOption, descOption) => {
+        if (sortOptionCustom === ascOption) return "Trié par ordre croissant";
+        if (sortOptionCustom === descOption) return "Trié par ordre décroissant";
+        return "Trié par défaut";
+    };
+
     return (
         <>
-            <CustomPizzaUser customPizzas={customPizzas} onDeleteRequest={handleOpenDeleteModal} formatDate={formatDate} />
+            <CustomPizzaUser 
+                customPizzas={customPizzas}
+                onDeleteRequest={handleOpenDeleteModal}
+                filteredCustomPizzas={filteredCustomPizzas}
+                searchCustom={searchCustom}
+                glutenFilterCustom={glutenFilterCustom}
+                handleSearch={handleSearch}
+                handleGlutenFilterChange={handleGlutenFilterChange}
+                handleResetFilters={handleResetFilters}
+                toggleSort={toggleSort}
+                getSortIcon={getSortIcon}
+                getTitleTextSort={getTitleTextSort}
+                formatDate={formatDate}
+            />
 
             <Modal isOpen={isOpen} onClose={handleCloseDeleteModal} styleModalContent="modal-content--delete">
                 <DeleteCustomPizza

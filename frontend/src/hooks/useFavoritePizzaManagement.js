@@ -1,12 +1,31 @@
 import { useCallback, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { getFavoritePizzas } from '@/api/FavoritePizzaApi';
+
+import { useFavoritePizzaFilter } from '@/hooks/useFavoritePizzaFilter';
 
 export function useFavoritePizzaManagement(token, user) {
 
     const [pizzasFavorite, setPizzasFavorite] = useState([]);
     const [pizzasFavoriteLoading, setPizzasFavoriteLoading] = useState(true);
     const [pizzasFavoriteError, setPizzasFavoriteError] = useState(null);
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const {
+        filteredFavoritePizzas,
+        searchFavorite,
+        sortOptionFavorite,
+        glutenFilterFavorite,
+        setSearchFavorite,
+        setSortOptionFavorite,
+        setGlutenFilterFavorite,
+    } = useFavoritePizzaFilter(
+        pizzasFavorite,
+        searchParams.get("search") || "",
+        searchParams.get("sort") || "FilterDefault",
+        searchParams.get("gluten") || "All"
+    );
 
     const loadPizzasFavorite = useCallback(async () => {
 
@@ -47,10 +66,28 @@ export function useFavoritePizzaManagement(token, user) {
 
     }, [token, user]);
 
+    const updateURLFavorite = (newSearch, newSort, newGluten) => {
+        const params = {};
+
+        if (newSearch) params.search = newSearch;
+        if (newSort && newSort !== "FilterDefault") params.sort = newSort;
+        if (newGluten && newGluten !== "All") params.gluten = newGluten;
+
+        setSearchParams(params);
+    };
+
     return {
         pizzasFavorite,
         pizzasFavoriteLoading,
         pizzasFavoriteError,
-        loadPizzasFavorite
+        loadPizzasFavorite,
+        updateURLFavorite,
+        setSearchFavorite,
+        setSortOptionFavorite,
+        setGlutenFilterFavorite,
+        sortOptionFavorite,
+        searchFavorite,
+        glutenFilterFavorite,
+        filteredFavoritePizzas,
     };
 }

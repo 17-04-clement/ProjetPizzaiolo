@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { getPizzas } from '@/api/PizzaApi';
+
 import { usePizzaFilter } from '@/hooks/usePizzaFilter';
 
 export function usePizzaManagement() {
@@ -76,7 +77,6 @@ export function usePizzaManagement() {
         pizzas,
         pizzasError,
         pizzasLoading,
-        setPizzas,
         loadPizzas,
         updateURL,
         setSortOption,

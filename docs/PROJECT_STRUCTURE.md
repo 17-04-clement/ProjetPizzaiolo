@@ -191,9 +191,7 @@ ProjetPizzaiolo/
 │
 ├── docs/                                     # Documents et images (pour le README.md)
 │   ├── PROJECT_STRUCTURE.md
-│   └── screenshots/
-│       ├── home.png
-│       └──
+│   └── screenshots/...
 │
 ├── .gitignore                                # le .gitignore
 ├── LICENSE                                   # La License

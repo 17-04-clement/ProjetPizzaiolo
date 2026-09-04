@@ -30,6 +30,9 @@ obj/
 *.userosscache
 *.sln.docstates
 
+# Static files
+backend/wwwroot/images/pizzas/
+
 # EF Core
 **/Migrations/*Designer.cs
 **/Migrations/*Snapshot.cs
